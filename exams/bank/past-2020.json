@@ -1,0 +1,713 @@
+{
+ "id": "past-2020",
+ "kind": "past",
+ "date": "2021-01",
+ "title": "Final exam 2020-21",
+ "focus": "The real 2020-21 final (online, question pool), translated from Romanian. Each of the 27 questions was drawn from a pool of variants; this paper uses variant 1 of each. The original gives no points, time or official answers: points, time and model answers are ours.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Adding natural numbers",
+   "points": 4,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 4,
+     "q": "Two natural numbers are given in binary, a = 10101111 and b = 01101100. Compute c = a + b (in binary, and also in decimal, octal and hexadecimal with prefix 0x).",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "a = 10101111 = 175, b = 01101100 = 108.\nColumn addition:\n  10101111\n+ 01101100\n= 100011011\nc = 100011011 (9 bits: the sum does not fit in 8 bits, there is a carry out of the MSB) = 283 in decimal = 0o433 in octal (groups of 3 bits: 100 011 011) = 0x11B in hexadecimal (groups of 4 bits: 1 0001 1011).\nIf the result is kept on 8 bits only, the carry is lost (unsigned overflow) and c = 00011011 = 27 = 0o33 = 0x1B.",
+     "rubric": [
+      "1.5p: binary sum 100011011 (correct carries)",
+      "1p: decimal 283",
+      "0.5p: octal 433",
+      "0.5p: hexadecimal 0x11B",
+      "0.5p: notices the 9th bit / overflow on 8 bits"
+     ],
+     "refs": [
+      "c1 s40",
+      "c1 s28"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Multiplying natural numbers",
+   "points": 4,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 4,
+     "q": "Two natural numbers are given in binary, a = 10101111 and b = 01101100. Compute c = a x b (in binary, and also in decimal, octal and hexadecimal with prefix 0x).",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "a = 175, b = 108. Shift-and-add: b = 01101100 has 1s at bit positions 2, 3, 5, 6, so c = (a<<2) + (a<<3) + (a<<5) + (a<<6) = 700 + 1400 + 5600 + 11200 = 18900.\nc = 18900 = 100100111010100 in binary (15 bits; on 16 bits 0100100111010100; the product of two 8-bit numbers needs up to 16 bits) = 0o44724 in octal = 0x49D4 in hexadecimal.",
+     "rubric": [
+      "1p: method (shifted partial products / shift-and-add)",
+      "1p: decimal 18900",
+      "1p: binary 100100111010100",
+      "0.5p: octal 44724",
+      "0.5p: hexadecimal 0x49D4"
+     ],
+     "refs": [
+      "c5 s19",
+      "c5 s21"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Adding integers (two's complement)",
+   "points": 4,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 4,
+     "q": "Two integers are given in binary on 8 bits (two's complement), a = 10101111 and b = 01101100. Compute c = a + b (in binary, and also in decimal and hexadecimal with prefix 0x).",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "a = 10101111: MSB is 1, so a = -128 + 47 = -81 (or: invert and add 1 gives 01010001 = 81). b = 01101100 = +108.\nAdd exactly as for natural numbers and keep 8 bits: 10101111 + 01101100 = 1 00011011, the carry out of bit 7 is discarded, so c = 00011011.\nc = 27 in decimal = 0x1B. Check: -81 + 108 = 27. No overflow: the operands have different signs, so the sum always fits.",
+     "rubric": [
+      "1p: a = -81 and b = 108 read correctly",
+      "1p: binary 00011011 (carry out discarded)",
+      "1p: decimal 27",
+      "0.5p: hexadecimal 0x1B",
+      "0.5p: explains why the carry is ignored / no overflow (different signs)"
+     ],
+     "refs": [
+      "c1 s41",
+      "c1 s42",
+      "c1 s45"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Multiplying integers (two's complement)",
+   "points": 4,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 4,
+     "q": "Two integers are given in binary on 8 bits (two's complement), a = 10101111 and b = 01101100. Compute c = a x b (in binary, and also in decimal and hexadecimal with prefix 0x).",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "a = -81, b = +108, so c = -8748. The product of two 8-bit integers needs 16 bits.\nMethod: sign-extend the operands to 16 bits (a = 11111111 10101111, b = 00000000 01101100), multiply as natural numbers and keep the low 16 bits; or compute |a| x |b| = 81 x 108 = 8748 = 0010001000101100 and negate it (invert + 1).\nc = 1101110111010100 (16 bits) = 0xDDD4, decimal -8748. Check: 0xDDD4 = 56788 = 65536 - 8748.",
+     "rubric": [
+      "1p: a = -81, b = 108, decimal result -8748",
+      "1p: method: sign extension to 16 bits, or multiply magnitudes and negate",
+      "1.5p: binary 1101110111010100 on 16 bits",
+      "0.5p: hexadecimal 0xDDD4"
+     ],
+     "refs": [
+      "c5 s23",
+      "c5 s25"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Digits in a large base",
+   "points": 2,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 2,
+     "q": "If the digit \"15\" is represented as \"F\", then the digit \"19\" would be represented as:",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "\"J\". The digits after 9 continue with the letters: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15, G = 16, H = 17, I = 18, J = 19. (Such a digit exists only in a base B >= 20.)",
+     "rubric": [
+      "1.5p: J",
+      "0.5p: shows the letter sequence / base must be at least 20"
+     ],
+     "refs": [
+      "c1 s19",
+      "c1 s27"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Entropy",
+   "points": 3,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 3,
+     "q": "Compute the entropy of the following set of events with probabilities {1/2, 1/4, 1/8, 1/8}.",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "H = -sum p_i log2 p_i = 1/2 x 1 + 1/4 x 2 + 1/8 x 3 + 1/8 x 3 = 0.5 + 0.5 + 0.375 + 0.375 = 1.75 bits.",
+     "rubric": [
+      "1p: formula H = -sum p log2 p (or sum p log2(1/p))",
+      "1p: correct terms 1/2, 1/2, 3/8, 3/8",
+      "1p: result 1.75 bits"
+     ],
+     "refs": [
+      "c2 s16",
+      "c2 s18"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Boolean simplification",
+   "points": 4,
+   "parts": [
+    {
+     "id": "7a",
+     "points": 4,
+     "q": "Simplify the logic expression A = !Y + !X + XY!Z (! = NOT, + = OR, juxtaposition = AND).",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "By De Morgan, !X + !Y = !(XY). So A = !(XY) + (XY)!Z. Using P' + P Q = P' + Q (absorption, with P = XY, Q = !Z): A = !(XY) + !Z = !X + !Y + !Z = !(XYZ).\nSo A is a 3-input NAND: A = 0 only for X = Y = Z = 1. (Checked with the truth table: the only 0 row is XYZ = 111.)",
+     "rubric": [
+      "1p: uses De Morgan !X + !Y = !(XY)",
+      "1.5p: absorption step eliminating XY",
+      "1.5p: final A = !X + !Y + !Z = !(XYZ)"
+     ],
+     "refs": [
+      "c3 s36",
+      "c3 s21",
+      "c3 s22"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "3-bit down counter",
+   "points": 6,
+   "parts": [
+    {
+     "id": "8a",
+     "points": 2,
+     "q": "A 3-bit binary counter supports the decrement operation (it jumps from the current element to the previous one, 000 wraps around to 111), i.e. it goes from the 3 bits q2(t) q1(t) q0(t) to q2(t+1) q1(t+1) q0(t+1). Write the (maximally simplified) logic expression for q2(t+1) as a function of q2(t), q1(t), q0(t).",
+     "note": "The pool had three variants, one per output bit; here all three are asked.",
+     "answer": "Truth table of the decrement:\nq2 q1 q0 (t)  ->  q2 q1 q0 (t+1)\n 0  0  0          1  1  1\n 0  0  1          0  0  0\n 0  1  0          0  0  1\n 0  1  1          0  1  0\n 1  0  0          0  1  1\n 1  0  1          1  0  0\n 1  1  0          1  0  1\n 1  1  1          1  1  0\nq2 flips exactly when the lower bits are 00 (a borrow comes from below): q2(t+1) = q2 XOR (!q1 · !q0) = q2 XOR !(q1 + q0). Sum-of-products form: q2(t+1) = q2·q1 + q2·q0 + !q2·!q1·!q0.",
+     "rubric": [
+      "0.5p: correct truth table for decrement",
+      "1.5p: q2(t+1) = q2 XOR (!q1 !q0) (or an equivalent simplified SOP)"
+     ],
+     "refs": [
+      "c3 s73",
+      "c3 s70"
+     ]
+    },
+    {
+     "id": "8b",
+     "points": 2,
+     "q": "A 3-bit binary counter supports the decrement operation (it jumps from the current element to the previous one, 000 wraps around to 111), i.e. it goes from the 3 bits q2(t) q1(t) q0(t) to q2(t+1) q1(t+1) q0(t+1). Write the (maximally simplified) logic expression for q1(t+1) as a function of q2(t), q1(t), q0(t).",
+     "note": "The pool had three variants, one per output bit; here all three are asked.",
+     "answer": "q1 flips exactly when q0 = 0 (borrow from bit 0), it does not depend on q2: q1(t+1) = q1 XOR !q0 = !(q1 XOR q0) = q1 XNOR q0 = q1·q0 + !q1·!q0.",
+     "rubric": [
+      "0.5p: notices q1(t+1) does not depend on q2",
+      "1.5p: q1(t+1) = !(q1 XOR q0) (XNOR)"
+     ],
+     "refs": [
+      "c3 s73"
+     ]
+    },
+    {
+     "id": "8c",
+     "points": 2,
+     "q": "A 3-bit binary counter supports the decrement operation (it jumps from the current element to the previous one, 000 wraps around to 111), i.e. it goes from the 3 bits q2(t) q1(t) q0(t) to q2(t+1) q1(t+1) q0(t+1). Write the (maximally simplified) logic expression for q0(t+1) as a function of q2(t), q1(t), q0(t).",
+     "note": "The pool had three variants, one per output bit; here all three are asked.",
+     "answer": "The LSB always flips when counting by 1 (up or down): q0(t+1) = !q0.",
+     "rubric": [
+      "1.5p: q0(t+1) = !q0",
+      "0.5p: justification (LSB toggles every step)"
+     ],
+     "refs": [
+      "c3 s73"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Fast exponentiation",
+   "points": 3,
+   "parts": [
+    {
+     "id": "9a",
+     "points": 3,
+     "q": "For a given natural number a, explain how you compute a^15 efficiently (minimum number of multiplications).",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "Naive: a·a·...·a needs 14 multiplications. Square-and-multiply on 15 = 1111b: a^2, a^3, a^6, a^7, a^14, a^15 = 6 multiplications. The minimum is 5 (an optimal addition chain 1, 2, 3, 6, 12, 15):\nx2 = a·a, x3 = x2·a, x6 = x3·x3, x12 = x6·x6, x15 = x12·x3.\n(Another 5-step chain: a^2, a^4 = a^2·a^2, a^5 = a^4·a, a^10 = a^5·a^5, a^15 = a^10·a^5.)",
+     "rubric": [
+      "1p: idea: reuse powers by squaring (repeated squaring / exponent in binary)",
+      "1p: a correct sequence of products reaching a^15",
+      "1p: 5 multiplications (6 with plain square-and-multiply gets 0.5p)"
+     ],
+     "refs": [
+      "c10 s16",
+      "c5 s19"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "IEEE 754 representation",
+   "points": 5,
+   "parts": [
+    {
+     "id": "10a",
+     "points": 5,
+     "q": "Represent the number 0.33 (or the closest possible value) in IEEE 754 single-precision floating point (32 bits). Give the answer in hex.",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "0.33 is positive: sign s = 0.\nNormalize: 0.33 = 1.32 x 2^-2 (0.33 x 4 = 1.32), so the real exponent is -2 and the stored exponent is -2 + 127 = 125 = 01111101.\nMantissa: the fraction 0.32 on 23 bits: 0.32 x 2^23 = 2684354.56, rounded to nearest = 2684355 = 0x28F5C3 = 0101000 11110101 11000011 (23 bits: 01010001111010111000011).\nBits: 0 | 01111101 | 01010001111010111000011 = 0011 1110 1010 1000 1111 0101 1100 0011 = 0x3EA8F5C3.\nThe value actually stored is 11072963 / 2^25 = 0.3300000131..., the closest float to 0.33 (0.33 has an infinite binary expansion, so it cannot be represented exactly).",
+     "rubric": [
+      "0.5p: sign bit 0",
+      "1.5p: exponent -2, biased 125 = 01111101",
+      "2p: 23-bit mantissa of 0.32 (01010001111010111000011, rounded)",
+      "1p: hex 0x3EA8F5C3 (0x3EA8F5C2 from truncation gets 0.5p)"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Dividing integers",
+   "points": 4,
+   "parts": [
+    {
+     "id": "11a",
+     "points": 4,
+     "q": "The following integers are given (written in two's complement): 10010001 and 1010. Divide the first by the second (compute the quotient and the remainder in binary and in decimal).",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "10010001 on 8 bits: -128 + 17 = -111. 1010 on 4 bits: -8 + 2 = -6.\nDivide the magnitudes: 111 = 18 x 6 + 3. The quotient is positive (same signs, XOR of the signs is 0), the remainder has the sign of the dividend: -111 = 18 x (-6) + (-3).\nQuotient = 18 = 00010010 (binary, 8 bits). Remainder = -3 = 11111101 on 8 bits (1101 on 4 bits).",
+     "rubric": [
+      "1p: reads -111 and -6 correctly",
+      "1p: quotient 18 (00010010)",
+      "1p: remainder -3 (11111101 / 1101)",
+      "1p: sign rules: quotient sign = XOR of signs, remainder has the sign of the dividend, a = q x b + r"
+     ],
+     "refs": [
+      "c5 s37",
+      "c5 s38",
+      "c1 s39"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Multiprocessor performance (Amdahl)",
+   "points": 3,
+   "parts": [
+    {
+     "id": "12a",
+     "points": 3,
+     "q": "You have a computer with 6 processors and a program that can be parallelized in proportion of 80%. What is the improvement in running time, serial vs. parallel?",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "Amdahl's law: S = 1 / ((1 - p) + p/s) = 1 / (0.2 + 0.8/6) = 1 / (0.2 + 0.1333) = 1 / 0.3333 = 3. The parallel run is 3 times faster (even with 6 processors, because the 20% serial part does not speed up; the limit with infinitely many processors is 1/0.2 = 5).",
+     "rubric": [
+      "1p: Amdahl's formula",
+      "1p: correct substitution p = 0.8, s = 6",
+      "1p: speed-up 3"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Performance: cycles per instruction",
+   "points": 5,
+   "parts": [
+    {
+     "id": "13a",
+     "points": 5,
+     "q": "Consider a 32-bit computer. It can perform: arithmetic/logic operations (1 cycle), memory read/write operations (2 cycles) and branch/jump operations (3 cycles). For each arithmetic/logic operation the program first performs two read instructions (reading the operands) and then one write (writing the result). The program consists of 10% arithmetic/logic operations, 60% read/write operations (40% reads and 20% writes) and 30% branch/jump operations.\nWe add a new instruction for arithmetic/logic operations that includes the two reads and the write of the result. But the new instruction needs 3 cycles.\nBy how much (percent) is the computer improved?",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "Take 100 instructions. Old: 10 ALU x 1 + 40 reads x 2 + 20 writes x 2 + 30 branches x 3 = 10 + 80 + 40 + 90 = 220 cycles (CPI = 2.2).\nThe 10 ALU operations use 20 of the reads and 10 of the writes; these 40 instructions are replaced by 10 new instructions of 3 cycles.\nNew: 10 new x 3 + 20 reads x 2 + 10 writes x 2 + 30 branches x 3 = 30 + 40 + 20 + 90 = 180 cycles for 70 instructions (CPI = 180/70 = 2.57, higher, but fewer instructions).\nSame clock, so speed-up = 220 / 180 = 1.22: the system is about 22% faster (execution time drops by 40/220 = 18.2%).",
+     "rubric": [
+      "1p: old cycle count 220 (per 100 instructions) / CPI 2.2",
+      "1.5p: correctly removes 10 ALU + 20 reads + 10 writes, adds 10 new instructions",
+      "1p: new cycle count 180 (70 instructions)",
+      "1.5p: improvement 220/180 = 1.22, about 22% faster (or 18.2% less time)"
+     ],
+     "refs": [
+      "c10 s16",
+      "c10 s18",
+      "c10 s32"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Data hazards",
+   "points": 3,
+   "parts": [
+    {
+     "id": "14a",
+     "points": 3,
+     "q": "Rx are registers. What kind of hazard is present in the following code sequence: R6 = R1 x R2, R7 = R5 x R6? Explain why.",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "A data hazard of type RAW (Read After Write, true dependence): the second instruction reads R6, which the first instruction writes. In a pipeline the second multiplication would reach its operand-read stage before the first has produced R6 (a multiplication takes several cycles, e.g. 3), so it must wait (stall), or the result must be forwarded (bypassing) directly from the multiplier output. Unlike WAR/WAW, a RAW dependence cannot be removed by register renaming.",
+     "rubric": [
+      "1p: RAW / true dependence",
+      "1p: explanation: R6 written by the first, read by the second before it is ready",
+      "1p: consequence/solution: stall, forwarding/bypassing (or reordering)"
+     ],
+     "refs": [
+      "c8 s8",
+      "c8 s9",
+      "c8 s10"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Great ideas in computer architecture",
+   "points": 4,
+   "parts": [
+    {
+     "id": "15a",
+     "points": 4,
+     "q": "According to Patterson & Hennessy, what are the 8 great ideas in modern computer architecture? List all of them, then choose two (the ones you find most important) and explain them in detail (1-2 sentences with the essence of each idea).",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "1) Design for Moore's Law; 2) Use abstraction to simplify design; 3) Make the common case fast; 4) Performance via parallelism; 5) Performance via pipelining; 6) Performance via prediction; 7) Hierarchy of memories; 8) Dependability via redundancy.\nExample explanations: Make the common case fast: optimizing the frequent case gives a bigger overall gain than optimizing rare cases (Amdahl's law). Hierarchy of memories: small fast expensive memories (registers, caches) close to the CPU and large slow cheap ones (RAM, disk) further away, so that thanks to locality most accesses are served at the speed of the fast levels. (Any two correct explanations are accepted.)",
+     "rubric": [
+      "2p: all 8 ideas listed (0.25p each)",
+      "1p: first chosen idea explained correctly",
+      "1p: second chosen idea explained correctly"
+     ],
+     "refs": [
+      "c10 s49"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Mixed: binary addition with symbols",
+   "points": 3,
+   "parts": [
+    {
+     "id": "16a",
+     "points": 3,
+     "q": "A string of N bits a(N-1), a(N-2), ..., a1, a0 is given. What is the result of the operation 1a(N-1)a(N-2)...a1a0 + 0a(N-1)a(N-2)...a1a0 (both written on N+1 bits)? Give it in binary and in decimal.",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "Let a = value of a(N-1)...a0. The first number is 2^N + a, the second is a, so the sum is 2^N + 2a (decimal: 2^N + sum_{i=0}^{N-1} a_i 2^(i+1)).\nIn binary 2a is a shifted left by one (a(N-1)...a0 0), and the 2^N adds a 1 at bit position N:\n- if a(N-1) = 0: result = 1 a(N-2)...a0 0 (N+1 bits);\n- if a(N-1) = 1: result = 1 0 a(N-2)...a0 0 (N+2 bits, carry out of the (N+1)-bit range).",
+     "rubric": [
+      "1p: decimal 2^N + 2a",
+      "1p: binary: a shifted left by 1 plus a 1 at position N",
+      "1p: handles the carry / both cases for a(N-1)"
+     ],
+     "refs": [
+      "c1 s40",
+      "c1 s17"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "title": "From truth table to expression",
+   "points": 3,
+   "parts": [
+    {
+     "id": "17a",
+     "points": 3,
+     "q": "Consider the truth table below. Write the expression for X and then simplify X.",
+     "code": "A B C | X\n0 0 0 | 1\n0 0 1 | 1\n0 1 0 | 1\n0 1 1 | 1\n1 0 0 | 1\n1 0 1 | 1\n1 1 0 | 1\n1 1 1 | 0",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "Sum of products from the rows with X = 1: X = !A!B!C + !A!BC + !AB!C + !ABC + A!B!C + A!BC + AB!C (7 minterms).\nEasier: X is 0 only for ABC = 111, so X = !(ABC) = !A + !B + !C (a 3-input NAND). Simplification of the SOP: the four terms with !A give !A, the four with !B give !B, the four with !C give !C, so X = !A + !B + !C.",
+     "rubric": [
+      "1p: correct initial expression (SOP of the 7 rows, or complement of the single 0 row)",
+      "2p: simplified X = !A + !B + !C = !(ABC)"
+     ],
+     "refs": [
+      "c3 s25",
+      "c3 s36"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Strange operations on digital variables",
+   "points": 3,
+   "parts": [
+    {
+     "id": "18a",
+     "points": 3,
+     "q": "In the lecture we said that the \"+\" operation (addition) represents the OR operation. What would be the result of the operations X = 1 - A, Y = 0 - A, Z = B - A? (How would we define \"subtraction\"?)",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "OR has no true inverse, so subtraction must be defined. A natural definition (as for sets, where OR is union): B - A = \"B and not A\" = B·!A, i.e. remove from B what A contributes; it satisfies (B - A) + A = B + A and gives B when A = 0.\nThen X = 1 - A = !A, Y = 0 - A = 0, Z = B - A = B·!A (B AND NOT A).\n(Alternative view: Z is a value with Z + A = B; this exists only if A <= B, i.e. not for A = 1, B = 0, and is not unique for A = 1, so the B·!A definition is the sensible choice. A well-argued alternative definition is accepted.)",
+     "rubric": [
+      "1p: a reasonable definition of subtraction (e.g. B AND NOT A), with justification",
+      "0.5p: X = !A",
+      "0.5p: Y = 0",
+      "1p: Z = B·!A (or consistent with the chosen definition)"
+     ],
+     "refs": [
+      "c3 s21",
+      "c3 s22",
+      "c1 s55"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "title": "GPU facts",
+   "points": 3,
+   "parts": [
+    {
+     "id": "19a",
+     "points": 3,
+     "q": "In September 2018 the GeForce RTX 2080 graphics card was launched. Questions:\na. what microarchitecture does this card use?\nb. how many transistors does it have?\nc. how much memory does it have?\nd. what is its computing performance (FLOPS)?\ne. how many identical computing units does it contain?\nf. who (which company) develops this card?",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "a. Turing (chip TU104). b. about 13.6 billion transistors. c. 8 GB GDDR6 (256-bit bus). d. about 10 TFLOPS single precision (10.1 TFLOPS at boost clock, 10.6 for the Founders Edition); FP64 is 1/32 of that, about 0.3 TFLOPS. e. 2944 CUDA cores, grouped in 46 streaming multiprocessors (plus 368 Tensor cores and 46 RT cores). f. NVIDIA.\n(Approximate values are accepted.)",
+     "rubric": [
+      "0.5p: Turing",
+      "0.5p: ~13.6 billion transistors",
+      "0.5p: 8 GB GDDR6",
+      "0.5p: ~10 TFLOPS FP32",
+      "0.5p: 2944 CUDA cores (46 SMs)",
+      "0.5p: NVIDIA"
+     ],
+     "refs": [
+      "c10 s4",
+      "c10 s6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Integrated systems",
+   "points": 3,
+   "parts": [
+    {
+     "id": "20a",
+     "points": 3,
+     "q": "List 3 advantages of a \"system on a chip\" (SoC). Give an example of a computer that uses a system on a chip.",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "A SoC puts CPU cores, GPU, memory controller, cache and I/O controllers (sometimes RAM, radio, DSP) on one chip. Advantages: 1) smaller size (fewer chips on the board); 2) lower power consumption (short on-chip wires, no external buses to drive), important for battery devices; 3) faster communication between components (lower latency, higher bandwidth); also lower cost at high volume and better reliability (fewer solder joints/connections). Examples: Raspberry Pi (Broadcom BCM2835/BCM2711), smartphones (Apple A-series, Qualcomm Snapdragon), Apple M1 Macs.",
+     "rubric": [
+      "2p: three correct advantages (size, power, speed of communication, cost, reliability)",
+      "1p: a correct example (Raspberry Pi, smartphone SoC, Apple M1, ...)"
+     ],
+     "refs": [
+      "c10 s33",
+      "c10 s30"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Measured sorting times on a laptop",
+   "points": 3,
+   "parts": [
+    {
+     "id": "21a",
+     "points": 3,
+     "q": "We have a powerful laptop on which we run a sorting algorithm of complexity O(n log n). We run it for many consecutive values of n (from 1024 to 10240, with a 5-second pause between runs) and obtain the graph below for the execution times. What is happening? Why do we have these peaks compared with the theoretical execution time?",
+     "code": "Graph (described): x axis = vector size n from 1000 to 11000; y axis = sorting time (milliseconds, x10^5, 0 to 2.5).\nA straight-ish blue line = theoretical n log n time, from about 0.1x10^5 at n = 1024 to about 1.35x10^5 at n = 10240.\nOrange circles = measured times: most lie on the line, but there are isolated peaks above it,\ne.g. ~0.53x10^5 at n ~ 3200, ~0.96x10^5 at n ~ 5200, ~1.56x10^5 at n ~ 7200, ~1.5x10^5 at n ~ 9000,\n~1.6x10^5 at n ~ 9600 and an outlier of ~2.5x10^5 at n ~ 9200.",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "The measured time follows the n log n curve for most n, but some runs are much slower (peaks of up to about 2x). The theoretical model counts operations only; the real time also depends on the state of the machine, so it is not deterministic:\n- the operating system schedules other processes/threads and interrupts on the same core (context switches);\n- dynamic frequency scaling: after the 5 s pause the CPU may be in a low-power state or turbo/thermal throttling changes the clock during the run;\n- cache and memory effects: data not in cache (cold cache, evicted by other programs), page faults, memory allocation, TLB misses;\n- background activity (antivirus, updates, I/O).\nRemedies: repeat each measurement several times and take the minimum/median, fix the frequency, pin the process to a core.",
+     "rubric": [
+      "1p: says the peaks come from the system, not the algorithm (time is not deterministic)",
+      "1.5p: at least two concrete causes (OS scheduling/other processes, frequency scaling/turbo/thermal, cache misses/page faults)",
+      "0.5p: how to measure correctly (repeat, median/minimum)"
+     ],
+     "refs": [
+      "c10 s44",
+      "c10 s45"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Execution time of a floating-point expression",
+   "points": 6,
+   "parts": [
+    {
+     "id": "22a",
+     "points": 2,
+     "q": "Consider the expression 1/sqrt(x^2 + y^2 + z^2). Using the execution times of the basic operations from the performance lecture (lecture 0x0A), answer: a. what is the time needed to compute the expression (all operations are done sequentially)?",
+     "code": "Operation times from lecture 0x0A (doubles):\nz = x          51.5 ps\nz += x         60   ps\nz = x + y      69   ps\nz += x + y     74.5 ps\nz = x * y      75   ps\nz += x * y     93   ps\nz = x / y    1120   ps\nz = sqrt(x)  2050   ps",
+     "answer": "Operations: 3 multiplications (x·x, y·y, z·z), 2 additions, 1 square root, 1 division.\nT = 3 x 75 + 2 x 69 + 2050 + 1120 = 225 + 138 + 2050 + 1120 = 3533 ps (about 3.5 ns). (Using fused s += y·y, s += z·z: 75 + 93 + 93 + 2050 + 1120 = 3431 ps, also accepted.) The square root and the division dominate.",
+     "rubric": [
+      "1p: correct list of operations (3 mul, 2 add, sqrt, div)",
+      "1p: total about 3533 ps (or 3431 with fused multiply-add)"
+     ],
+     "refs": [
+      "c10 s17",
+      "c10 s16"
+     ]
+    },
+    {
+     "id": "22b",
+     "points": 2,
+     "q": "Consider the expression 1/sqrt(x^2 + y^2 + z^2). Using the execution times of the basic operations from the performance lecture (lecture 0x0A), answer: b. you are told you have an FPU that can execute two instructions simultaneously. What is the execution time now?",
+     "code": "Operation times from lecture 0x0A (doubles):\nz = x          51.5 ps\nz += x         60   ps\nz = x + y      69   ps\nz += x + y     74.5 ps\nz = x * y      75   ps\nz += x * y     93   ps\nz = x / y    1120   ps\nz = sqrt(x)  2050   ps",
+     "answer": "Dependencies: x·x and y·y are independent: in parallel, 75 ps. Then z·z and (x² + y²) in parallel: max(75, 69) = 75 ps. Then the final addition 69 ps, then sqrt 2050 ps, then division 1120 ps (these depend on each other, no parallelism).\nT = 75 + 75 + 69 + 2050 + 1120 = 3389 ps, only about 4% faster: the sequential sqrt and division dominate (Amdahl's law). (Using a reciprocal square root instruction would help much more.)",
+     "rubric": [
+      "1p: correct dependency analysis (only the products/additions overlap)",
+      "1p: about 3389 ps and the remark that sqrt/div dominate"
+     ],
+     "refs": [
+      "c10 s17",
+      "c8 s5",
+      "c9 s16"
+     ]
+    },
+    {
+     "id": "22c",
+     "points": 2,
+     "q": "Consider the expression 1/sqrt(x^2 + y^2 + z^2). Using the execution times of the basic operations from the performance lecture (lecture 0x0A), answer: c. the expression is computed using real numbers x, y, z in finite precision, represented with the IEEE FP standard. We need to know whether the expression equals 1/sqrt(3). How do we do this comparison (for example in C)?",
+     "answer": "Never compare floating-point values with ==, because rounding errors in each operation make the computed value differ in the last bits. Compare with a tolerance: `if (fabs(r - 1.0/sqrt(3.0)) < eps)`, with eps chosen relative to the magnitude, e.g. `fabs(r - t) <= 1e-6 * fabs(t)` for float (FLT_EPSILON-based) or 1e-12 for double. (Equivalently test whether x² + y² + z² is close to 3.)",
+     "rubric": [
+      "1p: do not use == because of rounding errors",
+      "1p: compare |r - 1/sqrt(3)| with a small (relative) tolerance epsilon"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s44"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Efficient matrix computation",
+   "points": 3,
+   "parts": [
+    {
+     "id": "23a",
+     "points": 3,
+     "q": "Explain how you efficiently compute X = A*A where A is a general n x n matrix.",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "X(i,j) = sum_k A(i,k)·A(k,j): n^3 multiplications; there is no symmetry to exploit (A*A is not symmetric in general). Efficiency comes from the memory hierarchy: with row-major storage, the naive i-j-k order walks a column of A (stride n), causing cache misses. Better: use the i-k-j loop order (the inner loop runs along rows of both A and X, contiguous, and A(i,k) stays in a register), or transpose a copy B = A^T once (O(n^2)) so that both factors are read row-wise; use blocking/tiling so blocks of A fit in cache; then vectorize (SIMD) and parallelize over rows on several cores. Note: X must be a separate array (cannot overwrite A in place).",
+     "rubric": [
+      "1p: identifies the cache/stride problem of the column access",
+      "1p: fix: loop reordering (i-k-j) or transposed copy, blocking",
+      "1p: further: SIMD/multi-core parallelism, separate output array"
+     ],
+     "refs": [
+      "c9 s30",
+      "c10 s40"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Recent CPUs",
+   "points": 3,
+   "parts": [
+    {
+     "id": "24a",
+     "points": 3,
+     "q": "In November 2020 AMD launched processors with the Zen 3 microarchitecture. Answer:\na. what semiconductor technology is Zen 3? (nm)\nb. how many cores do the AMD Ryzen 5000 Series Desktop Processors have? (range, typical values)\nc. how much L1/L2/L3 cache do these systems have?\nd. at the same operating frequency, by how much (%) is Zen 3 faster than the previous Zen 2? Why (main reason)?\ne. what is the typical operating frequency of the Ryzen 5000 Series Desktop Processors?\nf. recommended values for overclocking?",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "a. 7 nm (TSMC N7). b. 6 to 16 cores (Ryzen 5 5600X: 6, Ryzen 7 5800X: 8, Ryzen 9 5900X: 12, 5950X: 16), with SMT 12-32 threads. c. L1: 64 KB per core (32 KB instruction + 32 KB data); L2: 512 KB per core; L3: 32 MB per 8-core chiplet (32 MB or 64 MB total). d. about 19% higher IPC; main reason: the unified 8-core complex sharing one 32 MB L3 (lower memory/core-to-core latency), plus a wider core and better branch prediction. e. base about 3.4-3.8 GHz, boost up to 4.6-4.9 GHz. f. all-core overclocks of about 4.6-5.0 GHz with core voltage kept around 1.3-1.35 V (PBO / Curve Optimizer); memory DDR4-3600 to 4000 with Infinity Fabric 1:1. (Approximate values are accepted.)",
+     "rubric": [
+      "0.5p: 7 nm",
+      "0.5p: 6-16 cores",
+      "0.5p: L1 64 KB/core, L2 512 KB/core, L3 32-64 MB",
+      "0.5p: ~19% IPC, reason: unified CCX/L3 (or core improvements)",
+      "0.5p: ~3.4-3.8 GHz base, up to ~4.9 GHz boost",
+      "0.5p: plausible overclocking values (~4.7-5 GHz, ~1.3 V)"
+     ],
+     "refs": [
+      "c10 s26",
+      "c9 s17"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Efficient division (magic numbers)",
+   "points": 4,
+   "parts": [
+    {
+     "id": "25a",
+     "points": 4,
+     "q": "What does the following code sequence do (x86-64, Intel syntax, generated by godbolt.org, x86-64 gcc 10.2)? The argument is in edi, the result in eax.",
+     "code": "        movsx   rax, edi\n        imul    rax, rax, -2004318071\n        shr     rax, 32\n        add     eax, edi\n        sar     edi, 31\n        sar     eax, 3\n        sub     eax, edi",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1. The other variants use the constants 818089009 >> 34 (x/21), 2021161081 >> 35 (x/17), 1321528399 >> 34 (x/13) and 780903145 >> 33 (x/11).",
+     "answer": "It computes the signed integer division eax = x / 15 (C semantics, rounding toward zero) for x = edi, without a div instruction (which costs 20-80 cycles), using a multiply by a magic constant:\n- movsx rax, edi: sign-extend x to 64 bits;\n- imul rax, rax, -2004318071: -2004318071 is 0x88888889 = 2290649225 as an unsigned 32-bit value, about 2^35/15 (= 2290649224.5); rax = x·(that value - 2^32) because the immediate is negative;\n- shr rax, 32: take the high 32 bits of the product;\n- add eax, edi: add x back (corrects for the negative constant: high part of x·0x88888889);\n- sar eax, 3: arithmetic shift, total shift 32 + 3 = 35, so eax = floor(x·2^35/15 / 2^35) = floor(x/15);\n- sar edi, 31: edi = 0 if x >= 0, -1 if x < 0;\n- sub eax, edi: adds 1 for negative x, turning floor into truncation toward zero.\nVerified for all x in [-100000, 100000]: the result equals trunc(x/15).",
+     "rubric": [
+      "1.5p: result: x / 15 (signed, truncated)",
+      "1p: explains multiplication by a magic constant ~2^35/15 instead of div (div is slow)",
+      "1p: explains the shifts (high half, total shift 35)",
+      "0.5p: explains sar edi,31 / sub: correction for negative numbers"
+     ],
+     "refs": [
+      "c5 s38",
+      "c10 s16"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "title": "Simple assembly code",
+   "points": 3,
+   "parts": [
+    {
+     "id": "26a",
+     "points": 3,
+     "q": "What does the code below do (x86-64, Intel syntax, generated by godbolt.org, x86-64 gcc 10.2)?",
+     "code": "        mov     edx, 1\n        mov     eax, 1\n.L2:\n        imul    rax, rdx\n        add     rdx, 1\n        cmp     rdx, 11\n        jne     .L2\n        ret",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1.",
+     "answer": "It returns 10! = 3628800 (a function computing the product 1·2·...·10).\n- edx (rdx) = 1 is the counter i, eax (rax) = 1 is the result r;\n- loop .L2: r = r · i (imul rax, rdx), i = i + 1, repeat while i != 11;\n- so r = 1·1·2·3·...·10 = 3628800 = 0x375F00, returned in rax.\nC equivalent: `long f(void){ long r = 1; for (long i = 1; i < 11; i++) r *= i; return r; }`",
+     "rubric": [
+      "1p: loop structure (counter rdx from 1 to 10, exit at 11)",
+      "1p: accumulates the product in rax",
+      "1p: result 10! = 3628800"
+     ],
+     "refs": [
+      "c7 s23",
+      "c10 s16"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "title": "Complex assembly code",
+   "points": 5,
+   "parts": [
+    {
+     "id": "27a",
+     "points": 5,
+     "q": "What does the code below do (x86-64, Intel syntax, generated by godbolt.org, x86-64 gcc 10.2)? The first argument (rdi) is a pointer to an int array, the second (esi) is n.",
+     "code": "1.         mov     r9, rdi\n2.         lea     r8d, [rsi-1]\n3.         lea     r11d, [rsi-2]\n4.         xor     edi, edi\n5.         lea     r10, [r9+4]\n6. .L5:\n7.         mov     eax, r8d\n8.         sub     eax, edi\n9.         test    eax, eax\n10.        jle     .L2\n11.        mov     edx, r11d\n12.        mov     rax, r9\n13.        sub     edx, edi\n14.        lea     rsi, [r10+rdx*4]\n15. .L3:\n16.        mov     edx, DWORD PTR [rax]\n17.        mov     ecx, DWORD PTR [rax+4]\n18.        cmp     edx, ecx\n19.        jle     .L4\n20.        mov     DWORD PTR [rax], ecx\n21.        mov     DWORD PTR [rax+4], edx\n22. .L4:\n23.        add     rax, 4\n24.        cmp     rsi, rax\n25.        jne     .L3\n26. .L2:\n27.        add     edi, 1\n28.        jmp     .L5",
+     "note": "In the real exam each question was drawn at random from a pool of variants (usually 5); this is variant 1. The other variant in the pool is an insertion sort.",
+     "answer": "It is bubble sort of an int array v of length n, ascending.\n- r9 = v, r8d = n - 1, r11d = n - 2, edi = i = 0 (outer counter), r10 = v + 4.\n- .L5 (outer loop, step i): eax = n - 1 - i; if it is <= 0 skip the inner loop (.L2).\n- otherwise rax = &v[0] and rsi = v + 4 + 4·(n - 2 - i) = &v[n - 1 - i] is the end pointer.\n- .L3 (inner loop, j from 0 to n - 2 - i): edx = v[j], ecx = v[j+1]; if v[j] > v[j+1] (cmp/jle skips otherwise) swap them (lines 20-21); advance rax by 4 bytes (one int).\n- .L2: i++, jmp .L5.\nC equivalent: `for (i = 0; ; i++) for (j = 0; j < n - 1 - i; j++) if (v[j] > v[j+1]) swap(v[j], v[j+1]);`\nAfter pass i the largest i+1 elements are in their final places at the end. Note: as compiled, the outer loop has no exit (jmp .L5 is unconditional, there is no ret), so once i >= n - 1 it loops forever doing nothing; the original C outer loop evidently had no (reachable) termination condition.",
+     "rubric": [
+      "1.5p: identifies bubble sort (ascending) on an int array",
+      "1p: outer loop: i counter, inner range n-1-i",
+      "1.5p: inner loop: compare v[j], v[j+1] and swap if v[j] > v[j+1]; 4-byte stride",
+      "1p: notices the outer loop has no exit / gives an equivalent C program"
+     ],
+     "refs": [
+      "c7 s23",
+      "c8 s17"
+     ]
+    }
+   ]
+  }
+ ]
+}

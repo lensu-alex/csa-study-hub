@@ -1,0 +1,8 @@
+.DS_Store
+.venv/
+__pycache__/
+pdfs/
+pdfs-ro/
+txt/
+urls*.txt
+exams/results/

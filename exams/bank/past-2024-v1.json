@@ -1,0 +1,568 @@
+{
+ "id": "past-2024-v1",
+ "kind": "past",
+ "date": "2025-02-07",
+ "title": "Final exam 2024-25, variant 1 (7 February 2025)",
+ "focus": "The real 2024-25 final (variant 1), translated from Romanian, with the official answers. Number tables, 17 one-point short questions, MUX circuits, division without a divide instruction, linked lists and cache.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases, unsigned 16-bit",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Fill in the missing cells of row 1 (binary, octal, decimal, hexadecimal). All numbers are unsigned (natural) on 16 bits.",
+     "code": "binary              | octal  | decimal | hexadecimal\nb0000110001000001   | ?      | ?       | ?",
+     "answer": "binary 0000110001000001 = 3137 (2048+1024+64+1).\noctal: group bits by 3 from the right: 0 000 110 001 000 001 = o06101.\ndecimal: 3137.\nhex: 0000 1100 0100 0001 = 0x0C41.",
+     "rubric": [
+      "1p: octal o06101",
+      "1p: decimal 3137",
+      "1p: hex 0x0C41"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Fill in the missing cells of row 2. Unsigned, 16 bits.",
+     "code": "binary              | octal  | decimal | hexadecimal\n?                   | o04526 | ?       | ?",
+     "answer": "o04526: each octal digit is 3 bits: 0 000 100 101 010 110 = b0000100101010110.\ndecimal: 4*512+5*64+2*8+6 = 2048+320+16+6 = 2390.\nhex: 0000 1001 0101 0110 = 0x0956.",
+     "rubric": [
+      "1p: binary b0000100101010110",
+      "1p: decimal 2390",
+      "1p: hex 0x0956"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Fill in the missing cells of row 3. Unsigned, 16 bits.",
+     "code": "binary              | octal  | decimal | hexadecimal\n?                   | ?      | 2419    | ?",
+     "answer": "2419 = 2048+256+64+32+16+2+1 = b0000100101110011.\noctal: 0 000 100 101 110 011 = o04563.\nhex: 0000 1001 0111 0011 = 0x0973.",
+     "rubric": [
+      "1p: binary b0000100101110011",
+      "1p: octal o04563",
+      "1p: hex 0x0973"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Fill in the missing cells of row 4. Unsigned, 16 bits.",
+     "code": "binary              | octal  | decimal | hexadecimal\n?                   | ?      | ?       | 0x05C7",
+     "answer": "0x05C7: each hex digit is 4 bits: 0000 0101 1100 0111 = b0000010111000111.\noctal: 0 000 010 111 000 111 = o02707.\ndecimal: 5*256+12*16+7 = 1280+192+7 = 1479.",
+     "rubric": [
+      "1p: binary b0000010111000111",
+      "1p: octal o02707",
+      "1p: decimal 1479"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Addition table: a and b are given in binary. Fill in a and b in hex, and a+b in decimal, binary and hex (unsigned).",
+     "code": "a binary    | a hex | b binary    | b hex | a+b dec | a+b binary | a+b hex\nb0000001001 | ?     | b0000111011 | ?     | ?       | ?          | ?",
+     "note": "Answers that take overflow into account are also accepted.",
+     "answer": "a = b0000001001 = 9 = 0x09; b = b0000111011 = 59 = 0x3B.\na+b = 9+59 = 68 = b0001000100 = 0x44.",
+     "rubric": [
+      "1p: a hex 0x09",
+      "1p: b hex 0x3B",
+      "1p: a+b decimal 68",
+      "1p: a+b binary b0001000100",
+      "1p: a+b hex 0x44"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s40"
+     ]
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Multiplication table: a and b are given in hex. Fill in a and b in binary, and a×b in decimal, binary and hex (unsigned).",
+     "code": "a binary | a hex | b binary | b hex | axb dec | axb binary | axb hex\n?        | 0x25  | ?        | 0x65  | ?       | ?          | ?",
+     "note": "Answers that take overflow into account are also accepted.",
+     "answer": "a = 0x25 = 37 = b0000100101; b = 0x65 = 101 = b0001100101.\na×b = 37×101 = 3737 = b111010011001 = 0xE99 (fits in 16 bits).",
+     "rubric": [
+      "1p: a binary b0000100101",
+      "1p: b binary b0001100101",
+      "1p: a×b decimal 3737",
+      "1p: a×b binary 111010011001",
+      "1p: a×b hex 0xE99"
+     ],
+     "refs": [
+      "c1 s28",
+      "c5 s18"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement, 12-bit integers",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Fill in octal, decimal and hex for the 12-bit two's complement integer given in binary (the binary is written with 10 bits; extend it with the sign bit).",
+     "code": "binary        | octal  | decimal | hexadecimal\nb1100011110   | ?      | ?       | ?",
+     "note": "Officially, answers that used only the 10 written bits for octal/hex (1 instead of 7 or F in the leading digit) were also accepted.",
+     "answer": "b1100011110 sign-extended to 12 bits: 1111 0001 1110.\noctal: 111 100 011 110 = o7436.\nhex: 0xF1E.\ndecimal: 0xF1E = 3870 unsigned, 3870-4096 = -226 (or: invert+1 gives 000011100010 = 226, so -226).",
+     "rubric": [
+      "1p: octal o7436",
+      "1p: decimal -226",
+      "1p: hex 0xF1E"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Fill in binary, decimal and hex for the 12-bit two's complement integer given in octal.",
+     "code": "binary        | octal  | decimal | hexadecimal\n?             | o1664  | ?       | ?",
+     "answer": "o1664 = 001 110 110 100 = b001110110100 (MSB 0, so positive).\ndecimal 1*512+6*64+6*8+4 = 948.\nhex 0011 1011 0100 = 0x3B4.",
+     "rubric": [
+      "1p: binary b001110110100",
+      "1p: decimal 948",
+      "1p: hex 0x3B4"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 4,
+     "q": "a is given in binary, b in decimal (12-bit two's complement). Fill in a in decimal and hex, b in binary and hex.",
+     "code": "a dec | a binary     | a hex | b dec | b binary | b hex\n?     | b1010110110  | ?     | -24   | ?        | ?",
+     "answer": "a = b1010110110 (10 bits written), sign-extended: 1110 1011 0110 = 0xEB6. Value: 0xEB6 = 3766, 3766-4096 = -330 (check: 10-bit 694-1024 = -330).\nb = -24: 24 = 000000011000, invert 111111100111, +1 = 111111101000 = 0xFE8.\n(The official sheet says a hex = 0xDB6; that is wrong: 0xDB6 = 1101 1011 0110 = -586. Correct is 0xEB6.)",
+     "rubric": [
+      "1p: a decimal -330",
+      "1p: a hex 0xEB6",
+      "1p: b binary 111111101000",
+      "1p: b hex 0xFE8"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2d",
+     "points": 3,
+     "q": "Fill in the product a×b (a and b from the previous row) in decimal, binary and hex.",
+     "code": "axb dec | axb binary | axb hex\n?       | ?          | ?",
+     "note": "Answers that take overflow into account are also accepted.",
+     "answer": "a×b = (-330)×(-24) = 7920 = b1111011110000 = 0x1EF0. This does not fit in 12-bit two's complement (max 2047): it needs 14 bits as a signed number. Kept to 12 bits the result wraps to 0xEF0 = -272 (overflow); both were accepted.",
+     "rubric": [
+      "1p: decimal 7920",
+      "1p: binary 1111011110000",
+      "1p: hex 0x1EF0 (or overflow answer 0xEF0 / -272 explained)"
+     ],
+     "refs": [
+      "c5 s24",
+      "c1 s45"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 1,
+     "q": "Who built the first computing systems that represented numbers in floating point?",
+     "answer": "Konrad Zuse (Z1–Z3 used binary floating-point numbers).",
+     "rubric": [
+      "1p: Konrad Zuse"
+     ],
+     "refs": [
+      "c1 s9"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 1,
+     "q": "French mathematician after whom a programming language of the 1980s–90s was named; one of the first Europeans to build a mechanical calculator.",
+     "answer": "Blaise Pascal (the Pascaline; the Pascal language).",
+     "rubric": [
+      "1p: Blaise Pascal"
+     ],
+     "refs": [
+      "c1 s4"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 1,
+     "q": "Mendeleev's table has 118 elements. Each element can have at most 7 bonds with other atoms. How many bits does a fixed-length encoding of the formula H2O have?",
+     "answer": "20 bits. An element needs ceil(log2 118) = 7 bits; the count of atoms of that element (at most 7) needs 3 bits; so 10 bits per (element, count) pair, and H2O has two pairs (H,2) and (O,1): 2 × 10 = 20 bits.",
+     "rubric": [
+      "1p: 20 bits. An element needs ceil(log2 118) = 7 bits; the count of atoms of that element"
+     ],
+     "refs": [
+      "c2 s29",
+      "c2 s30"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 1,
+     "q": "A binary number made of n ones has value 2^n − 1. Analogously, what is the decimal value of a number written in hexadecimal as n digits of 1?",
+     "answer": "(16^n − 1)/(16 − 1) = (16^n − 1)/15 (geometric series 1 + 16 + … + 16^(n−1)).",
+     "rubric": [
+      "1p: (16^n − 1)/(16 − 1) ="
+     ],
+     "refs": [
+      "c1 s19"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 1,
+     "q": "a and b are 2-bit naturals (a = a1a0, b = b1b0). Write a logic expression (AND, OR, NOT, XOR) that checks whether a equals b.",
+     "answer": "NOT(a1 XOR b1) AND NOT(a0 XOR b0) (equivalently NOT((a1 XOR b1) OR (a0 XOR b0))): each pair of bits must be equal.",
+     "rubric": [
+      "1p: NOT(a1 XOR b1) AND NOT(a0 XOR b0)"
+     ],
+     "refs": [
+      "c3 s23",
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 1,
+     "q": "Simplify as much as possible: (A AND B) OR (A XOR B).",
+     "answer": "A OR B (AB covers 11, A XOR B covers 01 and 10: together exactly OR).",
+     "rubric": [
+      "1p: A OR B"
+     ],
+     "refs": [
+      "c3 s21",
+      "c3 s23"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 1,
+     "q": "A system has no multiplication instruction for naturals, only addition a + b. We want a×b using as few additions as possible. How many additions are needed?",
+     "answer": "min(a, b) − 1: add the larger number to itself min(a,b) − 1 times. (A doubling/shift-and-add scheme using a+a would need only O(log) additions; this was not the official answer but is a correct improvement.)",
+     "rubric": [
+      "1p: min(a, b) − 1"
+     ],
+     "refs": [
+      "c5 s18"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 1,
+     "q": "In IEEE single-precision float, what is the hexadecimal representation of −16?",
+     "answer": "0xC1800000 (−16 = −1.0 × 2^4: sign 1, exponent 4+127 = 131 = 10000011, mantissa 0).",
+     "rubric": [
+      "1p: 0xC1800000"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "3i",
+     "points": 1,
+     "q": "In IEEE single-precision float, what is the hexadecimal representation of −3.875?",
+     "answer": "0xC0780000 (3.875 = 11.111b = 1.1111b × 2^1: sign 1, exponent 128 = 10000000, mantissa 1111000…0).",
+     "rubric": [
+      "1p: 0xC0780000"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "3j",
+     "points": 1,
+     "q": "A and B are IEEE 754 32-bit floats. What does this sequence do? NOT(((A >> 23) AND 0x000000FF) XOR ((B AND 0x7F800000) >> 23))",
+     "answer": "It checks whether A and B have the same exponent: both sides extract the 8 exponent bits; XOR is 0 exactly where they agree, so after NOT the low 8 bits are all 1 iff the exponents are equal.",
+     "rubric": [
+      "1p: It checks whether A and B have the same exponent"
+     ],
+     "refs": [
+      "c5 s43",
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "3k",
+     "points": 1,
+     "q": "On RISC-V we have: add x5, x1, x2 followed by sub x6, x5, x3. What kind of hazard is this?",
+     "answer": "RAW (read after write, true data dependence): sub reads x5 before add has written it.",
+     "rubric": [
+      "1p: RAW"
+     ],
+     "refs": [
+      "c8 s8",
+      "c8 s9"
+     ]
+    },
+    {
+     "id": "3l",
+     "points": 1,
+     "q": "Memory hierarchy: L1 1 MB, 1 ns; L2 5 MB, 5 ns; L3 10 MB, 10 ns; RAM 32 GB, 50 ns. What is the minimum memory access time on this system?",
+     "answer": "1 ns: the best case is an L1 hit.",
+     "rubric": [
+      "1p: 1 ns"
+     ],
+     "refs": [
+      "c9 s18",
+      "c9 s20"
+     ]
+    },
+    {
+     "id": "3m",
+     "points": 1,
+     "q": "A variable suma counts how many odd numbers are in vector x. Give the logical/arithmetic expression without an if that updates suma correctly.",
+     "answer": "suma = suma + (x[i] & 1) (the LSB is 1 exactly for odd numbers).",
+     "rubric": [
+      "1p: suma = suma +"
+     ],
+     "refs": [
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "3n",
+     "points": 1,
+     "q": "The acronym SIMD means …",
+     "answer": "Single Instruction, Multiple Data.",
+     "rubric": [
+      "1p: Single Instruction, Multiple Data."
+     ],
+     "refs": [
+      "c9 s8"
+     ]
+    },
+    {
+     "id": "3o",
+     "points": 1,
+     "q": "The computing architecture known for its performance per Watt is …",
+     "answer": "RISC (e.g. ARM).",
+     "rubric": [
+      "1p: RISC"
+     ],
+     "refs": [
+      "c10 s33",
+      "c10 s31"
+     ]
+    },
+    {
+     "id": "3p",
+     "points": 1,
+     "q": "Java source code is not compiled directly to assembly, but to …",
+     "answer": "bytecode (Java bytecode, run by the Java Virtual Machine).",
+     "rubric": [
+      "1p: bytecode"
+     ],
+     "refs": [
+      "c7 s24"
+     ]
+    },
+    {
+     "id": "3q",
+     "points": 1,
+     "q": "GDDR memory is used in …",
+     "answer": "graphics cards (GPUs): it is their memory.",
+     "rubric": [
+      "1p: graphics cards"
+     ],
+     "refs": [
+      "c10 s4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "The multiplexer (MUX)",
+   "points": 12,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 2,
+     "q": "Draw (describe) the logic circuit of a MUX with two inputs I0, I1, one select signal s0 and one output Y.",
+     "code": "        +---------+\nI0 ---->|         |\n        |   MUX   |----> Y\nI1 ---->|         |\n        +----^----+\n             |\n             s0",
+     "answer": "Y = I0·!s0 + I1·s0. Circuit: s0 goes through a NOT gate; AND gate 1 gets I0 and !s0; AND gate 2 gets I1 and s0; an OR gate combines the two AND outputs into Y. When s0 = 0 Y = I0, when s0 = 1 Y = I1.",
+     "rubric": [
+      "1p: formula Y = I0·!s0 + I1·s0",
+      "1p: gates: NOT on s0, two ANDs, one OR"
+     ],
+     "refs": [
+      "c3 s53",
+      "c3 s54"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 4,
+     "q": "Write the logic function of a MUX with 4 inputs (I0, I1, I2, I3) and two select signals (s0, s1).",
+     "answer": "Y = I0·!s0·!s1 + I1·s0·!s1 + I2·!s0·s1 + I3·s0·s1 (s1s0 = 00 selects I0, 01 → I1, 10 → I2, 11 → I3).",
+     "rubric": [
+      "1p: term I0·!s0·!s1",
+      "1p: term I1·s0·!s1",
+      "1p: term I2·!s0·s1",
+      "1p: term I3·s0·s1 combined with OR"
+     ],
+     "refs": [
+      "c3 s53",
+      "c3 s54"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 6,
+     "q": "In x86/x87 we saw the instruction xchg (swaps two values). Implement it for two digital variables A and B: draw a circuit with two outputs that are either (A, B) or (B, A) depending on a select signal s (if s = 0 the order is swapped, otherwise not). Use MUXes as much as possible. Also write the logic functions.",
+     "answer": "Two 2-input MUXes, both with inputs A and B. Functions: Y0 = A·s + B·!s and Y1 = A·!s + B·s. So s = 1: (Y0, Y1) = (A, B); s = 0: (Y0, Y1) = (B, A).\nCircuit: MUX0 has I0 = B, I1 = A, select s, output Y0. MUX1 has I0 = A, I1 = B, select s, output Y1 (equivalently, same input order as MUX0 but its select is !s, through a NOT gate, as in the official drawing).",
+     "rubric": [
+      "2p: two MUXes, both fed with A and B",
+      "2p: Y0 = A·s + B·!s",
+      "2p: Y1 = A·!s + B·s (swap when s = 0)"
+     ],
+     "refs": [
+      "c3 s53",
+      "c3 s54"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Division without a divide instruction",
+   "points": 16,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 4,
+     "q": "A system supports basic x86 instructions (arithmetic, logic, jumps) but has no division (addition/subtraction and multiplication exist). Given naturals a > 1, b > 1, a ≥ b: write pseudo-code that computes the integer division a div b using repeated addition/subtraction. How many times is the addition (subtraction) used?",
+     "answer": "result = 0\nwhile a >= b:\n    a = a - b\n    result = result + 1\n(at the end a holds the remainder.) The subtraction is done floor(a/b) times (counting the increments of result as additions too is also fine, about 2·floor(a/b)).\nOfficial version: result = -1; while a >= 0: a = a - b; result = result + 1.",
+     "rubric": [
+      "2p: correct loop subtracting b and counting",
+      "2p: number of operations floor(a/b)"
+     ],
+     "refs": [
+      "c5 s30",
+      "c5 s37"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 12,
+     "q": "Now a ≫ b (a is much larger than b). Same as 5.1, but also use multiplication repeatedly to divide faster. How many times is the multiplication used?",
+     "answer": "Idea: subtract large multiples of b at once, namely powers of b (this is long division in base b). Find the largest power p = b^k ≤ a by repeated multiplication, subtract it and add b^(k−1) to the quotient; repeat.\nq = 0\nwhile a >= b:\n    p = b; t = 1            # p = b^k, t = b^(k-1)\n    while p*b <= a:\n        p = p*b; t = t*b\n    a = a - p\n    q = q + t\n(q = a div b, a = remainder.) Each outer pass removes one unit of a base-b digit of a: writing a = Σ B_i b^i, the number of passes is Σ_{i≥1} B_i and each pass with power b^i costs about i multiplications, so multiplications ≈ Σ_{i≥1} B_i · i (B_0 is the remainder). If the powers b, b², …, b^K (K = floor(log_b a)) are computed once and kept in memory, only K multiplications are needed and the number of subtractions is the digit sum ≤ (b−1)·log_b(a). Any correct method reaching about log2(a), log_b(a) or log2²(a) steps (e.g. doubling b and subtracting, binary long division) gets credit.",
+     "rubric": [
+      "4p: idea: subtract large multiples (powers of b, or doublings) found by multiplication",
+      "4p: correct pseudo-code that produces the quotient",
+      "4p: count of multiplications (≈ Σ B_i·i, or log_b a if powers are stored) / logarithmic complexity"
+     ],
+     "refs": [
+      "c5 s30",
+      "c5 s37"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Linked lists, memory and cache",
+   "points": 20,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 4,
+     "q": "A singly linked list of 4-byte integers (addresses are 4-byte naturals). The function add_node adds one element at the end and allocates HEAP memory at every call (through a syscall to the OS). We need to add a large number N of nodes. Describe two performance problems of add_node.",
+     "answer": "1) No locality for the cache: every node is allocated separately, wherever the allocator puts it, so nodes are not contiguous in memory; traversing the list causes many cache misses.\n2) Every call makes a syscall to allocate memory, and syscalls are slow (switch to the kernel); N syscalls for N nodes.\n(Also: half of the memory is spent on next-pointers.)",
+     "rubric": [
+      "2p: nodes not contiguous, poor cache locality",
+      "2p: one slow syscall per node"
+     ],
+     "refs": [
+      "c9 s30",
+      "c11 s17"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 8,
+     "q": "Propose solutions for the problems from 6.1. Hint: use operations on blocks of memory, not on individual elements.",
+     "answer": "Allocate memory in blocks: one allocation holds M ≫ 1 elements (an array of M ints), and the list becomes a list of arrays (an \"unrolled linked list\"). The next-pointer is stored only once, at the end of each block. Elements inside a block are contiguous, so the cache prefetches them together (locality), and only N/M allocations/syscalls are needed instead of N.",
+     "rubric": [
+      "3p: allocate blocks of M elements (list of arrays)",
+      "3p: contiguous elements give cache locality",
+      "2p: number of syscalls drops to N/M"
+     ],
+     "refs": [
+      "c9 s30",
+      "c11 s17"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 2,
+     "q": "For the solution from 6.2, analyse the storage efficiency (data versus addresses of next nodes).",
+     "answer": "Before: each 4-byte value needs a 4-byte pointer, 50% efficiency. Now: N/M pointers for N values, efficiency M/(M+1) per block (4M data bytes out of 4M+4). For large M this almost doubles the storage efficiency (close to 100%).",
+     "rubric": [
+      "1p: N/M pointers instead of N",
+      "1p: efficiency M/(M+1), nearly double the original 50%"
+     ],
+     "refs": [
+      "c9 s30"
+     ]
+    },
+    {
+     "id": "6d",
+     "points": 6,
+     "q": "With the solution above, explain how you access element i (0 ≤ i ≤ N−1) and how you maximize cache use. Assume a cache line has 512 bytes.",
+     "answer": "Element i is in block i div M, at index i mod M inside that block (walk i div M next-pointers, then index the array). Choose M = 2^m so div and mod become bit operations: block = i >> m, index = i & (M−1). Pick the block size to match the cache line: a 512-byte line holds 512/4 = 128 ints, so M = 128 (m = 7) or a multiple of it, with blocks aligned to the line; then reading a block costs one miss followed by 127 hits.\n(The official sheet says m = 10 and \"after a miss, 128 hits\"; with 4-byte ints and 512-byte lines a line holds 128 elements, so m = 7 matches a line; m = 10 means a block of 8 lines, which also works with sequential prefetch.)",
+     "rubric": [
+      "2p: block index i div M, offset i mod M",
+      "2p: M power of two so div/mod are shift/AND",
+      "2p: block size matched to the 512-byte cache line (128 ints), about 1 miss then hits"
+     ],
+     "refs": [
+      "c9 s30",
+      "c11 s32"
+     ]
+    }
+   ]
+  }
+ ]
+}

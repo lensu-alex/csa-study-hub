@@ -1,0 +1,589 @@
+{
+ "id": "past-2023-v1",
+ "kind": "past",
+ "date": "2024-02-09",
+ "title": "Final exam 2023-24, variant 1 (9 February 2024)",
+ "focus": "The real 2023-24 final (variant 1), translated from Romanian, with the official answers. Number tables, 17 short questions, adding a signed and an unsigned number, IEEE 754 bit manipulation, branchless binary search and cache layout.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases, unsigned 12-bit",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Fill in the missing cells of row 1. All numbers are unsigned (natural) on 12 bits.",
+     "code": "binary         | octal  | decimal | hexadecimal\nb000111100110   | ?      | ?       | ?",
+     "answer": "000 111 100 110 = o0746; 256+128+64+32+4+2 = 486; 0001 1110 0110 = 0x1E6.",
+     "rubric": [
+      "1p: octal o0746",
+      "1p: decimal 486",
+      "1p: hex 0x1E6"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Fill in the missing cells of row 2. Unsigned, 12 bits.",
+     "code": "binary         | octal  | decimal | hexadecimal\n?               | o0471  | ?       | ?",
+     "answer": "o0471 = 000 100 111 001 = b000100111001; 4*64+7*8+1 = 313; 0001 0011 1001 = 0x139.",
+     "rubric": [
+      "1p: binary b000100111001",
+      "1p: decimal 313",
+      "1p: hex 0x139"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Fill in the missing cells of row 3. Unsigned, 12 bits.",
+     "code": "binary         | octal  | decimal | hexadecimal\n?               | ?      | 282     | ?",
+     "answer": "282 = 256+16+8+2 = b000100011010; octal 000 100 011 010 = o0432; hex 0001 0001 1010 = 0x11A.",
+     "rubric": [
+      "1p: binary b000100011010",
+      "1p: octal o0432",
+      "1p: hex 0x11A"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Fill in the missing cells of row 4. Unsigned, 12 bits.",
+     "code": "binary         | octal  | decimal | hexadecimal\n?               | ?      | ?       | 0x0AA",
+     "answer": "0x0AA = 0000 1010 1010 = b000010101010; octal 000 010 101 010 = o0252; decimal 10*16+10 = 170.",
+     "rubric": [
+      "1p: binary b000010101010",
+      "1p: octal o0252",
+      "1p: decimal 170"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Addition table: a and b given in binary (unsigned, 12 bits). Fill in a and b in hex, and a+b in decimal, binary and hex.",
+     "code": "a binary      | a hex | b binary      | b hex | a+b dec | a+b binary | a+b hex\nb000100011111 | ?     | b000101001001 | ?     | ?       | ?          | ?",
+     "note": "Answers that take overflow into account are also accepted.",
+     "answer": "a = b000100011111 = 0x11F = 287; b = b000101001001 = 0x149 = 329.\na+b = 616 = b001001101000 = 0x268.",
+     "rubric": [
+      "1p: a hex 0x11F",
+      "1p: b hex 0x149",
+      "1p: a+b decimal 616",
+      "1p: a+b binary b001001101000",
+      "1p: a+b hex 0x268"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s40"
+     ]
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Multiplication table: a and b given in hex (unsigned, 12 bits). Fill in a and b in binary, and a×b in decimal, binary and hex.",
+     "code": "a binary | a hex | b binary | b hex | axb dec | axb binary | axb hex\n?        | 0x159 | ?        | 0x0F6 | ?       | ?          | ?",
+     "note": "Answers that take overflow into account are also accepted.",
+     "answer": "a = 0x159 = 345 = b000101011001; b = 0x0F6 = 246 = b000011110110.\na×b = 345×246 = 84870 = 0b10100101110000110 = 0x14B86 (17 bits). On 12 bits this overflows: keeping the low 12 bits gives 0xB86 = 2950, also accepted.",
+     "rubric": [
+      "1p: a binary b000101011001",
+      "1p: b binary b000011110110",
+      "1p: a×b decimal 84870",
+      "1p: a×b binary 10100101110000110",
+      "1p: a×b hex 0x14B86 (or the 12-bit overflow value 0xB86)"
+     ],
+     "refs": [
+      "c1 s28",
+      "c5 s18"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement, 12-bit integers",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Fill in octal, decimal and hex for this 12-bit two's complement integer.",
+     "code": "binary         | octal  | decimal | hexadecimal\nb110111110100   | ?      | ?       | ?",
+     "answer": "octal 110 111 110 100 = o6764; hex 1101 1111 0100 = 0xDF4; decimal: 0xDF4 = 3572, 3572−4096 = −524 (invert+1: 001000001100 = 524).",
+     "rubric": [
+      "1p: octal o6764",
+      "1p: decimal -524",
+      "1p: hex 0xDF4"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Fill in binary, decimal and hex for this 12-bit two's complement integer.",
+     "code": "binary         | octal  | decimal | hexadecimal\n?               | o6354  | ?       | ?",
+     "answer": "o6354 = 110 011 101 100 = b110011101100; hex 0xCEC; decimal 3308−4096 = −788.",
+     "rubric": [
+      "1p: binary b110011101100",
+      "1p: decimal -788",
+      "1p: hex 0xCEC"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 4,
+     "q": "a is given in binary and b in decimal (12-bit two's complement). Fill in a in decimal and hex, b in binary and hex.",
+     "code": "a dec | a binary      | a hex | b dec | b binary | b hex\n?     | b101010000111 | ?     | -15   | ?        | ?",
+     "answer": "a = b101010000111 = 0xA87 = 2695 unsigned, 2695−4096 = −1401.\nb = −15: 15 = 000000001111, invert 111111110000, +1 = b111111110001 = 0xFF1.",
+     "rubric": [
+      "1p: a decimal -1401",
+      "1p: a hex 0xA87",
+      "1p: b binary b111111110001",
+      "1p: b hex 0xFF1"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2d",
+     "points": 3,
+     "q": "Fill in the product a×b (a, b from the previous row) in decimal, binary and hex.",
+     "code": "axb dec | axb binary | axb hex\n?       | ?          | ?",
+     "note": "Answers that take overflow into account are also accepted.",
+     "answer": "(−1401)×(−15) = 21015 = b101001000010111 = 0x5217. This exceeds the 12-bit range (max 2047); wrapped to 12 bits it would be 0x217 = 535 (overflow), also accepted.",
+     "rubric": [
+      "1p: decimal 21015",
+      "1p: binary 101001000010111",
+      "1p: hex 0x5217"
+     ],
+     "refs": [
+      "c5 s24",
+      "c1 s45"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 1,
+     "q": "Who wrote the first COBOL compiler?",
+     "answer": "Grace Hopper.",
+     "rubric": [
+      "1p: Grace Hopper."
+     ],
+     "refs": [
+      "c1 s14"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 1,
+     "q": "Who wrote a large part of the assembly code used for the Apollo mission?",
+     "answer": "Margaret Hamilton.",
+     "rubric": [
+      "1p: Margaret Hamilton."
+     ],
+     "refs": [
+      "c1 s14"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 1,
+     "q": "We use 32 bits to count the seconds since 1 January 1970 (UNIX time). If one of the 32 bits is reserved for the sign, in what year do we get an overflow? (assume a year has 31556926 ≈ 2^25 seconds)",
+     "answer": "1970 + 2^31/2^25 = 1970 + 64 = 2034 with the given approximation (with the exact 31556926 s/year it is 2038, the real \"year 2038 problem\"; both are fine).",
+     "rubric": [
+      "1p: 1970 + 2^31/2^25 = 1970 + 64 = 2034 with the given approximation"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s45"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 1,
+     "q": "a is a natural on n bits and b a natural on m bits. On how many bits is the sum a + b?",
+     "answer": "max(n, m) + 1 bits.",
+     "rubric": [
+      "1p: max(n, m) + 1 bits."
+     ],
+     "refs": [
+      "c1 s40"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 1,
+     "q": "Entropy computed with log base 2 is in bits. In what logarithm base should we compute so that the result is in bytes?",
+     "answer": "2^8 = 256 (1 byte = 8 bits, log_256 x = log_2 x / 8).",
+     "rubric": [
+      "1p: 2^8 = 256"
+     ],
+     "refs": [
+      "c2 s16",
+      "c2 s17"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 1,
+     "q": "What is the representation of the natural number B in base B, for B > 1?",
+     "answer": "10 (one times B^1 plus zero).",
+     "rubric": [
+      "1p: 10"
+     ],
+     "refs": [
+      "c1 s19"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 1,
+     "q": "A piece of code should return 420, but we find 164. What happens?",
+     "answer": "Overflow: the result is stored on 8 bits (unsigned), 420 mod 256 = 164.",
+     "rubric": [
+      "1p: Overflow: the result is stored on 8 bits"
+     ],
+     "refs": [
+      "c1 s45"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 1,
+     "q": "a, b are n-bit naturals and a + b − (a OR b) = a ??? b. Which logic operation balances the equation?",
+     "answer": "AND (a + b = (a OR b) + (a AND b)).",
+     "rubric": [
+      "1p: AND"
+     ],
+     "refs": [
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "3i",
+     "points": 1,
+     "q": "A computer has a Floating-Point Unit (FPU) that is made 2 times faster. In a program 20% of the operations are FP. What is the speed-up of the program?",
+     "answer": "1/(0.8 + 0.2/2) = 1/0.9 ≈ 1.11 (Amdahl's law).",
+     "rubric": [
+      "1p: 1/(0.8 + 0.2/2) = 1/0.9 ≈ 1.11"
+     ],
+     "refs": [
+      "c9 s16",
+      "c10 s18"
+     ]
+    },
+    {
+     "id": "3j",
+     "points": 1,
+     "q": "A code sequence is 40% parallelizable. With any number s of processing cores, what is the maximum possible speed-up?",
+     "answer": "1/(1 − 0.4) = 1/0.6 ≈ 1.67 (Amdahl's law with s → ∞).",
+     "rubric": [
+      "1p: 1/(1 − 0.4) = 1/0.6 ≈ 1.67"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    },
+    {
+     "id": "3k",
+     "points": 1,
+     "q": "a, b, c are binary variables. Simplify as much as possible: (a + b)·(!a + !b)",
+     "answer": "a XOR b (expanding: a!b + !ab).",
+     "rubric": [
+      "1p: a XOR b"
+     ],
+     "refs": [
+      "c3 s23",
+      "c3 s36"
+     ]
+    },
+    {
+     "id": "3l",
+     "points": 1,
+     "q": "a, b, c are binary variables. Simplify as much as possible: (a + b)·(b + c)·(a + !b)·(b + !c)",
+     "answer": "ab: (a + b)(a + !b) = a and (b + c)(b + !c) = b.",
+     "rubric": [
+      "1p: ab:"
+     ],
+     "refs": [
+      "c3 s36"
+     ]
+    },
+    {
+     "id": "3m",
+     "points": 1,
+     "q": "You must compute a mod m where m is a power of 2, m = 2^M. How? Simplify the logic expression as much as possible.",
+     "answer": "a & (m − 1) (keep the low M bits).",
+     "rubric": [
+      "1p: a &"
+     ],
+     "refs": [
+      "c11 s32",
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "3n",
+     "points": 1,
+     "q": "a, b are N-bit naturals. You must compute a − b, but the system has no two's complement representation and only knows +, ×, div, mod (all logic operations exist). Assume a − b is also a natural. How do you subtract for general a, b, N?",
+     "answer": "(a + not(b) + 1) & (2^N − 1), or equivalently (a + (2^N − 1)×b) & (2^N − 1): add the two's complement of b and drop the carry out of N bits.",
+     "rubric": [
+      "1p: (a + not(b) + 1) &"
+     ],
+     "refs": [
+      "c1 s41",
+      "c1 s38"
+     ]
+    },
+    {
+     "id": "3o",
+     "points": 1,
+     "q": "Registers R1…R9. Assembly code has R2 <- R4 + R7 followed by R2 <- R1 + R3. What kind of hazard is this?",
+     "answer": "WAW (write after write, output dependence): both write R2.",
+     "rubric": [
+      "1p: WAW"
+     ],
+     "refs": [
+      "c8 s8"
+     ]
+    },
+    {
+     "id": "3p",
+     "points": 1,
+     "q": "HxD is …",
+     "answer": "a hex editor (for viewing/editing binary files, disks and process memory).",
+     "rubric": [
+      "1p: a hex editor"
+     ],
+     "refs": [
+      "c12 s8"
+     ]
+    },
+    {
+     "id": "3q",
+     "points": 1,
+     "q": "What is the magic number of a valid bootloader?",
+     "answer": "0xAA55 (bytes 0x55 0xAA at the end of the 512-byte boot sector).",
+     "rubric": [
+      "1p: 0xAA55"
+     ],
+     "refs": [
+      "c12 s4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Adding a two's complement integer and a natural",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 3,
+     "q": "We add a + b where a is an integer (two's complement) and b is a natural, both on N bits. For N = 3 bits, what are the min/max values of a, b and a + b?",
+     "answer": "−4 ≤ a ≤ 3, 0 ≤ b ≤ 7, so −4 ≤ a + b ≤ 10.",
+     "rubric": [
+      "1p: a in [−4, 3]",
+      "1p: b in [0, 7]",
+      "1p: a+b in [−4, 10]"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s17"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 3,
+     "q": "For general N, what are the min/max values of a, b and a + b? On how many bits is a + b?",
+     "answer": "−2^(N−1) ≤ a ≤ 2^(N−1) − 1, 0 ≤ b ≤ 2^N − 1, so −2^(N−1) ≤ a + b ≤ 2^N + 2^(N−1) − 2. The result needs N + 1 bits (the range has fewer than 2^(N+1) values). N + 2 bits is also accepted: N + 1 as before plus one bit telling whether the (N+1)-bit result is natural or two's complement.",
+     "rubric": [
+      "1p: ranges of a and b",
+      "1p: range of a+b",
+      "1p: N+1 bits (N+2 accepted)"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s40"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 10,
+     "q": "Explain how the binary addition is done in this case. Discuss the cases by the MSBs of a and b and give the interval of the result in each case (no circuit, just the method and how to interpret the result).",
+     "answer": "Write a = Σ_{i=0}^{N−2} a_i 2^i − a_{N−1} 2^(N−1) and b = Σ_{i=0}^{N−2} b_i 2^i + b_{N−1} 2^(N−1); only bit N−1 differs between natural and two's complement.\n1) a_{N−1} = b_{N−1} = 0: ordinary addition of two naturals of N−1 bits; result positive, in [0, 2^N − 2].\n2) a_{N−1} = b_{N−1} = 1: the −2^(N−1) of a cancels the +2^(N−1) of b, so add only the low N−1 bits normally; result positive, in [0, 2^N − 2].\n3) a_{N−1} = 0, b_{N−1} = 1: a natural on N−1 bits plus a natural on N bits, both positive; result in [2^(N−1), 2^N + 2^(N−1) − 2], read as a natural on N+1 bits.\n4) a_{N−1} = 1, b_{N−1} = 0: a negative plus a natural smaller than 2^(N−1): an ordinary two's complement addition; result in [−2^(N−1), 2^(N−1) − 2] (official sheet: [−2^(N−1), 2^N − 1]), interpreted as two's complement.\nSo: look at the two MSBs, add the low N−1 bits with the usual adder, and use the MSB case to decide the top bit(s) and whether to read the result as natural or two's complement.",
+     "rubric": [
+      "2p: split off the MSB: −a_{N−1}2^(N−1) vs +b_{N−1}2^(N−1)",
+      "2p: case both MSB 0, interval [0, 2^N − 2]",
+      "2p: case both MSB 1, weights cancel, interval [0, 2^N − 2]",
+      "2p: case a MSB 0, b MSB 1: positive, up to 2^N + 2^(N−1) − 2",
+      "2p: case a MSB 1, b MSB 0: two's complement result, can be negative; interpretation explained"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s41"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "IEEE 754 single precision",
+   "points": 14,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 4,
+     "q": "a is a 32-bit IEEE FP number. Write short arithmetic/logic sequences that extract from a the variables sign, exponent and mantissa, containing only the bits with those meanings.",
+     "answer": "sign = a >> 31 (logical shift)\nexponent = (a >> 23) & 0x000000FF\nmantissa = a & 0x007FFFFF",
+     "rubric": [
+      "1p: sign = a >> 31",
+      "1.5p: exponent = (a >> 23) & 0xFF",
+      "1.5p: mantissa = a & 0x7FFFFF"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 6,
+     "q": "Write pseudo-code that computes int(a), the integer part of the float a. You may use the 3 variables from 5.1.",
+     "answer": "E = exponent − 127\nif E < 0: return 0                 # |a| < 1\nif E > 30: return overflow         # does not fit in a 32-bit int\nif E < 23: x = (1 << E) | (mantissa >> (23 − E))\nelse:      x = (1 << E) | (mantissa << (E − 23))\nif sign == 1: x = not(x) + 1       # two's complement negation\nreturn x\n(The implicit leading 1 is put back with 1 << E; the mantissa bits are aligned so that the binary point falls after bit 0; the fractional bits shifted out are dropped, i.e. truncation toward zero.)",
+     "rubric": [
+      "1p: unbiased exponent E = exponent − 127",
+      "1p: E < 0 gives 0, too large E gives overflow",
+      "2p: hidden 1 plus mantissa shifted by 23 − E (or E − 23)",
+      "1p: fractional bits dropped",
+      "1p: sign applied with two's complement"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s42"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 4,
+     "q": "A floating-point format has a mantissa of M bits. What is the maximum number of decimal digits (base 10) it can hold?",
+     "answer": "floor(M · log10 2) ≈ M/3 (log10 2 ≈ 0.301): M binary digits carry as much precision as M·log10(2) decimal digits. For M = 23 (24 with the hidden bit) this is about 7 digits.",
+     "rubric": [
+      "2p: M·log10(2)",
+      "1p: floor, ≈ M/3",
+      "1p: justification (2^M ≈ 10^d)"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Binary search, branches and memory",
+   "points": 18,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 3,
+     "q": "In Seminar 0x00 we discussed binary search. Compilers often do not like recursive code. Rewrite the (recursive) binary search from Seminar 0x00 without recursion.",
+     "answer": "int l = 0, r = n - 1;\nwhile (l <= r) {\n    int mid = l + (r - l) / 2;\n    if (arr[mid] == x) return mid;\n    if (arr[mid] > x) r = mid - 1;\n    else l = mid + 1;\n}\nreturn NOT_FOUND;\n(The official solution has the same shape, but it mixes the names left/l, right/r and tests arr[mid] after the loop, where mid is out of scope; the version above is a correct one.)",
+     "rubric": [
+      "1p: loop over an interval [l, r] instead of recursive calls",
+      "1p: mid computed without overflow, l/r updated",
+      "1p: correct termination and NOT_FOUND"
+     ],
+     "refs": [
+      "c8 s20"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 3,
+     "q": "How many jumps (branches) are in the code from 6.1? Predict the jumps or try to remove them. Explain where you can do this and where you cannot.",
+     "answer": "Two conditional jumps in the official version (three if the == test is kept inside the loop): the loop test while (l < r) is almost always taken, so a predictor guesses it right and misses only once, at exit. The comparison if (arr[mid] > x) depends on the data and goes either way about 50% of the time, so it cannot be predicted well; it can only be removed by computing the new bounds arithmetically (conditional move), not predicted.",
+     "rubric": [
+      "1p: identifies the loop branch and the comparison branch",
+      "1p: loop branch is predictable (one miss)",
+      "1p: data-dependent branch unpredictable; remove it instead (cmov/arithmetic)"
+     ],
+     "refs": [
+      "c8 s21",
+      "c8 s22"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 6,
+     "q": "You have the code below. Is it equivalent to binary search? How does it differ? For the new code, remove the jump with an arithmetic/logic expression. Which instruction will the compiler use?",
+     "code": "int *base = arr, len = n;\nwhile (len > 1) {\n    int mid = len / 2;\n    if (base[mid - 1] < x)\n        base = base + mid;\n    len = len - mid;\n}\nif (*base == x) return *base;\nelse return NOT_FOUND;",
+     "answer": "Yes, it is a binary search: instead of left/right it keeps the start (base) and length (len) of the section still searched. It differs in that it always does exactly ceil(log2 n) iterations (no early exit when x is found), so the loop branch is perfectly predictable. (If len = len − mid were only on the else branch it would do fewer iterations, but the branch could not be removed.) The if becomes: base = base + (base[mid − 1] < x) * mid; the compiler implements it with cmov (conditional move), no jump.",
+     "rubric": [
+      "1p: equivalent, base + length instead of left/right",
+      "2p: always ceil(log2 n) iterations, loop branch predictable",
+      "2p: branchless form base += (base[mid−1] < x) * mid",
+      "1p: cmov (conditional move)"
+     ],
+     "refs": [
+      "c7 s20",
+      "c8 s21"
+     ]
+    },
+    {
+     "id": "6d",
+     "points": 6,
+     "q": "Does the algorithm from 6.3 access memory efficiently? If yes, when? Modify it so that it accesses memory as efficiently as possible.",
+     "answer": "Only at the end: the last pivots are close to each other (same cache lines), but at the beginning the pivots are far apart in memory (n/2, n/4, …), so each step is a cache miss.\nSolution: store the elements not in sorted order but in the order in which the pivots are visited: the BFS order of the implicit binary search tree (Eytzinger layout, children of k at 2k and 2k+1). The search becomes: k = 1; while (k <= n) k = 2*k + (arr[k] < x); The first levels of the tree are then in the same few cache lines, and the next lines can be prefetched. (Details: https://cglab.ca/~morin/misc/arraylayout/)",
+     "rubric": [
+      "1p: efficient only near the end, pivots close",
+      "1p: early pivots far apart, cache misses",
+      "2p: reorder the array in BFS / Eytzinger order",
+      "2p: search loop k = 2k + (arr[k] < x) (branchless) and why it helps the cache"
+     ],
+     "refs": [
+      "c9 s30",
+      "c9 s20"
+     ]
+    }
+   ]
+  }
+ ]
+}

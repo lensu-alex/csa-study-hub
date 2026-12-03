@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assembly Lab · CSA</title>
+<link rel="stylesheet" href="assets/app.css?v=1">
+<link rel="stylesheet" href="assets/asm.css?v=1">
+<script>try { var t = localStorage.getItem('csa.theme'); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html#/" aria-label="CSA Study Hub, home">
+    <span class="brand-mark">0x</span>
+    <span class="brand-name">CSA <span>study hub</span></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="index.html#/">Lectures</a>
+    <a href="index.html#/quiz">Quizzes</a>
+    <a href="index.html#/cards">Flashcards</a>
+    <a href="index.html#/cheats">Cheat sheet</a>
+    <a href="index.html#/glossary">Glossary</a>
+    <a href="asm.html" aria-current="page">Assembly</a>
+    <a href="exams.html">Exams</a>
+  </nav>
+  <span class="top-fill"></span>
+  <button id="theme" class="icon-btn" type="button" title="Switch between light and dark" aria-label="Switch between light and dark">◐</button>
+</header>
+
+<main id="app"><p class="boot">Loading…</p></main>
+
+<script src="assets/x86.js?v=1"></script>
+<script src="assets/gdb.js?v=1"></script>
+<script src="data/asm-lessons.js?v=1"></script>
+<script src="data/asm-exercises.js?v=1"></script>
+<script src="data/asm-tests.js?v=1"></script>
+<script src="assets/asm.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,531 @@
+{
+ "id": "exam02",
+ "title": "Practice exam 2",
+ "focus": "Bases and two's complement tables, short questions, Boolean simplification + NAND and MUX circuits, IEEE 754 limits, caches (address split, hit/miss trace, AMAT).",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases: 16-bit natural numbers",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Row 1: the hex value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+--------+-------+---------+--------+\n| binary | octal | decimal | hex    |\n+--------+-------+---------+--------+\n| ?      | ?     | ?       | 0x7B2E |\n+--------+-------+---------+--------+",
+     "answer": "Given hex 0x7B2E. binary: b0111101100101110; octal: o075456; decimal: 31534.\nWorking: 31534 = 0x7B2E; hex digits are groups of 4 bits (0111 1011 0010 1110), octal digits are groups of 3 bits from the right (000 111 101 100 101 110 = 075456), decimal = 16384 + 8192 + 4096 + 2048 + 512 + 256 + 32 + 8 + 4 + 2 = 31534.",
+     "rubric": [
+      "1p: binary = b0111101100101110",
+      "1p: octal = o075456",
+      "1p: decimal = 31534"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Row 2: the binary value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+-------------------+-------+---------+-----+\n| binary            | octal | decimal | hex |\n+-------------------+-------+---------+-----+\n| b0001111100001001 | ?     | ?       | ?   |\n+-------------------+-------+---------+-----+",
+     "answer": "Given binary b0001111100001001. octal: o017411; decimal: 7945; hex: 0x1F09.\nWorking: 7945 = 0x1F09; hex digits are groups of 4 bits (0001 1111 0000 1001), octal digits are groups of 3 bits from the right (000 001 111 100 001 001 = 017411), decimal = 4096 + 2048 + 1024 + 512 + 256 + 8 + 1 = 7945.",
+     "rubric": [
+      "1p: octal = o017411",
+      "1p: decimal = 7945",
+      "1p: hex = 0x1F09"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Row 3: the decimal value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+--------+-------+---------+-----+\n| binary | octal | decimal | hex |\n+--------+-------+---------+-----+\n| ?      | ?     | 50001   | ?   |\n+--------+-------+---------+-----+",
+     "answer": "Given decimal 50001. binary: b1100001101010001; octal: o141521; hex: 0xC351.\nWorking: 50001 = 0xC351; hex digits are groups of 4 bits (1100 0011 0101 0001), octal digits are groups of 3 bits from the right (001 100 001 101 010 001 = 141521), decimal = 32768 + 16384 + 512 + 256 + 64 + 16 + 1 = 50001.",
+     "rubric": [
+      "1p: binary = b1100001101010001",
+      "1p: octal = o141521",
+      "1p: hex = 0xC351"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Row 4: the octal value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+--------+---------+---------+-----+\n| binary | octal   | decimal | hex |\n+--------+---------+---------+-----+\n| ?      | o115107 | ?       | ?   |\n+--------+---------+---------+-----+",
+     "answer": "Given octal o115107. binary: b1001101001000111; decimal: 39495; hex: 0x9A47.\nWorking: 39495 = 0x9A47; hex digits are groups of 4 bits (1001 1010 0100 0111), octal digits are groups of 3 bits from the right (001 001 101 001 000 111 = 115107), decimal = 32768 + 4096 + 2048 + 512 + 64 + 4 + 2 + 1 = 39495.",
+     "rubric": [
+      "1p: binary = b1001101001000111",
+      "1p: decimal = 39495",
+      "1p: hex = 0x9A47"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Addition row: a and b are given in binary (16-bit naturals). Fill in a and b in hex and the sum a+b in decimal, binary and hex. Stop the computation at 16 bits.",
+     "code": "+-------------------+-------+-------------------+-------+-------------+------------+---------+\n| a binary          | a hex | b binary          | b hex | a+b decimal | a+b binary | a+b hex |\n+-------------------+-------+-------------------+-------+-------------+------------+---------+\n| b1100010010101001 | ?     | b0101110100111110 | ?     | ?           | ?          | ?       |\n+-------------------+-------+-------------------+-------+-------------+------------+---------+",
+     "answer": "a = b1100010010101001 = 0xC4A9 = 50345; b = b0101110100111110 = 0x5D3E = 23870. a + b = 50345 + 23870 = 74215. The true sum 74215 = 0x121E7 does not fit in 16 bits (carry out of bit 15 = overflow for naturals); stopping at 16 bits keeps 8679 = 0x21E7. (The full value 74215 is also accepted if the overflow is stated.)\nCells: a hex = 0xC4A9; b hex = 0x5D3E; a+b decimal = 8679; a+b binary = b0010000111100111; a+b hex = 0x21E7.",
+     "rubric": [
+      "1p: a hex = 0xC4A9",
+      "1p: b hex = 0x5D3E",
+      "1p: a+b decimal = 8679",
+      "1p: a+b binary = b0010000111100111",
+      "1p: a+b hex = 0x21E7"
+     ],
+     "refs": [
+      "c1 s40",
+      "c1 s45"
+     ]
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Multiplication row: a and b are given in hex (16-bit naturals). Fill in a and b in binary and the product a x b in decimal, binary and hex. Stop the computation at 16 bits.",
+     "code": "+----------+--------+----------+--------+-------------+------------+---------+\n| a binary | a hex  | b binary | b hex  | axb decimal | axb binary | axb hex |\n+----------+--------+----------+--------+-------------+------------+---------+\n| ?        | 0x0153 | ?        | 0x00B4 | ?           | ?          | ?       |\n+----------+--------+----------+--------+-------------+------------+---------+",
+     "answer": "a = 0x0153 = b0000000101010011 = 339; b = 0x00B4 = b0000000010110100 = 180. a x b = 339 x 180 = 61020. The product fits in 16 bits, no overflow.\nCells: a binary = b0000000101010011; b binary = b0000000010110100; axb decimal = 61020; axb binary = b1110111001011100; axb hex = 0xEE5C.",
+     "rubric": [
+      "1p: a binary = b0000000101010011",
+      "1p: b binary = b0000000010110100",
+      "1p: axb decimal = 61020",
+      "1p: axb binary = b1110111001011100",
+      "1p: axb hex = 0xEE5C"
+     ],
+     "refs": [
+      "c5 s19",
+      "c1 s28"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement: 12-bit integers",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Row 1: the decimal value is given. Fill in the three missing cells (12-bit integer in two's complement; binary with 12 bits, octal with 4 digits, hex with 3 digits).",
+     "code": "+--------+-------+---------+-----+\n| binary | octal | decimal | hex |\n+--------+-------+---------+-----+\n| ?      | ?     | -1500   | ?   |\n+--------+-------+---------+-----+",
+     "answer": "Given decimal -1500. binary: b101000100100; octal: o5044; hex: 0xA24.\nWorking: b101000100100: the MSB is 1, so the number is negative: value = 2596 - 4096 = -1500 (equivalently: invert the bits and add 1 to get the magnitude 1500 = b010111011100). Octal = groups of 3 bits (101 000 100 100), hex = groups of 4 bits (1010 0010 0100).",
+     "rubric": [
+      "1p: binary = b101000100100",
+      "1p: octal = o5044",
+      "1p: hex = 0xA24"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Row 2: the hex value is given. Fill in the three missing cells (12-bit integer in two's complement; binary with 12 bits, octal with 4 digits, hex with 3 digits).",
+     "code": "+--------+-------+---------+-------+\n| binary | octal | decimal | hex   |\n+--------+-------+---------+-------+\n| ?      | ?     | ?       | 0x9C4 |\n+--------+-------+---------+-------+",
+     "answer": "Given hex 0x9C4. binary: b100111000100; octal: o4704; decimal: -1596.\nWorking: b100111000100: the MSB is 1, so the number is negative: value = 2500 - 4096 = -1596 (equivalently: invert the bits and add 1 to get the magnitude 1596 = b011000111100). Octal = groups of 3 bits (100 111 000 100), hex = groups of 4 bits (1001 1100 0100).",
+     "rubric": [
+      "1p: binary = b100111000100",
+      "1p: octal = o4704",
+      "1p: decimal = -1596"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 7,
+     "q": "a is given in binary and b in decimal (12-bit two's complement integers). Fill in the missing cells for a and b, then the exact product a x b in decimal, and in binary and hex as a 24-bit two's complement number.",
+     "code": "+-----------+---------------+-------+-----------+----------+-------+\n| a decimal | a binary      | a hex | b decimal | b binary | b hex |\n+-----------+---------------+-------+-----------+----------+-------+\n| ?         | b011111010011 | ?     | -9        | ?        | ?     |\n+-----------+---------------+-------+-----------+----------+-------+\n\n+-------------+----------------------+-------------------+\n| axb decimal | axb binary (24 bits) | axb hex (24 bits) |\n+-------------+----------------------+-------------------+\n| ?           | ?                    | ?                 |\n+-------------+----------------------+-------------------+",
+     "answer": "a = b011111010011: MSB 0, positive: 2003; a hex = 0x7D3.\nb = -9: 9 = b000000001001, invert and add 1: b111111110111; b hex = 0xFF7.\nProduct: 2003 x -9 = -18027. It needs more than 12 bits, so it is written on 24 bits (2 x 12) in two's complement: b111111111011100110010101 = 0xFFB995 (= 16759189 - 2^24).\nCells: a decimal = 2003; a hex = 0x7D3; b binary = b111111110111; b hex = 0xFF7; axb decimal = -18027; axb binary = b111111111011100110010101; axb hex = 0xFFB995.",
+     "rubric": [
+      "1p: a decimal = 2003",
+      "1p: a hex = 0x7D3",
+      "1p: b binary = b111111110111",
+      "1p: b hex = 0xFF7",
+      "1p: axb decimal = -18027",
+      "1p: axb binary = b111111111011100110010101",
+      "1p: axb hex = 0xFFB995"
+     ],
+     "refs": [
+      "c1 s38",
+      "c5 s23",
+      "c1 s51"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 2,
+     "q": "Who wrote \"The Laws of Thought\" (1854), introducing the algebra of logic (negation, conjunction, disjunction) on which digital circuits are based?",
+     "answer": "George Boole (1815-1864), hence Boolean logic / Boolean algebra.",
+     "rubric": [
+      "2p: George Boole"
+     ],
+     "refs": [
+      "c1 s6"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 2,
+     "q": "a and b are two 32-bit variables. Using only XOR, write a sequence of three assignments that swaps a and b without a temporary variable, and explain why it works.",
+     "answer": "a = a XOR b; b = a XOR b; a = a XOR b. After the first line a holds a^b; the second gives b = (a^b)^b = a; the third gives a = (a^b)^a = b. It works because x XOR x = 0, x XOR 0 = x and XOR is commutative and associative.",
+     "rubric": [
+      "1p: the three XOR assignments in the right order",
+      "1p: explanation (x^x = 0, x^0 = x)"
+     ],
+     "refs": [
+      "c1 s55",
+      "c3 s23"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 2,
+     "q": "The SSE/AVX instructions that add 4 (or 8) floats with a single instruction, using the XMM/YMM registers, belong to which class of Flynn's taxonomy? Give one other class with an example.",
+     "answer": "SIMD: Single Instruction, Multiple Data (one instruction applied to several data elements at once; also GPUs). Other classes: SISD (a classic single-core processor), MIMD (multi-core processors, distributed systems), MISD (rare, e.g. redundant computation checking).",
+     "rubric": [
+      "1.5p: SIMD",
+      "0.5p: another class with a correct example"
+     ],
+     "refs": [
+      "c9 s8",
+      "c7 s16"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 2,
+     "q": "An ideal 5-stage pipeline (IF, ID, EX, MEM, WB, one cycle per stage, no hazards) executes 1000 instructions. How many cycles does it take, and how many would it take without pipelining (5 cycles per instruction)?",
+     "answer": "Pipelined: the first instruction needs 5 cycles, then one instruction finishes every cycle: 5 + (1000 - 1) = 1004 cycles. Without pipelining: 1000 x 5 = 5000 cycles. Speed-up = 5000 / 1004 = 4.98 (close to the number of stages).",
+     "rubric": [
+      "1p: 1004 cycles",
+      "1p: 5000 cycles (speed-up about 5)"
+     ],
+     "refs": [
+      "c8 s5"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 2,
+     "q": "`readelf -h prog` prints the line `Entry point address: 0x8049000`. What is stored at that address? Is it the address of main?",
+     "answer": "It is the virtual address of the first instruction executed when the program starts, the start of the code (usually the _start routine in .text). It is not main in general: for a C program _start (from the C runtime) runs first, sets up the stack/arguments and then calls main.",
+     "rubric": [
+      "1p: address of the first instruction executed (program start, _start in .text)",
+      "1p: not main, main is called later by _start"
+     ],
+     "refs": [
+      "c11 s12",
+      "c11 s17"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 2,
+     "q": "The same program is compiled once statically (gcc -static) and once dynamically. Which executable is larger and why? Give one advantage of each.",
+     "answer": "The static one is much larger: it contains the machine code of all library functions it uses (e.g. from libc). The dynamic one only contains references; the shared library (libc.so.6) is loaded and linked at run time by the dynamic linker. Static: runs without the libraries installed, no symbol resolution at start-up. Dynamic: smaller file, the library code is shared in memory by all processes and library updates apply without recompiling.",
+     "rubric": [
+      "1p: static is larger because it includes the library code",
+      "1p: one advantage of each"
+     ],
+     "refs": [
+      "c11 s19",
+      "c11 s20"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 2,
+     "q": "What minimum Hamming distance between code words is needed to detect up to 3 bit errors? To correct up to 2 bit errors?",
+     "answer": "To detect E errors you need distance E + 1: detect 3 errors needs distance 4. To correct E errors you need 2E + 1: correct 2 errors needs distance 5.",
+     "rubric": [
+      "1p: 4",
+      "1p: 5"
+     ],
+     "refs": [
+      "c2 s39",
+      "c2 s40"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 3,
+     "q": "A function takes 40% of a program's running time. You optimise it so that it runs 5 times faster. What is the speed-up of the whole program? What is the maximum speed-up obtainable by optimising only this function?",
+     "answer": "Amdahl: S = 1 / ((1 - 0.4) + 0.4/5) = 1 / (0.6 + 0.08) = 1 / 0.68 = 1.47. Even if the function took no time at all: S = 1 / 0.6 = 1.67.",
+     "rubric": [
+      "1p: correct formula",
+      "1p: 1.47",
+      "1p: limit 1.67"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Boolean algebra and logic circuits",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 3,
+     "q": "A circuit has 4 inputs A, B, C, D (A is the most significant bit of the number ABCD) and one output F. F = 1 exactly when the number ABCD is one of 0, 1, 2, 5, 8, 9, 10, 13. Fill in the F column of the truth table and write F as a sum of minterms.",
+     "code": " # | A B C D | F\n 0 | 0 0 0 0 | ?\n 1 | 0 0 0 1 | ?\n 2 | 0 0 1 0 | ?\n 3 | 0 0 1 1 | ?\n 4 | 0 1 0 0 | ?\n 5 | 0 1 0 1 | ?\n 6 | 0 1 1 0 | ?\n 7 | 0 1 1 1 | ?\n 8 | 1 0 0 0 | ?\n 9 | 1 0 0 1 | ?\n10 | 1 0 1 0 | ?\n11 | 1 0 1 1 | ?\n12 | 1 1 0 0 | ?\n13 | 1 1 0 1 | ?\n14 | 1 1 1 0 | ?\n15 | 1 1 1 1 | ?",
+     "answer": "F column for rows 0..15: 0:1, 1:1, 2:1, 3:0, 4:0, 5:1, 6:0, 7:0, 8:1, 9:1, 10:1, 11:0, 12:0, 13:1, 14:0, 15:0.\nF = sum of minterms m(0, 1, 2, 5, 8, 9, 10, 13) = A'B'C'D' + A'B'C'D + A'B'CD' + A'BC'D + AB'C'D' + AB'C'D + AB'CD' + ABC'D.",
+     "rubric": [
+      "2p: correct F column",
+      "1p: canonical sum of products (minterms)"
+     ],
+     "refs": [
+      "c3 s26",
+      "c3 s27"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 4,
+     "q": "Simplify F using a Karnaugh map (or Boolean algebra). Give the minimal sum-of-products expression.",
+     "answer": "Karnaugh map (rows AB = 00, 01, 11, 10; columns CD = 00, 01, 11, 10):\nAB=00: 1 1 0 1\nAB=01: 0 1 0 0\nAB=11: 0 1 0 0\nAB=10: 1 1 0 1\nGroups: the four corners m(0, 2, 8, 10) give B'D'; the column CD = 01, m(1, 5, 9, 13), gives C'D. All ones are covered.\nF = B'D' + C'D (A does not matter).",
+     "rubric": [
+      "1p: correct K-map",
+      "1p: group B'D' (corners)",
+      "1p: group C'D",
+      "1p: final F = B'D' + C'D"
+     ],
+     "refs": [
+      "c3 s36",
+      "c3 s37"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 4,
+     "q": "Implement F = B'D' + C'D using only 2-input NAND gates. Draw (or describe) the circuit and say how many gates you use.",
+     "answer": "Inverters from NAND: B' = NAND(B, B), C' = NAND(C, C), D' = NAND(D, D) (3 gates). By De Morgan, X + Y = NAND(X', Y'), so F = NAND( NAND(B', D'), NAND(C', D) ). Two first-level NANDs + one output NAND = 3 gates. Total 6 two-input NAND gates.\n(Alternative without inverting C: NAND(C', D) can also be written with existing signals, but 6 gates is the straightforward answer.)",
+     "rubric": [
+      "1p: NOT built from NAND",
+      "2p: NAND-NAND structure F = NAND(NAND(B',D'), NAND(C',D)) (De Morgan)",
+      "1p: gate count (6)"
+     ],
+     "refs": [
+      "c3 s21",
+      "c3 s36"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 3,
+     "q": "Implement F with a single 2:1 multiplexer (inputs I0, I1, select s) plus inverters. What do you connect to s, I0 and I1?",
+     "answer": "Use D as the select signal: when D = 0, F = B'D' + C'D = B'; when D = 1, F = C'. So s = D, I0 = NOT B, I1 = NOT C. (MUX output = s'·I0 + s·I1 = D'B' + DC' = F.)",
+     "rubric": [
+      "1p: s = D",
+      "1p: I0 = NOT B",
+      "1p: I1 = NOT C"
+     ],
+     "refs": [
+      "c3 s53",
+      "c3 s54"
+     ]
+    },
+    {
+     "id": "4e",
+     "points": 2,
+     "q": "Every NAND gate has a propagation delay of 2 ns. What is the delay of your NAND-only circuit from 4c (longest path from an input to F)?",
+     "answer": "The longest path goes through 3 gates: inverter NAND (e.g. B -> B'), first-level NAND, output NAND. Delay = 3 x 2 ns = 6 ns.",
+     "rubric": [
+      "1p: 3 gate levels on the critical path",
+      "1p: 6 ns"
+     ],
+     "refs": [
+      "c3 s56"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "IEEE 754 single precision",
+   "points": 15,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 3,
+     "q": "Write -0.8125 in IEEE 754 single precision: sign, exponent, mantissa and hex.",
+     "answer": "0.8125 = 0.1101 (binary) = 1.101 x 2^-1. Sign 1, exponent -1 + 127 = 126 = 01111110, mantissa 10100000000000000000000. Bits 1 01111110 10100000000000000000000 = 0xBF500000.",
+     "rubric": [
+      "1p: 0.1101 = 1.101 x 2^-1",
+      "1p: sign/exponent/mantissa fields",
+      "1p: 0xBF500000"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 3,
+     "q": "Which real number does 0xC2F50000 represent?",
+     "answer": "0xC2F50000 = 1 10000101 11101010000000000000000. Sign 1 (negative); exponent 133 - 127 = 6; mantissa 1.1110101 (binary) = 1.9140625. Value = -1.9140625 x 64 = -122.5.",
+     "rubric": [
+      "1p: fields split correctly",
+      "1p: exponent 6, mantissa 1.9140625",
+      "1p: -122.5"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 3,
+     "q": "Give the largest single-precision number strictly smaller than 1 (value and hex).",
+     "answer": "Below 1 the exponent is -1 (126 = 01111110) and the mantissa is all ones: 1.111...1 (23 ones) x 2^-1 = (2 - 2^-23) / 2 = 1 - 2^-24 = 0.99999994. Hex: 0x3F7FFFFF. (Note: 1 is 0x3F800000, so it is simply 0x3F800000 - 1.)",
+     "rubric": [
+      "1.5p: 1 - 2^-24 (0.99999994)",
+      "1.5p: 0x3F7FFFFF"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 3,
+     "q": "Give the smallest strictly positive normalized single-precision number and the smallest strictly positive denormalized (subnormal) number, as hex and as powers of two.",
+     "answer": "Smallest normalized: exponent field 00000001, mantissa 0: 1.0 x 2^(1-127) = 2^-126 = 0x00800000. Smallest denormalized: exponent field 0, mantissa 000...01: 2^-23 x 2^-126 = 2^-149 = 0x00000001 (about 1.4e-45).",
+     "rubric": [
+      "1.5p: 2^-126 = 0x00800000",
+      "1.5p: 2^-149 = 0x00000001"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5e",
+     "points": 3,
+     "q": "In C, with float variables, 16777216.0f + 1.0f == 16777216.0f is true. Explain why, and give the hex of 16777216.0f and of the next float after it.",
+     "answer": "16777216 = 2^24 = 1.0 x 2^24, hex 0x4B800000. The mantissa has 23 bits, so at exponent 24 consecutive floats are 2^(24-23) = 2 apart: the next float is 16777218 = 0x4B800001. The exact sum 16777217 lies exactly halfway and is rounded to the even neighbour, 16777216, so adding 1 has no effect.",
+     "rubric": [
+      "1p: spacing 2 at 2^24 (23-bit mantissa)",
+      "1p: rounding back to 16777216",
+      "1p: 0x4B800000 and 0x4B800001"
+     ],
+     "refs": [
+      "c5 s41"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Caches and memory performance",
+   "points": 17,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 3,
+     "q": "A cache has 256 bytes of data, 16-byte lines, and the CPU uses 32-bit byte addresses. Give the number of offset / index / tag bits (a) if the cache is direct-mapped, (b) if it is 2-way set-associative.",
+     "answer": "256 / 16 = 16 lines; offset = log2(16) = 4 bits in both cases.\n(a) Direct-mapped: 16 lines -> index 4 bits, tag 32 - 4 - 4 = 24 bits.\n(b) 2-way: 16 / 2 = 8 sets -> index 3 bits, tag 32 - 3 - 4 = 25 bits.",
+     "rubric": [
+      "1p: offset 4",
+      "1p: direct-mapped index 4, tag 24",
+      "1p: 2-way index 3, tag 25"
+     ],
+     "refs": [
+      "c9 s39",
+      "c9 s40"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 6,
+     "q": "The cache starts empty. The CPU reads the bytes at these addresses, in order: 0x000, 0x004, 0x100, 0x008, 0x104, 0x010, 0x00C, 0x114, 0x018, 0x200, 0x108, 0x01C. Fill in the table for both caches (2-way uses LRU replacement). Index/set and tag in decimal.",
+     "code": "+---------+----------+--------+-------------+-----------+-----------+----------------+\n| address | DM index | DM tag | DM hit/miss | 2-way set | 2-way tag | 2-way hit/miss |\n+---------+----------+--------+-------------+-----------+-----------+----------------+\n| 0x000   | ?        | ?      | ?           | ?         | ?         | ?              |\n| 0x004   | ?        | ?      | ?           | ?         | ?         | ?              |\n| 0x100   | ?        | ?      | ?           | ?         | ?         | ?              |\n| 0x008   | ?        | ?      | ?           | ?         | ?         | ?              |\n| 0x104   | ?        | ?      | ?           | ?         | ?         | ?              |\n| 0x010   | ?        | ?      | ?           | ?         | ?         | ?              |\n| 0x00C   | ?        | ?      | ?           | ?         | ?         | ?              |\n| 0x114   | ?        | ?      | ?           | ?         | ?         | ?              |\n| 0x018   | ?        | ?      | ?           | ?         | ?         | ?              |\n| 0x200   | ?        | ?      | ?           | ?         | ?         | ?              |\n| 0x108   | ?        | ?      | ?           | ?         | ?         | ?              |\n| 0x01C   | ?        | ?      | ?           | ?         | ?         | ?              |\n+---------+----------+--------+-------------+-----------+-----------+----------------+",
+     "answer": "Line/set = (address >> 4) mod 16 (direct-mapped) or mod 8 (2-way); tag = address >> 8 (DM) or address >> 7 (2-way).\nDirect-mapped: 0x000: line 0, tag 0, M; 0x004: line 0, tag 0, H; 0x100: line 0, tag 1, M; 0x008: line 0, tag 0, M; 0x104: line 0, tag 1, M; 0x010: line 1, tag 0, M; 0x00C: line 0, tag 0, M; 0x114: line 1, tag 1, M; 0x018: line 1, tag 0, M; 0x200: line 0, tag 2, M; 0x108: line 0, tag 1, M; 0x01C: line 1, tag 0, H. 2 hits, 10 misses: 0x000-0x00F and 0x100-0x10F both map to line 0 and keep evicting each other (conflict misses).\n2-way LRU: 0x000: set 0, tag 0, M; 0x004: set 0, tag 0, H; 0x100: set 0, tag 2, M; 0x008: set 0, tag 0, H; 0x104: set 0, tag 2, H; 0x010: set 1, tag 0, M; 0x00C: set 0, tag 0, H; 0x114: set 1, tag 2, M; 0x018: set 1, tag 0, H; 0x200: set 0, tag 4, M (evicts tag 2, LRU); 0x108: set 0, tag 2, M (evicts tag 0, LRU); 0x01C: set 1, tag 0, H. 6 hits, 6 misses: the two blocks of set 0 can now stay together, until 0x200 arrives.",
+     "rubric": [
+      "1p: line/set numbers correct",
+      "1p: tags correct",
+      "2p: direct-mapped hit/miss column (2 hits: 0x004, 0x01C)",
+      "2p: 2-way hit/miss column with LRU (6 hits: 0x004, 0x008, 0x104, 0x00C, 0x018, 0x01C)"
+     ],
+     "refs": [
+      "c9 s30",
+      "c9 s40"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 3,
+     "q": "Compute the hit rate of each cache for this sequence and explain the type of the misses that the 2-way cache avoids.",
+     "answer": "Direct-mapped: 2 / 12 = 16.7% hits (miss rate 83.3%). 2-way: 6 / 12 = 50% hits (miss rate 50%). The extra misses of the direct-mapped cache are conflict misses: blocks 0x000 and 0x100 (and 0x010/0x110) map to the same line although the cache has free lines; associativity lets two such blocks live in the same set. The first access to each block is a compulsory (cold) miss in both caches.",
+     "rubric": [
+      "1p: DM 2/12",
+      "1p: 2-way 6/12",
+      "1p: conflict misses explained"
+     ],
+     "refs": [
+      "c9 s40"
+     ]
+    },
+    {
+     "id": "6d",
+     "points": 3,
+     "q": "A hit takes 1 ns and a miss costs an extra 50 ns (access to RAM). Compute the average memory access time (AMAT) for both caches with the miss rates from 6c.",
+     "answer": "AMAT = hit time + miss rate x miss penalty. Direct-mapped: 1 + (10/12) x 50 = 1 + 41.67 = 42.67 ns. 2-way: 1 + 0.5 x 50 = 26 ns. (Real programs have much lower miss rates; this sequence is adversarial.)",
+     "rubric": [
+      "1p: formula",
+      "1p: DM 42.67 ns",
+      "1p: 2-way 26 ns"
+     ],
+     "refs": [
+      "c9 s20",
+      "c9 s24"
+     ]
+    },
+    {
+     "id": "6e",
+     "points": 2,
+     "q": "A 1024 x 1024 matrix of 4-byte ints is stored row by row (as in C). Summing all elements row by row is much faster than summing them column by column. Why?",
+     "answer": "Spatial locality: a cache line (e.g. 64 bytes) holds 16 consecutive ints of the same row. Row by row, one miss brings 16 elements that are used next, so about 1 miss per 16 accesses. Column by column, consecutive accesses are 4096 bytes apart: each access touches a different line, almost every access misses and lines get evicted before their other elements are used.",
+     "rubric": [
+      "1p: spatial locality / cache lines hold consecutive elements",
+      "1p: column order jumps 4096 B, a miss per access"
+     ],
+     "refs": [
+      "c9 s30",
+      "c9 s31"
+     ]
+    }
+   ]
+  }
+ ]
+}

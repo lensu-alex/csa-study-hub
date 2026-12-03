@@ -1,0 +1,524 @@
+{
+ "id": "exam01",
+ "title": "Practice exam 1",
+ "focus": "Bases and two's complement tables, short questions, entropy + Huffman coding, IEEE 754, x86 assembly tracing (loop over an array, flags, mull/divl).",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases: 16-bit natural numbers",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Row 1: the binary value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+-------------------+-------+---------+-----+\n| binary            | octal | decimal | hex |\n+-------------------+-------+---------+-----+\n| b0011010110101100 | ?     | ?       | ?   |\n+-------------------+-------+---------+-----+",
+     "answer": "Given binary b0011010110101100. octal: o032654; decimal: 13740; hex: 0x35AC.\nWorking: 13740 = 0x35AC; hex digits are groups of 4 bits (0011 0101 1010 1100), octal digits are groups of 3 bits from the right (000 011 010 110 101 100 = 032654), decimal = 8192 + 4096 + 1024 + 256 + 128 + 32 + 8 + 4 = 13740.",
+     "rubric": [
+      "1p: octal = o032654",
+      "1p: decimal = 13740",
+      "1p: hex = 0x35AC"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Row 2: the octal value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+--------+---------+---------+-----+\n| binary | octal   | decimal | hex |\n+--------+---------+---------+-----+\n| ?      | o121037 | ?       | ?   |\n+--------+---------+---------+-----+",
+     "answer": "Given octal o121037. binary: b1010001000011111; decimal: 41503; hex: 0xA21F.\nWorking: 41503 = 0xA21F; hex digits are groups of 4 bits (1010 0010 0001 1111), octal digits are groups of 3 bits from the right (001 010 001 000 011 111 = 121037), decimal = 32768 + 8192 + 512 + 16 + 8 + 4 + 2 + 1 = 41503.",
+     "rubric": [
+      "1p: binary = b1010001000011111",
+      "1p: decimal = 41503",
+      "1p: hex = 0xA21F"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Row 3: the decimal value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+--------+-------+---------+-----+\n| binary | octal | decimal | hex |\n+--------+-------+---------+-----+\n| ?      | ?     | 7085    | ?   |\n+--------+-------+---------+-----+",
+     "answer": "Given decimal 7085. binary: b0001101110101101; octal: o015655; hex: 0x1BAD.\nWorking: 7085 = 0x1BAD; hex digits are groups of 4 bits (0001 1011 1010 1101), octal digits are groups of 3 bits from the right (000 001 101 110 101 101 = 015655), decimal = 4096 + 2048 + 512 + 256 + 128 + 32 + 8 + 4 + 1 = 7085.",
+     "rubric": [
+      "1p: binary = b0001101110101101",
+      "1p: octal = o015655",
+      "1p: hex = 0x1BAD"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Row 4: the hex value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+--------+-------+---------+--------+\n| binary | octal | decimal | hex    |\n+--------+-------+---------+--------+\n| ?      | ?     | ?       | 0xC3E1 |\n+--------+-------+---------+--------+",
+     "answer": "Given hex 0xC3E1. binary: b1100001111100001; octal: o141741; decimal: 50145.\nWorking: 50145 = 0xC3E1; hex digits are groups of 4 bits (1100 0011 1110 0001), octal digits are groups of 3 bits from the right (001 100 001 111 100 001 = 141741), decimal = 32768 + 16384 + 512 + 256 + 128 + 64 + 32 + 1 = 50145.",
+     "rubric": [
+      "1p: binary = b1100001111100001",
+      "1p: octal = o141741",
+      "1p: decimal = 50145"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Addition row: a and b are given in binary (16-bit naturals). Fill in a and b in hex and the sum a+b in decimal, binary and hex. Stop the computation at 16 bits.",
+     "code": "+-------------------+-------+-------------------+-------+-------------+------------+---------+\n| a binary          | a hex | b binary          | b hex | a+b decimal | a+b binary | a+b hex |\n+-------------------+-------+-------------------+-------+-------------+------------+---------+\n| b0110101000111101 | ?     | b0100101101111000 | ?     | ?           | ?          | ?       |\n+-------------------+-------+-------------------+-------+-------------+------------+---------+",
+     "answer": "a = b0110101000111101 = 0x6A3D = 27197; b = b0100101101111000 = 0x4B78 = 19320. a + b = 27197 + 19320 = 46517. No carry out of bit 15, so there is no overflow.\nCells: a hex = 0x6A3D; b hex = 0x4B78; a+b decimal = 46517; a+b binary = b1011010110110101; a+b hex = 0xB5B5.",
+     "rubric": [
+      "1p: a hex = 0x6A3D",
+      "1p: b hex = 0x4B78",
+      "1p: a+b decimal = 46517",
+      "1p: a+b binary = b1011010110110101",
+      "1p: a+b hex = 0xB5B5"
+     ],
+     "refs": [
+      "c1 s40",
+      "c1 s45"
+     ]
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Multiplication row: a and b are given in hex (16-bit naturals). Fill in a and b in binary and the product a x b in decimal, binary and hex. Stop the computation at 16 bits.",
+     "code": "+----------+--------+----------+--------+-------------+------------+---------+\n| a binary | a hex  | b binary | b hex  | axb decimal | axb binary | axb hex |\n+----------+--------+----------+--------+-------------+------------+---------+\n| ?        | 0x00D7 | ?        | 0x013B | ?           | ?          | ?       |\n+----------+--------+----------+--------+-------------+------------+---------+",
+     "answer": "a = 0x00D7 = b0000000011010111 = 215; b = 0x013B = b0000000100111011 = 315. a x b = 215 x 315 = 67725. The exact product 67725 = 0x1088D needs more than 16 bits; stopping at 16 bits keeps the low 16 bits: 67725 mod 65536 = 2189 = 0x088D. (The full product is also accepted if the overflow is stated.)\nCells: a binary = b0000000011010111; b binary = b0000000100111011; axb decimal = 2189; axb binary = b0000100010001101; axb hex = 0x088D.",
+     "rubric": [
+      "1p: a binary = b0000000011010111",
+      "1p: b binary = b0000000100111011",
+      "1p: axb decimal = 2189",
+      "1p: axb binary = b0000100010001101",
+      "1p: axb hex = 0x088D"
+     ],
+     "refs": [
+      "c5 s19",
+      "c1 s28"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement: 12-bit integers",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Row 1: the binary value is given. Fill in the three missing cells (12-bit integer in two's complement; binary with 12 bits, octal with 4 digits, hex with 3 digits).",
+     "code": "+---------------+-------+---------+-----+\n| binary        | octal | decimal | hex |\n+---------------+-------+---------+-----+\n| b101101110010 | ?     | ?       | ?   |\n+---------------+-------+---------+-----+",
+     "answer": "Given binary b101101110010. octal: o5562; decimal: -1166; hex: 0xB72.\nWorking: b101101110010: the MSB is 1, so the number is negative: value = 2930 - 4096 = -1166 (equivalently: invert the bits and add 1 to get the magnitude 1166 = b010010001110). Octal = groups of 3 bits (101 101 110 010), hex = groups of 4 bits (1011 0111 0010).",
+     "rubric": [
+      "1p: octal = o5562",
+      "1p: decimal = -1166",
+      "1p: hex = 0xB72"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Row 2: the octal value is given. Fill in the three missing cells (12-bit integer in two's complement; binary with 12 bits, octal with 4 digits, hex with 3 digits).",
+     "code": "+--------+-------+---------+-----+\n| binary | octal | decimal | hex |\n+--------+-------+---------+-----+\n| ?      | o7415 | ?       | ?   |\n+--------+-------+---------+-----+",
+     "answer": "Given octal o7415. binary: b111100001101; decimal: -243; hex: 0xF0D.\nWorking: b111100001101: the MSB is 1, so the number is negative: value = 3853 - 4096 = -243 (equivalently: invert the bits and add 1 to get the magnitude 243 = b000011110011). Octal = groups of 3 bits (111 100 001 101), hex = groups of 4 bits (1111 0000 1101).",
+     "rubric": [
+      "1p: binary = b111100001101",
+      "1p: decimal = -243",
+      "1p: hex = 0xF0D"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 7,
+     "q": "a is given in binary and b in decimal (12-bit two's complement integers). Fill in the missing cells for a and b, then the exact product a x b in decimal, and in binary and hex as a 24-bit two's complement number.",
+     "code": "+-----------+---------------+-------+-----------+----------+-------+\n| a decimal | a binary      | a hex | b decimal | b binary | b hex |\n+-----------+---------------+-------+-----------+----------+-------+\n| ?         | b111001011011 | ?     | 37        | ?        | ?     |\n+-----------+---------------+-------+-----------+----------+-------+\n\n+-------------+----------------------+-------------------+\n| axb decimal | axb binary (24 bits) | axb hex (24 bits) |\n+-------------+----------------------+-------------------+\n| ?           | ?                    | ?                 |\n+-------------+----------------------+-------------------+",
+     "answer": "a = b111001011011: MSB 1, negative: 3675 - 4096 = -421; a hex = 0xE5B.\nb = 37: b000000100101; b hex = 0x025.\nProduct: -421 x 37 = -15577. It needs more than 12 bits, so it is written on 24 bits (2 x 12) in two's complement: b111111111100001100100111 = 0xFFC327 (= 16761639 - 2^24).\nCells: a decimal = -421; a hex = 0xE5B; b binary = b000000100101; b hex = 0x025; axb decimal = -15577; axb binary = b111111111100001100100111; axb hex = 0xFFC327.",
+     "rubric": [
+      "1p: a decimal = -421",
+      "1p: a hex = 0xE5B",
+      "1p: b binary = b000000100101",
+      "1p: b hex = 0x025",
+      "1p: axb decimal = -15577",
+      "1p: axb binary = b111111111100001100100111",
+      "1p: axb hex = 0xFFC327"
+     ],
+     "refs": [
+      "c1 s38",
+      "c5 s23",
+      "c1 s51"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 2,
+     "q": "Who wrote the first program, an algorithm to compute the Bernoulli numbers on Charles Babbage's Analytical Engine?",
+     "answer": "Ada Lovelace (1815-1852), Babbage's collaborator. There was no programming language, so she described the algorithm step by step for the machine.",
+     "rubric": [
+      "2p: Ada Lovelace"
+     ],
+     "refs": [
+      "c1 s8"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 2,
+     "q": "x is a 32-bit natural number. What does the expression x AND (x - 1) compute? Use it to write a test that says whether x is a power of two.",
+     "answer": "x AND (x - 1) clears the lowest bit of x that is 1 (subtracting 1 turns that bit into 0 and the zeros below it into 1s, the AND removes them). Example: x = 01011000, x - 1 = 01010111, x AND (x-1) = 01010000. A power of two has exactly one bit set, so: x is a power of two if and only if x != 0 and (x AND (x - 1)) == 0.",
+     "rubric": [
+      "1p: clears the lowest set bit (with explanation or example)",
+      "1p: power-of-two test x != 0 and x & (x-1) == 0"
+     ],
+     "refs": [
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 2,
+     "q": "In the 5-stage pipeline, the instruction `movl (%esi), %eax` is immediately followed by `addl %eax, %ebx`. What kind of hazard appears and what hardware technique reduces the delay?",
+     "answer": "A data hazard of type RAW (read after write, true dependence): addl reads %eax, which movl writes. The fix is bypassing / forwarding: the loaded value is sent directly from the MEM stage to the input of the ALU for addl, instead of waiting for write-back. For a load, one stall cycle remains even with forwarding (load-use).",
+     "rubric": [
+      "1p: data hazard, RAW / true dependence",
+      "1p: bypassing / forwarding (optionally: stall/bubble or reordering)"
+     ],
+     "refs": [
+      "c8 s8",
+      "c8 s9"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 2,
+     "q": "A direct-mapped cache has 32 KB of data and 32-byte lines; addresses are 32 bits. How many bits are used for the offset, for the index and for the tag?",
+     "answer": "offset = log2(32) = 5 bits; number of lines = 32768 / 32 = 1024, so index = log2(1024) = 10 bits; tag = 32 - 10 - 5 = 17 bits.",
+     "rubric": [
+      "0.5p: offset 5",
+      "1p: index 10 (1024 lines)",
+      "0.5p: tag 17"
+     ],
+     "refs": [
+      "c9 s39",
+      "c9 s40"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 2,
+     "q": "80% of a program's running time can be parallelized perfectly. What is the maximum speed-up on 8 cores (Amdahl's law)? What is the limit for an infinite number of cores?",
+     "answer": "Amdahl: S = 1 / ((1 - p) + p/s) = 1 / (0.2 + 0.8/8) = 1 / 0.3 = 3.33. With infinitely many cores S -> 1 / 0.2 = 5.",
+     "rubric": [
+      "1.5p: 1/(0.2 + 0.1) = 3.33",
+      "0.5p: limit 5"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 2,
+     "q": "In which ELF section does the compiler put a global variable that is declared but not initialized (e.g. `int buffer[1000];`)? Does this section take 4000 bytes in the executable file? Explain.",
+     "answer": "In .bss (uninitialized global data). No: .bss has no content in the file (type NOBITS), the ELF only records its size; when the program is loaded, the OS reserves that memory and fills it with zeros. Initialized globals go to .data, which does store the bytes in the file.",
+     "rubric": [
+      "1p: .bss",
+      "1p: does not occupy the space in the file, only its size is recorded; zero-filled at load"
+     ],
+     "refs": [
+      "c11 s7"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 2,
+     "q": "At power-on, at which memory address does the BIOS load the boot sector, how large is it, and how does the BIOS recognise it as bootable?",
+     "answer": "The first sector of the boot device (512 bytes) is loaded at address 0x7C00 and executed (the CPU is in 16-bit mode). It is bootable if it ends with the magic number 0xAA55 (bytes 0x55, 0xAA at offsets 510-511).",
+     "rubric": [
+      "1p: 0x7C00",
+      "0.5p: 512 bytes (first sector)",
+      "0.5p: magic number 0xAA55 in the last two bytes"
+     ],
+     "refs": [
+      "c12 s4",
+      "c12 s5"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 3,
+     "q": "A program executes 10^9 instructions on a 2.5 GHz processor: 60% simple integer instructions (1 cycle), 30% multiplications (3 cycles) and 10% divisions (40 cycles). Compute the average CPI and the CPU time.",
+     "answer": "CPI = 0.6 x 1 + 0.3 x 3 + 0.1 x 40 = 0.6 + 0.9 + 4 = 5.5 cycles/instruction. Cycles = 5.5 x 10^9. CPU time = cycles / frequency = 5.5 x 10^9 / 2.5 x 10^9 = 2.2 s. (Divisions are only 10% of the instructions but 73% of the time.)",
+     "rubric": [
+      "1.5p: CPI = 5.5 (weighted average)",
+      "1.5p: CPU time = 2.2 s"
+     ],
+     "refs": [
+      "c10 s16",
+      "c10 s18"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Information theory: entropy and Huffman coding",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 3,
+     "q": "A sensor sends one of six symbols A, B, C, D, E, F with probabilities 0.30, 0.25, 0.20, 0.12, 0.08, 0.05, independently. Compute the entropy of the source (bits/symbol).",
+     "answer": "H = - sum p_i log2 p_i = 0.30 x 1.737 + 0.25 x 2 + 0.20 x 2.322 + 0.12 x 3.059 + 0.08 x 3.644 + 0.05 x 4.322 = 0.521 + 0.5 + 0.464 + 0.367 + 0.292 + 0.216 = 2.36 bits/symbol (2.3601).",
+     "rubric": [
+      "1p: correct formula H = -sum p log2 p",
+      "1p: correct terms",
+      "1p: H = 2.36 bits/symbol"
+     ],
+     "refs": [
+      "c2 s16",
+      "c2 s21"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 2,
+     "q": "How many bits per symbol does a fixed-length binary code need for this source? Why can a better code exist?",
+     "answer": "6 symbols need ceil(log2 6) = 3 bits per symbol with a fixed-length code. The entropy is only 2.36 bits, so a variable-length code (short codes for frequent symbols) can be more efficient; entropy is the lower bound on the average length.",
+     "rubric": [
+      "1p: 3 bits",
+      "1p: entropy 2.36 < 3, so variable-length code can do better; entropy is the lower bound"
+     ],
+     "refs": [
+      "c2 s21",
+      "c2 s22"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 6,
+     "q": "Build a Huffman code for the source: show the merging steps (tree) and give the code word of every symbol.",
+     "answer": "Repeatedly merge the two least probable nodes:\n1) F 0.05 + E 0.08 = FE 0.13\n2) D 0.12 + FE 0.13 = DFE 0.25\n3) C 0.20 + B 0.25 = BC 0.45 (tie B/DFE at 0.25: merging C with DFE instead gives the same code lengths)\n4) DFE 0.25 + A 0.30 = ADFE 0.55\n5) BC 0.45 + ADFE 0.55 = root 1.0\nReading 0/1 on the branches, one valid code: A = 00, B = 10, C = 11, D = 011, E = 0100, F = 0101. Lengths: A, B, C: 2 bits; D: 3 bits; E, F: 4 bits. Any code with these lengths that is prefix-free (other 0/1 labelling) is correct.",
+     "rubric": [
+      "3p: correct merging steps (always the two smallest)",
+      "2p: code words with lengths A,B,C = 2, D = 3, E,F = 4",
+      "1p: code is prefix-free / read from the tree"
+     ],
+     "refs": [
+      "c2 s24",
+      "c2 s31"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 3,
+     "q": "Compute the average length of your Huffman code and its efficiency (entropy / average length).",
+     "answer": "L = 0.30 x 2 + 0.25 x 2 + 0.20 x 2 + 0.12 x 3 + 0.08 x 4 + 0.05 x 4 = 0.6 + 0.5 + 0.4 + 0.36 + 0.32 + 0.2 = 2.38 bits/symbol. Efficiency = 2.36 / 2.38 = 0.9917 (99.2%). Compared with the 3-bit fixed code we save 0.62 bits/symbol (about 21%).",
+     "rubric": [
+      "1.5p: L = 2.38",
+      "1.5p: efficiency about 0.99"
+     ],
+     "refs": [
+      "c2 s32"
+     ]
+    },
+    {
+     "id": "4e",
+     "points": 2,
+     "q": "Encode the message BADFACE with your code. How many bits does it take, compared with the fixed-length code?",
+     "answer": "With A=00, B=10, C=11, D=011, E=0100, F=0101: B A D F A C E = 10 00 011 0101 00 11 0100 = 1000011010100110100, 19 bits (any valid Huffman code with the same lengths also gives 19 bits). The fixed-length code needs 7 x 3 = 21 bits.",
+     "rubric": [
+      "1p: correct bit string for the student's own code",
+      "1p: 19 bits vs 21 bits"
+     ],
+     "refs": [
+      "c2 s31"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "IEEE 754 single precision",
+   "points": 15,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 3,
+     "q": "Write -13.375 in IEEE 754 single precision (32 bits): sign, exponent, mantissa and the hex value.",
+     "answer": "13.375 = 1101.011 (binary) = 1.101011 x 2^3. Sign = 1; exponent = 3 + 127 = 130 = 10000010; mantissa = 10101100000000000000000. Bits: 1 10000010 10101100000000000000000 = 0xC1560000.",
+     "rubric": [
+      "1p: binary 1101.011 = 1.101011 x 2^3",
+      "1p: sign 1, exponent 10000010, mantissa",
+      "1p: hex 0xC1560000"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 3,
+     "q": "Which real number is represented by 0x41B40000 (IEEE 754 single precision)?",
+     "answer": "0x41B40000 = 0 10000011 01101000000000000000000. Sign 0, exponent 131 - 127 = 4, mantissa 1.01101 (binary) = 1.40625. Value = 1.40625 x 16 = 22.5.",
+     "rubric": [
+      "1p: split into sign/exponent/mantissa",
+      "1p: exponent 4, mantissa 1.40625",
+      "1p: value 22.5"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 3,
+     "q": "What do the following single-precision patterns represent: 0x7F800000, 0xFF800000, 0x7FC00000, 0x80000000?",
+     "answer": "0x7F800000 = +infinity (exponent all ones, mantissa 0); 0xFF800000 = -infinity; 0x7FC00000 = NaN (quiet NaN: exponent all ones, mantissa non-zero); 0x80000000 = -0 (sign 1, everything else 0).",
+     "rubric": [
+      "0.75p: +infinity",
+      "0.75p: -infinity",
+      "0.75p: NaN",
+      "0.75p: -0"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 3,
+     "q": "Give (hex and decimal) the smallest single-precision number strictly greater than 1024. What is the distance between consecutive floats around 1024?",
+     "answer": "1024 = 1.0 x 2^10 = 0x44800000. The next float adds 1 to the last mantissa bit: 0x44800001 = (1 + 2^-23) x 2^10 = 1024 + 2^-13 = 1024.0001220703125. The gap between consecutive floats in [1024, 2048) is 2^(10-23) = 2^-13 = 0.0001220703125.",
+     "rubric": [
+      "1p: 0x44800001",
+      "1p: 1024.0001220703125",
+      "1p: gap 2^-13"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5e",
+     "points": 3,
+     "q": "Can 0.1 be stored exactly as a float? Give the hex value of the float nearest to 0.1 and explain what is stored.",
+     "answer": "No: 0.1 = 0.000110011001100... in binary, an infinite periodic fraction, so it must be rounded to 24 significant bits. 0.1 = 1.10011001100110011001100|1100... x 2^-4; exponent -4 + 127 = 123 = 01111011; rounding to nearest rounds the mantissa up: 10011001100110011001101. Hex: 0x3DCCCCCD, which is 0.100000001490116... (slightly more than 0.1). This is why 0.1 + 0.2 == 0.3 can be false.",
+     "rubric": [
+      "1p: not exact, periodic binary fraction",
+      "1p: 0x3DCCCCCD",
+      "1p: rounding to nearest explained / stored value slightly above 0.1"
+     ],
+     "refs": [
+      "c5 s41"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "x86 assembly (AT&T, 32-bit)",
+   "points": 17,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 6,
+     "q": "Consider the program below. Give the values (in decimal) of %eax, %ebx, %ecx and %edx when execution reaches the label et_end (before the instruction there runs), and what `echo $?` prints after the program finishes.",
+     "code": ".data\nv: .long 7, -3, 12, 5, -8, 10\nn: .long 6\n.text\n.global main\nmain:\n    movl $0, %eax\n    movl $0, %ebx\n    movl $0, %ecx\n    lea v, %edi\net_loop:\n    cmpl n, %ecx\n    jge et_end\n    movl (%edi, %ecx, 4), %edx\n    cmpl $0, %edx\n    jl et_neg\n    addl %edx, %eax\n    jmp et_next\net_neg:\n    incl %ebx\net_next:\n    incl %ecx\n    jmp et_loop\net_end:\n    movl %eax, %ebx\n    movl $1, %eax\n    int $0x80",
+     "answer": "The loop goes through the 6 elements of v with %ecx = 0..5; each element is loaded in %edx; non-negative elements are added to %eax, negative ones increment %ebx.\nPositives: 7 + 12 + 5 + 10 = 34; negatives: -3, -8, so 2.\nAt et_end: %eax = 34, %ebx = 2, %ecx = 6 (the loop stops when cmpl n, %ecx finds 6 >= 6), %edx = 10 (the last element loaded).\nThen %ebx = 34 and the exit system call (%eax = 1) returns 34 as the exit status: `echo $?` prints 34.",
+     "rubric": [
+      "1.5p: %eax = 34",
+      "1.5p: %ebx = 2",
+      "1p: %ecx = 6",
+      "1p: %edx = 10",
+      "1p: echo $? prints 34"
+     ],
+     "refs": [
+      "c7 s16",
+      "c7 s23"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 3,
+     "q": "For the same program: how many times is `cmpl n, %ecx` executed? How many times is `jmp et_next` executed? How many times is `incl %ebx` executed?",
+     "code": ".data\nv: .long 7, -3, 12, 5, -8, 10\nn: .long 6\n.text\n.global main\nmain:\n    movl $0, %eax\n    movl $0, %ebx\n    movl $0, %ecx\n    lea v, %edi\net_loop:\n    cmpl n, %ecx\n    jge et_end\n    movl (%edi, %ecx, 4), %edx\n    cmpl $0, %edx\n    jl et_neg\n    addl %edx, %eax\n    jmp et_next\net_neg:\n    incl %ebx\net_next:\n    incl %ecx\n    jmp et_loop\net_end:\n    movl %eax, %ebx\n    movl $1, %eax\n    int $0x80",
+     "answer": "cmpl n, %ecx runs once per iteration plus the final test: 6 + 1 = 7 times. jmp et_next runs for each non-negative element: 4 times (7, 12, 5, 10). incl %ebx runs for each negative element: 2 times.",
+     "rubric": [
+      "1p: 7",
+      "1p: 4",
+      "1p: 2"
+     ],
+     "refs": [
+      "c7 s23"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 4,
+     "q": "Give %eax (hex) and the flags CF, ZF, SF, OF after each marked instruction.",
+     "code": "    movl $0x7FFFFFF0, %eax\n    addl $0x20, %eax          # (1)\n    cmpl $0x80000010, %eax    # (2)",
+     "answer": "(1) 0x7FFFFFF0 + 0x20 = 0x80000010. Unsigned there is no carry out of bit 31: CF = 0. Result non-zero: ZF = 0. Bit 31 is 1: SF = 1. Two positive numbers gave a negative result: signed overflow, OF = 1.\n(2) cmpl computes %eax - 0x80000010 = 0 without storing it (%eax stays 0x80000010): ZF = 1, CF = 0 (no borrow), SF = 0, OF = 0.",
+     "rubric": [
+      "0.5p: (1) %eax = 0x80000010",
+      "1.5p: (1) CF=0 ZF=0 SF=1 OF=1",
+      "0.5p: (2) %eax unchanged 0x80000010",
+      "1.5p: (2) ZF=1 CF=0 SF=0 OF=0"
+     ],
+     "refs": [
+      "c7 s16",
+      "c1 s45"
+     ]
+    },
+    {
+     "id": "6d",
+     "points": 4,
+     "q": "Give %edx and %eax (hex) after (1) and after (2). What would happen at (2) if %ecx were 1 instead of 7?",
+     "code": "    movl $100000, %eax\n    movl $50000, %ebx\n    mull %ebx        # (1)\n    movl $7, %ecx\n    divl %ecx        # (2)",
+     "answer": "(1) mull %ebx computes %edx:%eax = %eax x %ebx = 100000 x 50000 = 5 000 000 000 = 0x1_2A05F200, so %edx = 0x00000001 and %eax = 0x2A05F200.\n(2) divl %ecx divides %edx:%eax = 5 000 000 000 by 7: quotient 714285714 = 0x2A932292 in %eax, remainder 2 in %edx.\nWith %ecx = 1 the quotient 5 000 000 000 does not fit in 32 bits: the CPU raises a divide error (#DE) and the program is killed (Floating point exception, SIGFPE).",
+     "rubric": [
+      "1p: (1) %edx = 1, %eax = 0x2A05F200",
+      "1p: (2) %eax = 714285714 = 0x2A932292",
+      "1p: (2) %edx = 2",
+      "1p: divide error / SIGFPE because quotient does not fit"
+     ],
+     "refs": [
+      "c5 s19",
+      "c7 s23"
+     ]
+    }
+   ]
+  }
+ ]
+}

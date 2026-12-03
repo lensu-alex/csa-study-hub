@@ -1,0 +1,527 @@
+{
+ "id": "exam06",
+ "title": "Practice exam 6",
+ "focus": "Full-course paper in the 2025 layout: bases and two's complement tables, short questions, entropy/Huffman/parity, IEEE 754 limits, and a cache problem (direct-mapped trace, loop order, AMAT, false sharing).",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases: natural numbers on 16 bits",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1a: the hexadecimal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | ?       | 0xBC34      |",
+     "answer": "binary = b1011110000110100; octal = o136064; decimal = 48180. Each hex digit is 4 bits: 0xBC34 -> 1011110000110100; regroup by 3 from the right for octal; decimal = 11*16^3 + 12*16^2 + 3*16^1 + 4*16^0 = 48180.",
+     "rubric": [
+      "1p: binary = b1011110000110100",
+      "1p: octal = o136064",
+      "1p: decimal = 48180"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1b: the binary value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary            | octal | decimal | hexadecimal |\n|-------------------|-------|---------|-------------|\n| b1110000100101010 | ?     | ?       | ?           |",
+     "answer": "octal = o160452; decimal = 57642; hexadecimal = 0xE12A. Group the 16 bits in 4s for hex (1110 0001 0010 1010) and in 3s from the right for octal; decimal = sum of the powers of 2.",
+     "rubric": [
+      "1p: octal = o160452",
+      "1p: decimal = 57642",
+      "1p: hexadecimal = 0xE12A"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1c: the octal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal   | decimal | hexadecimal |\n|--------|---------|---------|-------------|\n| ?      | o007161 | ?       | ?           |",
+     "answer": "binary = b0000111001110001; decimal = 3697; hexadecimal = 0x0E71. Each octal digit is 3 bits: 007161 -> 000000111001110001 (drop the two leading zeros to get 16 bits); regroup by 4 for hex.",
+     "rubric": [
+      "1p: binary = b0000111001110001",
+      "1p: decimal = 3697",
+      "1p: hexadecimal = 0x0E71"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1d: the decimal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | 23759   | ?           |",
+     "answer": "binary = b0101110011001111; octal = o056317; hexadecimal = 0x5CCF. Repeated division by 2 (or by 16: 23759 = 0x5CCF), then expand each hex digit into 4 bits; regroup by 3 for octal.",
+     "rubric": [
+      "1p: binary = b0101110011001111",
+      "1p: octal = o056317",
+      "1p: hexadecimal = 0x5CCF"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Natural numbers on 16 bits; stop the computation at 16 bits. a and b are given in binary. Fill in a and b in hexadecimal and the sum a+b in decimal, binary and hexadecimal.",
+     "code": "| a binary          | a hex | b binary          | b hex | a+b decimal | a+b binary | a+b hex |\n|-------------------|-------|-------------------|-------|-------------|------------|---------|\n| b1010101010010001 | ?     | b0110111100101000 | ?     | ?           | ?          | ?       |",
+     "answer": "a hex = 0xAA91; b hex = 0x6F28; a+b decimal = 6585; a+b binary = b0001100110111001; a+b hex = 0x19B9. The true sum is 43665 + 28456 = 72121, which does not fit in 16 bits (> 65535): the carry out of bit 15 is lost, so the 16-bit result is 72121 - 65536 = 6585 (carry/overflow for naturals). Writing the full 72121 with a note on the overflow is also accepted.",
+     "rubric": [
+      "1p: a hex = 0xAA91",
+      "1p: b hex = 0x6F28",
+      "1p: a+b decimal = 6585",
+      "1p: a+b binary = b0001100110111001",
+      "1p: a+b hex = 0x19B9"
+     ],
+     "refs": [
+      "c1 s40",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Natural numbers on 16 bits; stop the computation at 16 bits (keep the low 16 bits of the product). a and b are given in hexadecimal. Fill in a and b in binary and the product a x b in decimal, binary and hexadecimal.",
+     "code": "| a binary | a hex  | b binary | b hex  | axb decimal | axb binary | axb hex |\n|----------|--------|----------|--------|-------------|------------|---------|\n| ?        | 0xA9EE | ?        | 0x059C | ?           | ?          | ?       |",
+     "answer": "a binary = b1010100111101110; b binary = b0000010110011100; axb decimal = 13064; axb binary = b0011001100001000; axb hex = 0x3308. Working: a = 43502, b = 1436, a x b = 62468872 = 0x3B93308; this needs 26 bits, so keeping only the low 16 bits gives 62468872 mod 65536 = 13064 = 0x3308. Answers giving the full product with a note on the overflow are also accepted.",
+     "rubric": [
+      "1p: a binary = b1010100111101110",
+      "1p: b binary = b0000010110011100",
+      "1p: axb decimal = 13064",
+      "1p: axb binary = b0011001100001000",
+      "1p: axb hex = 0x3308"
+     ],
+     "refs": [
+      "c5 s19",
+      "c5 s22"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement integers on 12 bits",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Integers on 12 bits in two's complement. Table row 2a: the decimal value is given. Fill in the three missing cells (binary 12 bits, octal 4 digits, hexadecimal 3 digits, all as the 12-bit two's complement pattern).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | -956    | ?           |",
+     "answer": "binary = b110001000100; octal = o6104; hexadecimal = 0xC44. MSB = 1, so the number is negative: unsigned value 3140 - 4096 = -956. (Or: invert the bits and add 1 to get |v| = 956 = 001110111100.) Octal = groups of 3 bits (4 digits), hex = groups of 4 bits (3 digits) of the 12-bit pattern.",
+     "rubric": [
+      "1p: binary = b110001000100",
+      "1p: octal = o6104",
+      "1p: hexadecimal = 0xC44"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Integers on 12 bits in two's complement. Table row 2b: the hexadecimal value is given. Fill in the three missing cells (binary 12 bits, octal 4 digits, hexadecimal 3 digits, all as the 12-bit two's complement pattern).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | ?       | 0x688       |",
+     "answer": "binary = b011010001000; octal = o3210; decimal = 1672. MSB = 0, so the number is non-negative and reads like a natural number: 1672. Octal = groups of 3 bits (4 digits), hex = groups of 4 bits (3 digits) of the 12-bit pattern.",
+     "rubric": [
+      "1p: binary = b011010001000",
+      "1p: octal = o3210",
+      "1p: decimal = 1672"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 7,
+     "q": "Integers on 12 bits in two's complement. a is given in binary and b in decimal. Fill in the missing cells for a and b, then the product a x b in decimal and as a 24-bit two's complement pattern (binary and hexadecimal), since the product of two 12-bit numbers can need 24 bits.",
+     "code": "| a decimal | a binary      | a hex | b decimal | b binary | b hex |\n|-----------|---------------|-------|-----------|----------|-------|\n| ?         | b010100001010 | ?     | -104      | ?        | ?     |\n\n| axb decimal | axb binary (24 bits) | axb hex (24 bits) |\n|-------------|----------------------|-------------------|\n| ?           | ?                    | ?                 |",
+     "answer": "a decimal = 1290; a hex = 0x50A; b binary = b111110011000; b hex = 0xF98; axb decimal = -134160; axb binary = b111111011111001111110000; axb hex = 0xFDF3F0. Working: a = b010100001010 has MSB 0, so a = 1290; 1290 x -104 = -134160. The product of two 12-bit numbers needs up to 24 bits; -134160 is negative, so its 24-bit pattern is 2^24 - 134160 = 16643056 = 0xFDF3F0. (Only the low 12 bits would be 0x3F0 = b001111110000; answers that stop at 12 bits and say so are also accepted.)",
+     "rubric": [
+      "1p: a decimal = 1290",
+      "1p: a hex = 0x50A",
+      "1p: b binary = b111110011000",
+      "1p: b hex = 0xF98",
+      "1p: axb decimal = -134160",
+      "1p: axb binary (24 bits) = b111111011111001111110000",
+      "1p: axb hex (24 bits) = 0xFDF3F0"
+     ],
+     "refs": [
+      "c1 s36",
+      "c5 s23",
+      "c5 s25"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 2,
+     "q": "Who published in 1948 the paper \"A Mathematical Theory of Communication\", which founded information theory and introduced the bit as the unit of information?",
+     "answer": "Claude Shannon.",
+     "rubric": [
+      "2p: Claude Shannon"
+     ],
+     "refs": [
+      "c1 s12"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 2,
+     "q": "The 16-bit value 0xFFFF is read once as a natural number and once as a two's complement integer. What are the two decimal values? What is the range of integers representable in two's complement on N bits?",
+     "answer": "Natural: 2^16 - 1 = 65535. Two's complement: MSB = 1, so 65535 - 65536 = -1. Range on N bits: from -2^(N-1) to 2^(N-1) - 1 (for 16 bits: -32768 ... 32767).",
+     "rubric": [
+      "0.5p: 65535",
+      "0.5p: -1",
+      "1p: range -2^(N-1) .. 2^(N-1)-1"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s37"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 2,
+     "q": "In a C program compiled to an ELF executable, in which section ends up each of: (1) the machine code of main, (2) `int counter;` (global, not initialised), (3) `int limit = 100;` (global, initialised), (4) `const char msg[] = \"hi\";` (global constant)?",
+     "answer": "(1) .text (machine code); (2) .bss (uninitialised global data, takes no space in the file, zeroed at load); (3) .data (initialised global data); (4) .rodata (read-only data).",
+     "rubric": [
+      "0.5p: .text",
+      "0.5p: .bss",
+      "0.5p: .data",
+      "0.5p: .rodata"
+     ],
+     "refs": [
+      "c11 s7"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 2,
+     "q": "A non-pipelined processor executes each instruction in 5 stages of 2 ns each (10 ns per instruction). With an ideal 5-stage pipeline (no hazards), how long do 100 instructions take, and what is the speed-up?",
+     "answer": "Without pipeline: 100 x 10 ns = 1000 ns. With pipeline: the first instruction needs 5 cycles, then one instruction completes every cycle: (5 + 99) x 2 ns = 208 ns. Speed-up = 1000 / 208 = 4.81 (it tends to 5, the number of stages, for many instructions).",
+     "rubric": [
+      "1p: (5 + 99) x 2 = 208 ns",
+      "1p: speed-up 1000/208 = 4.8 (about 5)"
+     ],
+     "refs": [
+      "c8 s5",
+      "c8 s4"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 2,
+     "q": "The SSE instruction `addps %xmm1, %xmm0` adds four 32-bit floats with a single instruction. In Flynn's taxonomy, which class is this? Name the other three classes.",
+     "answer": "SIMD (Single Instruction, Multiple Data). The others: SISD (Single Instruction Single Data, classic single core), MISD (Multiple Instruction Single Data, rare), MIMD (Multiple Instruction Multiple Data, multi-core / multiprocessor).",
+     "rubric": [
+      "1p: SIMD",
+      "1p: SISD, MISD, MIMD"
+     ],
+     "refs": [
+      "c9 s8"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 2,
+     "q": "How do you compute -x for an integer x in two's complement using only logic operations and addition? Apply it to the 32-bit value x = 0x0000002C and give -x in hexadecimal.",
+     "answer": "-x = NOT(x) + 1 (invert all bits, add one). x = 0x0000002C (44): NOT x = 0xFFFFFFD3, + 1 = 0xFFFFFFD4 (= -44).",
+     "rubric": [
+      "1p: NOT x + 1",
+      "1p: 0xFFFFFFD4"
+     ],
+     "refs": [
+      "c1 s38"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 2,
+     "q": "Simplify as much as possible the logic expression A*B + A*!B + !A*B (* = AND, + = OR, ! = NOT).",
+     "answer": "A*B + A*!B = A*(B + !B) = A, so the expression is A + !A*B = (A + !A)(A + B) = A + B.",
+     "rubric": [
+      "1p: A*B + A*!B = A",
+      "1p: final A + B"
+     ],
+     "refs": [
+      "c3 s25",
+      "c3 s37"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 3,
+     "q": "A program executes 2 x 10^9 instructions with an average CPI (cycles per instruction) of 1.5 on a 3 GHz processor. What is the CPU time? What clock frequency would be needed to run it in 0.8 s with the same CPI?",
+     "answer": "CPU time = instructions x CPI / frequency = 2e9 x 1.5 / 3e9 = 1 s. For 0.8 s: frequency = 2e9 x 1.5 / 0.8 = 3.75e9 = 3.75 GHz.",
+     "rubric": [
+      "1p: CPU time formula",
+      "1p: 1 s",
+      "1p: 3.75 GHz"
+     ],
+     "refs": [
+      "c10 s15",
+      "c10 s18"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Information theory: encoding, entropy, parity",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 3,
+     "q": "A message has 20 symbols over the alphabet {A, B, C, D, E}, with counts A = 8, B = 5, C = 3, D = 2, E = 2. If every symbol gets a code of the same length (fixed-length code), how many bits per symbol are needed and how many bits does the message take?",
+     "answer": "5 symbols need ceil(log2 5) = 3 bits each (2 bits only cover 4 symbols). The message takes 20 x 3 = 60 bits.",
+     "rubric": [
+      "1.5p: 3 bits per symbol (ceil(log2 5))",
+      "1.5p: 60 bits"
+     ],
+     "refs": [
+      "c2 s22"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 4,
+     "q": "Compute the entropy of the source (use the frequencies as probabilities). What is the minimum number of bits the 20-symbol message could take on average with any code?",
+     "answer": "p = 0.4, 0.25, 0.15, 0.1, 0.1. H = -sum p log2 p = 0.4*1.3219 + 0.25*2 + 0.15*2.7370 + 2*0.1*3.3219 = 0.5288 + 0.5 + 0.4105 + 0.6644 = 2.104 bits/symbol. The lower bound is 20 x 2.104 = 42.07 bits, so at least 43 bits for a whole-bit code (entropy is the limit of compression).",
+     "rubric": [
+      "1p: probabilities 0.4, 0.25, 0.15, 0.1, 0.1",
+      "2p: H = 2.10 bits/symbol",
+      "1p: about 42.07 bits minimum"
+     ],
+     "refs": [
+      "c2 s16",
+      "c2 s21"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 5,
+     "q": "Build a Huffman code for the five symbols: show the merges, give the code of each symbol, the total length of the encoded message, the average length per symbol and the compression ratio relative to 4a.",
+     "answer": "Merges (smallest two each time): D(2)+E(2) = 4; C(3)+DE(4) = 7; B(5)+CDE(7) = 12; A(8)+BCDE(12) = 20. Codes (0 = left/smaller, any consistent labelling is fine): A = 0, B = 10, C = 110, D = 1110, E = 1111 (lengths 1, 2, 3, 4, 4). Total = 8*1 + 5*2 + 3*3 + 2*4 + 2*4 = 8 + 10 + 9 + 8 + 8 = 43 bits; average 43/20 = 2.15 bits/symbol (close to H = 2.104). Compression ratio = 60/43 = 1.40 (about 28% fewer bits).",
+     "rubric": [
+      "1.5p: correct merges",
+      "1.5p: code lengths 1,2,3,4,4 (prefix-free codes)",
+      "1p: 43 bits total, 2.15 bits/symbol",
+      "1p: ratio 60/43 = 1.40"
+     ],
+     "refs": [
+      "c2 s24",
+      "c2 s27",
+      "c2 s28"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 4,
+     "q": "ASCII 'C' = 0x43 is sent as 7 data bits plus an even parity bit placed in the most significant position (bit 7). What byte is sent (hex)? The receiver gets 0xC7: is an error detected? Can it be corrected? Which errors does a single parity bit never detect, and what is the minimum Hamming distance of this code?",
+     "answer": "0x43 = 1000011 has three 1s, so the even parity bit is 1: the byte is 1100 0011 = 0xC3. Received 0xC7 = 1100 0111 has five 1s (odd), so the error is detected, but it cannot be corrected: we do not know which bit flipped (0xC7 is at distance 1 from several valid words). A parity bit misses any even number of flipped bits (2, 4, ...). The valid words differ in at least 2 bits: minimum Hamming distance 2 (detects 1 error, corrects 0).",
+     "rubric": [
+      "1p: 0xC3",
+      "1p: 0xC7 has odd parity, error detected",
+      "1p: cannot correct / even number of errors undetected",
+      "1p: minimum distance 2"
+     ],
+     "refs": [
+      "c2 s36",
+      "c2 s38"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "IEEE 754 single precision (32 bits)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 3,
+     "q": "Write 0.15625 and -0.15625 in IEEE 754 single precision (hexadecimal), showing the fields.",
+     "answer": "0.15625 = 5/32 = 0.00101 (binary) = 1.01 x 2^-3. s = 0, exponent field = -3 + 127 = 124 = 01111100, mantissa = 0100...0. Bits 0 01111100 01000000000000000000000 = 0x3E200000. -0.15625 only flips the sign bit: 0xBE200000.",
+     "rubric": [
+      "1p: 1.01 x 2^-3",
+      "1p: 0x3E200000",
+      "1p: 0xBE200000"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 3,
+     "q": "Which real number is the single precision value 0xC1460000?",
+     "answer": "1100 0001 0100 0110 0000...: s = 1, exponent = 10000010 = 130, power 2^3; mantissa 1000110... so the value is -1.100011 x 2^3 = -1100.011 (binary) = -(12 + 0.375) = -12.375.",
+     "rubric": [
+      "1p: s = 1, e = 130 (2^3)",
+      "1p: 1.100011 x 2^3",
+      "1p: -12.375"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 3,
+     "q": "Give in hexadecimal the largest single precision number smaller than 2 and the smallest one larger than 2. Why are the two gaps around 2 different?",
+     "answer": "2 = 1.0 x 2^1 = 0x40000000. Below: 1.111...1 x 2^0 = 2 - 2^-23 = 0x3FFFFFFF. Above: (1 + 2^-23) x 2^1 = 2 + 2^-22 = 0x40000001. The gap is 2^(e-23), it depends on the exponent: just below 2 the exponent is 0 (gap 2^-23), from 2 upwards it is 1 (gap 2^-22). Floats get sparser as values grow (density is not uniform).",
+     "rubric": [
+      "1p: 0x3FFFFFFF (2 - 2^-23)",
+      "1p: 0x40000001 (2 + 2^-22)",
+      "1p: gap depends on the exponent"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 3,
+     "q": "What are the smallest strictly positive normalised single precision number and the smallest strictly positive denormal (subnormal) number? Give the values as powers of 2 and in hexadecimal.",
+     "answer": "Smallest normal: exponent field 1, mantissa 0: 1.0 x 2^(1-127) = 2^-126 = 0x00800000. Smallest denormal: exponent field 0, mantissa 000...01: 0.000...01 x 2^-126 = 2^-23 x 2^-126 = 2^-149 = 0x00000001.",
+     "rubric": [
+      "1p: 2^-126",
+      "0.5p: 0x00800000",
+      "1p: 2^-149",
+      "0.5p: 0x00000001"
+     ],
+     "refs": [
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5e",
+     "points": 3,
+     "q": "What is the smallest natural number that cannot be represented exactly in single precision? Explain, and say what float you get if you store it.",
+     "answer": "The significand has 24 bits (1 hidden + 23), so all naturals up to 2^24 = 16777216 are exact. 2^24 + 1 = 16777217 needs 25 significant bits (1 followed by 23 zeros and a 1), so it is the first one that cannot be represented. Stored as float it rounds (to nearest, tie to even) to 16777216 = 0x4B800000.",
+     "rubric": [
+      "1p: 24-bit significand",
+      "1p: 16777217",
+      "1p: becomes 16777216 = 0x4B800000"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Caches and the memory hierarchy",
+   "points": 17,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 3,
+     "q": "A processor has a direct-mapped data cache of 1 KB with lines of 16 bytes; addresses are 32 bits and an int takes 4 bytes. How many lines does the cache have, and how many bits are used for offset, index and tag? Give the offset, index and tag of the address of A[37] (see the code below).",
+     "code": "int A[64];       // starts at address 0x1000\nint M[64][64];   // starts at address 0x2000, row-major (M[i][j] at 0x2000 + 256*i + 4*j)\n\n// loop 1: sum += A[i] for i = 0..63, executed twice in a row\n// loop 2: for i in 0..63: for j in 0..63: sum += M[i][j]\n// loop 3: for j in 0..63: for i in 0..63: sum += M[i][j]",
+     "answer": "Lines = 1024 / 16 = 64. Offset = log2 16 = 4 bits, index = log2 64 = 6 bits, tag = 32 - 6 - 4 = 22 bits. A[37] is at 0x1000 + 4*37 = 0x1094: offset = 0x1094 & 0xF = 4, index = (0x1094 >> 4) & 63 = 9, tag = 0x1094 >> 10 = 4.",
+     "rubric": [
+      "1p: 64 lines, offset 4, index 6, tag 22",
+      "2p: A[37] at 0x1094: offset 4, index 9, tag 4"
+     ],
+     "refs": [
+      "c9 s39",
+      "c9 s40"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 5,
+     "q": "The cache is empty. Loop 1 reads A[0..63] sequentially, twice. How many misses happen in the first pass and in the second pass, and what is the miss rate of each? What happens to the first-pass miss rate if the line is 32 bytes (same 1 KB capacity)?",
+     "answer": "Each 16-byte line holds 4 ints, so in the first pass only the first access of every line misses (compulsory misses): 64/4 = 16 misses out of 64 accesses, miss rate 25% (spatial locality gives the other 75% as hits). A takes 256 bytes = 16 lines (indices 0..15), less than the 1 KB cache, so in the second pass everything is still in the cache: 0 misses, miss rate 0% (temporal locality); overall 16/128 = 12.5%. With 32-byte lines each line holds 8 ints: 64/8 = 8 misses, first-pass miss rate 12.5%. (Bigger lines help sequential access but mean fewer lines, which can cause more conflicts for scattered accesses.)",
+     "rubric": [
+      "1.5p: first pass 16 misses, 25%",
+      "1.5p: second pass 0 misses, A fits in the cache",
+      "1p: explanation (4 ints/line, spatial and temporal locality)",
+      "1p: 32-byte lines: 8 misses, 12.5%"
+     ],
+     "refs": [
+      "c9 s30",
+      "c9 s36",
+      "c9 s37"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 4,
+     "q": "Compare loop 2 (row by row) and loop 3 (column by column) over M with the same 1 KB, 16-byte-line cache (empty at the start). Give the number of misses for each and explain.",
+     "answer": "Loop 2 accesses consecutive addresses: one miss per line, 4096/4 = 1024 misses out of 4096 accesses (25%). Loop 3 jumps by one row = 256 bytes = 16 lines between consecutive accesses, so each access is in a different line; the index of M[i][j] is (16*i + j/4) mod 64, so the 64 elements of a column only map to 4 different cache lines and evict each other. When the next column j+1 needs the same line again (same line if j mod 4 != 3), it has already been evicted. Result: all 4096 accesses miss (100%). Row-major traversal is about 4 times fewer misses; this is why loop order matters for performance.",
+     "rubric": [
+      "1p: loop 2: 1024 misses (25%)",
+      "1.5p: loop 3: 4096 misses (100%)",
+      "1.5p: explanation: stride 256 B, conflicts, no reuse of lines"
+     ],
+     "refs": [
+      "c9 s30",
+      "c9 s38"
+     ]
+    },
+    {
+     "id": "6d",
+     "points": 2,
+     "q": "An L1 cache answers in 1 ns with a miss rate of 5%; a miss goes to main memory, which takes 60 ns more. What is the average memory access time (AMAT)? What is it without the cache?",
+     "answer": "AMAT = hit time + miss rate x miss penalty = 1 + 0.05 x 60 = 4 ns. Without cache every access takes 60 ns, so the cache makes memory accesses 15 times faster on average.",
+     "rubric": [
+      "1p: AMAT formula",
+      "1p: 4 ns (vs 60 ns)"
+     ],
+     "refs": [
+      "c9 s20",
+      "c9 s21"
+     ]
+    },
+    {
+     "id": "6e",
+     "points": 3,
+     "q": "Two threads run on two cores with private L1 caches. Thread 0 increments `counts[0]` and thread 1 increments `counts[1]` 10^8 times each, where `int counts[2]` is a global array. There is no shared variable, yet the program is much slower than with one thread. Explain why and propose a fix.",
+     "answer": "False sharing: counts[0] and counts[1] are 4 bytes apart, so they are in the same cache line (e.g. 64 bytes). Each core keeps a copy of that line in its L1; the cache coherence protocol must keep the copies consistent, so every write by one core invalidates the line in the other core's cache, and the line bounces between the cores (many coherence misses, going through L3/memory). Fix: put each counter in its own cache line (padding, e.g. `struct { int c; char pad[60]; } counts[2];` or alignment to 64 bytes), or let each thread count in a local variable (register) and write the result once at the end.",
+     "rubric": [
+      "1p: both counters in the same cache line (false sharing)",
+      "1p: coherence protocol invalidates the line on every write, it bounces between cores",
+      "1p: fix: padding/alignment to separate lines or local accumulation"
+     ],
+     "refs": [
+      "c9 s41",
+      "c9 s43"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,480 @@
+{
+ "id": "past-2025-v1",
+ "kind": "past",
+ "date": "2026-01",
+ "title": "Final exam 2025-26, variant 1",
+ "focus": "The real 2025-26 final (variant 1), translated from Romanian, with the official answers. 6 questions: number bases, two's complement, short questions, base -2, IEEE 754 extremes, a branch-free hex-string parser.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases, unsigned 16-bit",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Fill in the table with the correct values. All numbers are natural (unsigned) numbers on 16 bits. In each row one representation is given; fill in the other three (1 point per correct cell). This part: row 1.",
+     "answer": "Row 1 (value 2517): octal = o004725, decimal = 2517, hexadecimal = 0x09D5. Method: from the binary digits: group by 3 bits for octal, by 4 bits for hex, sum of powers of 2 for decimal.",
+     "rubric": [
+      "1p: octal = o004725",
+      "1p: decimal = 2517",
+      "1p: hexadecimal = 0x09D5"
+     ],
+     "code": "row  binary                  octal     decimal  hexadecimal\n 1   b00000000100111010101   ?         ?        ?\n 2   ?                       o027224   ?        ?\n 3   ?                       ?         878      ?\n 4   ?                       ?         ?        0x2A90",
+     "refs": [
+      "c1 s29",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Row 2 of the table in subject 1: fill in the three missing representations.",
+     "answer": "Row 2 (value 11924): binary = b0010111010010100, decimal = 11924, hexadecimal = 0x2E94. Method: each octal digit becomes 3 bits; regroup the bits by 4 for hex.",
+     "rubric": [
+      "1p: binary = b0010111010010100",
+      "1p: decimal = 11924",
+      "1p: hexadecimal = 0x2E94"
+     ],
+     "refs": [
+      "c1 s29",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Row 3 of the table in subject 1: fill in the three missing representations.",
+     "answer": "Row 3 (value 878): binary = b0000001101101110, octal = o001556, hexadecimal = 0x036E. Method: repeated division by 2 (or by 16) gives the binary/hex digits.",
+     "rubric": [
+      "1p: binary = b0000001101101110",
+      "1p: octal = o001556",
+      "1p: hexadecimal = 0x036E"
+     ],
+     "refs": [
+      "c1 s29",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Row 4 of the table in subject 1: fill in the three missing representations.",
+     "answer": "Row 4 (value 10896): binary = b0010101010010000, octal = o025220, decimal = 10896. Method: each hex digit becomes 4 bits; regroup by 3 for octal.",
+     "rubric": [
+      "1p: binary = b0010101010010000",
+      "1p: octal = o025220",
+      "1p: decimal = 10896"
+     ],
+     "refs": [
+      "c1 s29",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Same rules (natural numbers on 16 bits, stop the computation at 16 bits). Fill in the missing cells of the addition table (1 point per cell).",
+     "code": "a binary            a hex    b binary            b hex    a+b decimal  a+b binary          a+b hex\nb10101011101001     ?        b101101101011110    ?        ?            ?                   ?",
+     "answer": "a = 0x2AE9 (10985), b = 0x5B5E (23390). a+b = 34375. a+b binary = b1000011001000111, a+b hex = 0x8647.",
+     "rubric": [
+      "1p: a hex = 0x2AE9",
+      "1p: b hex = 0x5B5E",
+      "1p: a+b decimal = 34375",
+      "1p: a+b binary = b1000011001000111",
+      "1p: a+b hex = 0x8647"
+     ],
+     "refs": [
+      "c1 s31",
+      "c1 s41"
+     ],
+     "note": "Official remark: answers that take overflow into account (e.g. the full product instead of the 16-bit truncation) were also accepted."
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Same rules (natural numbers on 16 bits, stop the computation at 16 bits). Fill in the missing cells of the multiplication table (1 point per cell).",
+     "code": "a binary            a hex    b binary            b hex    axb decimal  axb binary          axb hex\n?                   0x7048   ?                   0x2B1B   ?            ?                   ?",
+     "answer": "a = 0x7048 = b0111000001001000 (28744), b = 0x2B1B = b0010101100011011 (11035). Full product a x b = 317190040 = 0x12E7EF98; stopping at 16 bits (keep the low 16 bits, i.e. mod 65536): 61336 = b1110111110011000 = 0xEF98.",
+     "rubric": [
+      "1p: a binary = b0111000001001000",
+      "1p: b binary = b0010101100011011",
+      "1p: a x b decimal = 61336 (16-bit)",
+      "1p: a x b binary = b1110111110011000",
+      "1p: a x b hex = 0xEF98"
+     ],
+     "refs": [
+      "c5 s19",
+      "c1 s31"
+     ],
+     "note": "Official remark: answers that take overflow into account (e.g. the full product instead of the 16-bit truncation) were also accepted."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement, 12-bit",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Fill in the table with the correct values. All numbers are signed integers on 12 bits (two's complement); 1 point per correct cell. This part: row 1.",
+     "answer": "Row 1: octal = o6052, decimal = -982, hexadecimal = 0xC2A. (Unsigned value 3114; since the top bit is 1, the signed value is u - 4096 = -982.)",
+     "rubric": [
+      "1p: octal = o6052",
+      "1p: decimal = -982",
+      "1p: hexadecimal = 0xC2A"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s37"
+     ],
+     "code": "row  binary          octal   decimal  hexadecimal\n 1   b110000101010   ?       ?        ?\n 2   ?               o4040   ?        ?"
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Row 2 of the same table (signed 12-bit integers): fill in the three missing cells.",
+     "answer": "Row 2: binary = b100000100000, decimal = -2016, hexadecimal = 0x820. (Unsigned value 2080; since the top bit is 1, the signed value is u - 4096 = -2016.)",
+     "rubric": [
+      "1p: binary = b100000100000",
+      "1p: decimal = -2016",
+      "1p: hexadecimal = 0x820"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s37"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 4,
+     "q": "Fill in the missing cells for the two signed 12-bit integers a and b (1 point per cell).",
+     "code": "a decimal  a binary        a hex   b decimal  b binary        b hex\n?          b110100001010   ?       -26        ?               ?",
+     "answer": "a decimal = -758; a hexadecimal = 0xD0A; b binary = b111111100110; b hexadecimal = 0xFE6. Check: a = -758, b = -26.",
+     "rubric": [
+      "1p: a decimal = -758",
+      "1p: a hexadecimal = 0xD0A",
+      "1p: b binary = b111111100110",
+      "1p: b hexadecimal = 0xFE6"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s37"
+     ],
+     "note": "Official remark: answers that take overflow into account were also accepted; answers where octal/hex were computed on only 10 bits (1 instead of F, or 1 instead of 7 in the leading digit) were also accepted."
+    },
+    {
+     "id": "2d",
+     "points": 3,
+     "q": "Compute the product a x b of the two integers above: decimal, binary and hexadecimal (1 point per cell).",
+     "code": "product axb decimal   product axb binary   product axb hex\n?                     ?                    ?",
+     "answer": "a x b = (-758) x (-26) = 19708. It does not fit in 12 bits (range -2048..2047), so it is written on more bits: binary 100110011111100 (e.g. 0100110011111100 on 16 bits), hex 0x4CFC. Truncated to 12 bits it would be 0xCFC = -772 (overflow).",
+     "rubric": [
+      "1p: decimal 19708",
+      "1p: binary 100110011111100 (any width with leading zeros; the 12-bit overflow answer also accepted)",
+      "1p: hex 0x4CFC (0xCFC if truncated, also accepted)"
+     ],
+     "refs": [
+      "c5 s19",
+      "c1 s45"
+     ],
+     "note": "Official remark: answers that take overflow into account were also accepted; answers where octal/hex were computed on only 10 bits (1 instead of F, or 1 instead of 7 in the leading digit) were also accepted."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 2,
+     "q": "The creator of the git version control system is ...",
+     "answer": "Linus Torvalds (who also wrote the first Linux kernel), 2005.",
+     "rubric": [
+      "2p: Linus Torvalds"
+     ],
+     "refs": [
+      "c1 s14"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 2,
+     "q": "a and b are natural numbers on n bits. We have the relation a + b - (a XOR b) = 2 x (a ??? b). Which logical operation must replace ??? to balance the equation?",
+     "answer": "AND. Addition is XOR (the sum without carries) plus the carries: a + b = (a XOR b) + 2 x (a AND b), because a carry appears exactly where both bits are 1 and it moves one position left (x2). So a + b - (a XOR b) = 2 x (a AND b).",
+     "rubric": [
+      "1.5p: AND",
+      "0.5p: justification: a + b = (a XOR b) + 2(a AND b), carries are the AND shifted left"
+     ],
+     "refs": [
+      "c1 s55",
+      "c3 s57"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 2,
+     "q": "Give an expression for the average of two natural numbers a and b >= a on 32 bits, without overflow in a + b. Give the most efficient formula numerically.",
+     "answer": "avg = a + ((b - a) >> 1) (b - a cannot overflow since b >= a and the result never exceeds b), or, without needing b >= a: (a AND b) + ((a XOR b) >> 1), from a + b = 2(a AND b) + (a XOR b). Both use only cheap add/sub/logic/shift operations, no division.",
+     "rubric": [
+      "2p: a + ((b - a) >> 1) or (a AND b) + ((a XOR b) >> 1); 1p if only (a >> 1) + (b >> 1) without fixing the lost low bits"
+     ],
+     "refs": [
+      "c1 s55",
+      "c1 s48"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 2,
+     "q": "On RISC-V (classic pipeline), for the sequence add x5,x1,x2 followed by lw x6,0(x5), what type of hazard appears?",
+     "answer": "A data hazard of type RAW (Read After Write, true dependence): lw reads x5 (to compute the address) before add has written x5 back. Solved by forwarding/bypassing (or stalls).",
+     "rubric": [
+      "2p: RAW data hazard (true dependence) on x5"
+     ],
+     "refs": [
+      "c8 s8",
+      "c8 s9"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 2,
+     "q": "A direct-mapped cache of 8 KB, 64-byte line, 32-bit addresses. How many bits are used for the offset and how many for the index?",
+     "answer": "Offset = log2(64) = 6 bits. Number of lines = 8192/64 = 128, so index = log2(128) = 7 bits. (The tag is the remaining 32 - 6 - 7 = 19 bits.)",
+     "rubric": [
+      "1p: offset = 6 bits",
+      "1p: index = 7 bits (128 lines)"
+     ],
+     "refs": [
+      "c9 s39",
+      "c9 s40"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 2,
+     "q": "The CPU has a set of instructions specially introduced to compute on several 32 (or 64) bit values at the same time. Generically, these are called ...",
+     "answer": "SIMD instructions (Single Instruction, Multiple Data), vector instructions; on x86: MMX/SSE/AVX.",
+     "rubric": [
+      "2p: SIMD / vector instructions"
+     ],
+     "refs": [
+      "c9 s10"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 2,
+     "q": "We have a multiplexer (MUX) with two inputs I0 and I1 and a selection signal s0. We have two digital inputs A and B. What do we connect to the MUX inputs so that it behaves like an XOR gate, i.e. the MUX output is A XOR B?",
+     "answer": "I0 = A, I1 = NOT A, s0 = B. When B = 0 the output is I0 = A = A XOR 0; when B = 1 the output is I1 = NOT A = A XOR 1. (Symmetric solution: I0 = B, I1 = NOT B, s0 = A.)",
+     "rubric": [
+      "1p: I0 = A, I1 = NOT A",
+      "1p: s0 = B (or the symmetric version with A and B swapped)"
+     ],
+     "refs": [
+      "c3 s53",
+      "c3 s54"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 3,
+     "q": "A piece of code has a parallelizable part that is four times shorter than the sequential part. Assuming we have s = 2 processing cores, what is the maximum possible improvement (speed-up)?",
+     "answer": "Sequential fraction = 4/5 = 0.8, parallel fraction p = 1/5 = 0.2. Amdahl: S = 1 / ((1 - p) + p/s) = 1 / (0.8 + 0.1) = 1/0.9 = 10/9 ~ 1.11.",
+     "rubric": [
+      "1p: fractions 0.8 sequential / 0.2 parallel",
+      "1p: Amdahl formula",
+      "1p: S = 10/9 ~ 1.11"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Base -2 (negabinary)",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 4,
+     "q": "You now work at the famous company Imtel. You must decide the number base for the new processors but, unfortunately, you fell asleep in the CSA lecture about bases. In an uninspired moment you choose base B = -2: given n bits b(n-1) ... b1 b0, the value in base 10 is x = sum over i of b_i (-2)^i, b_i in {0, 1}.\nFor n = 4 bits write a table of all values from 0000 to 1111 with their base-10 values.",
+     "answer": "Weights: b3 = -8, b2 = 4, b1 = -2, b0 = 1.\n0000    0\n0001    1\n0010   -2\n0011   -1\n0100    4\n0101    5\n0110    2\n0111    3\n1000   -8\n1001   -7\n1010  -10\n1011   -9\n1100   -4\n1101   -3\n1110   -6\n1111   -5\nSo 4 bits cover -10 ... 5.",
+     "rubric": [
+      "4p: all 16 values correct (0.25p each)"
+     ],
+     "refs": [
+      "c1 s19",
+      "c1 s17"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 4,
+     "q": "What is the largest number that can be written this way on n bits, n even? And the smallest? For both give the value in base 10 and in hexadecimal. What is the relation between the two values?",
+     "answer": "Largest: all positive weights (even positions) set: 0101...01 = 1 + 4 + 16 + ... = (2^n - 1)/3, hex 0x...5555 (e.g. n = 4: 0101 = 5). Smallest: all negative weights (odd positions) set: 1010...10 = -(2 + 8 + 32 + ...) = -2(2^n - 1)/3, hex 0x...AAAA (n = 4: 1010 = -10). The negative extreme is twice as large in absolute value as the positive one: min = -2 x max.",
+     "rubric": [
+      "1p: max = (2^n - 1)/3",
+      "1p: min = -2(2^n - 1)/3",
+      "1p: hex 0x..5555 and 0x..AAAA",
+      "1p: relation |min| = 2 x max"
+     ],
+     "refs": [
+      "c1 s19"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 8,
+     "q": "You are given a number x written in this base. Change the sign of the number (when possible). The answer stays on n bits, any overflow is ignored.",
+     "answer": "-1 in base -2 is 11 (= -2 + 1). So -x = x x (11)_(-2) = x + (x << 1): shifting left by one position multiplies by -2, so x << 1 = -2x and x + (-2x) = -x. The addition x + (x << 1) must be done with base -2 addition rules (column sum t = a_i + b_i + c_in, digit s_i = t mod 2, carry to the next position c_out = -(t - s_i)/2, i.e. a carry of -1 here; equivalently two 1s in a column give 0 here and a 1 in each of the next two positions, \"1 1\" carried), keeping only n bits. Example (n = 4): x = 0001 (1): x << 1 = 0010 (-2), sum = 0011 = -1. Alternative: start from x << 1 = -2x and add x. Not possible when -x is out of range, e.g. negating the smallest value -2(2^n-1)/3 or any x whose negative is larger than (2^n-1)/3.",
+     "rubric": [
+      "3p: idea -x = x x (-1), -1 = 11 in base -2, i.e. x + (x << 1) (x << 1 = -2x)",
+      "3p: addition done with base -2 carry rules (carry of -1 / double carry), result kept on n bits",
+      "2p: worked example or remark on when it is impossible (range asymmetry)"
+     ],
+     "refs": [
+      "c1 s19",
+      "c1 s41"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "IEEE 754 single precision",
+   "points": 15,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 2,
+     "q": "Write in the IEEE 754 32-bit floating-point format: the numbers +1 and -1 (hexadecimal only).",
+     "answer": "+1 = 1.0 x 2^0: sign 0, exponent 127 = 01111111, mantissa 0, so 0x3F800000. -1 only flips the sign bit: 0xBF800000.",
+     "rubric": [
+      "1p: +1 = 0x3F800000",
+      "1p: -1 = 0xBF800000"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 2,
+     "q": "The smallest number greater than 1 (decimal and hexadecimal).",
+     "answer": "1 + 2^-23 (~1.00000012), the last mantissa bit set: 0x3F800001.",
+     "rubric": [
+      "1p: 1 + 2^-23",
+      "1p: 0x3F800001"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 3,
+     "q": "The smallest strictly positive number (hexadecimal only).",
+     "answer": "The smallest denormal (subnormal): exponent field 0, mantissa 000...01: value 2^-23 x 2^-126 = 2^-149 ~ 1.4 x 10^-45, hex 0x00000001. The official sheet also accepted the smallest normal-type answer 0x00800001 (and writes the value as (1 + 2^-23) x 2^-127; strictly, 0x00000001 is 2^-149 and the smallest normal number is 0x00800000 = 2^-126).",
+     "rubric": [
+      "3p: 0x00000001 (2^-149); also accepted: 0x00800001 / smallest normal 0x00800000 if denormals are ignored"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 3,
+     "q": "The largest positive number (hexadecimal only).",
+     "answer": "Exponent 11111110 (254, the largest that is not Inf/NaN), mantissa all 1s: 0x7F7FFFFF = (2 - 2^-23) x 2^127 ~ 3.4 x 10^38.",
+     "rubric": [
+      "3p: 0x7F7FFFFF (2p if 0x7F800000 = infinity or 0x7FFFFFFF = NaN with the right idea)"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5e",
+     "points": 5,
+     "q": "The largest number that is not an integer (i.e. it has digits after the decimal point), decimal and hexadecimal.",
+     "answer": "With 23 mantissa bits, a number in [2^k, 2^(k+1)) has spacing 2^(k-23). Fractions exist only while the spacing is < 1, i.e. k <= 22, spacing 0.5 for k = 22. The largest such number is 2^23 - 0.5 = 8388607.5 = 1.11...1 (23 ones) x 2^22: sign 0, exponent 22 + 127 = 149 = 10010101, mantissa all ones: 0x4AFFFFFF. From 2^23 upwards every float is an integer.",
+     "rubric": [
+      "2p: reasoning: spacing 2^(e-23) must be < 1, so exponent 22, spacing 0.5",
+      "1.5p: 8388607.5 (= 2^23 - 0.5)",
+      "1.5p: 0x4AFFFFFF"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Hex string to integer (algorithm, branch-free)",
+   "points": 17,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 4,
+     "q": "We have a string s (at most 8 characters) containing hexadecimal digits (characters 0-9, a-f, A-F). Assume s is a valid hex string. We want to convert it into a 32-bit natural number. Consider the classic algorithm:\nfor each character c in s:\n  - determine the value v (0...15) depending on the range c is in;\n  - add the value v to the result res.\nFor s = '7fA3' show step by step how the algorithm runs. Minimum number of operations/complexity.",
+     "answer": "res starts at 0 and, for each character, res = (res << 4) | v (same as res x 16 + v):\n'7': v = 7, res = 0x7\n'f': v = 15, res = (0x7 << 4) | 0xF = 0x7F\n'A': v = 10, res = (0x7F << 4) | 0xA = 0x7FA\n'3': v = 3, res = (0x7FA << 4) | 0x3 = 0x7FA3 = 32675.\nOne shift + one OR per character: O(n) operations, n <= 8 characters.",
+     "rubric": [
+      "1p: update rule res = (res << 4) | v (or res x 16 + v)",
+      "2p: the four steps 0x7, 0x7F, 0x7FA, 0x7FA3",
+      "1p: complexity O(n), one shift and one OR/add per character"
+     ],
+     "refs": [
+      "c1 s31",
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 6,
+     "q": "Write an algorithm (pseudo-code) that computes the value v of one character c.",
+     "answer": "1) Convert to lower case (or upper case): c = c | 0x20 (in ASCII 'A' = 0x41 and 'a' = 0x61 differ only in bit 5; digits 0x30-0x39 already have bit 5 set, so they are unchanged). Using an \"if\" here is also fine.\n2) if '0' <= c <= '9': v = c - '0'\n   else if 'a' <= c <= 'f': v = c - 'a' + 10\n   else: the string is invalid (return an error).",
+     "rubric": [
+      "2p: case folding (c | 0x20 or an explicit test for A-F)",
+      "2p: digits: v = c - '0'",
+      "1p: letters: v = c - 'a' + 10",
+      "1p: invalid characters detected"
+     ],
+     "refs": [
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 7,
+     "q": "Write a complete algorithm using 6.2 (pseudo-code) in which jumps (branches) are minimized. Make it as efficient as possible (fast arithmetic/logic operations). Return an error if the string is not valid.",
+     "answer": "Avoid the comparisons/branches with a lookup table: a constant array all_values[256] (one entry for each possible byte/ASCII code) with all_values['0'..'9'] = 0..9, all_values['a'..'f'] = all_values['A'..'F'] = 10..15 and -1 everywhere else.\nres = 0; err = 0\nfor each c in s (at most 8):\n    v = all_values[c]\n    err = err | v          # any -1 sets all bits, so the sign bit marks an error\n    res = (res << 4) | v\nif err < 0: return error\nreturn res\nThe only branch left is the loop (it can be unrolled for 8 characters) plus one final test. Remaining issue: each update of res depends on the previous one (a sequential chain that limits the pipeline); bonus: compute partial results in parallel, e.g. combine pairs of characters into bytes ((v0 << 4) | v1) independently and then combine bytes, or place each v directly at its position: res = OR over i of (v_i << 4(n-1-i)).",
+     "rubric": [
+      "3p: lookup table of 256 entries, -1 (or a flag) for invalid characters",
+      "2p: branch-free accumulation res = (res << 4) | v and validity check with a single test at the end",
+      "2p: overall correct, efficient algorithm (mention of the sequential dependency on res / parallel combination is a bonus)"
+     ],
+     "refs": [
+      "c8 s8",
+      "c1 s55"
+     ]
+    }
+   ]
+  }
+ ]
+}

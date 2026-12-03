@@ -1,0 +1,535 @@
+{
+ "id": "exam07",
+ "title": "Practice exam 7",
+ "focus": "Full-course paper in the 2025 layout: bases and two's complement tables, short questions, adders/overflow/MUX circuits, an 8-bit toy float format, and performance (CPI, MIPS, Amdahl, CISC vs RISC) with pipeline hazards.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases: natural numbers on 16 bits",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1a: the decimal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | 1157    | ?           |",
+     "answer": "binary = b0000010010000101; octal = o002205; hexadecimal = 0x0485. Repeated division by 2 (or by 16: 1157 = 0x0485), then expand each hex digit into 4 bits; regroup by 3 for octal.",
+     "rubric": [
+      "1p: binary = b0000010010000101",
+      "1p: octal = o002205",
+      "1p: hexadecimal = 0x0485"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1b: the hexadecimal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | ?       | 0x9B1C      |",
+     "answer": "binary = b1001101100011100; octal = o115434; decimal = 39708. Each hex digit is 4 bits: 0x9B1C -> 1001101100011100; regroup by 3 from the right for octal; decimal = 9*16^3 + 11*16^2 + 1*16^1 + 12*16^0 = 39708.",
+     "rubric": [
+      "1p: binary = b1001101100011100",
+      "1p: octal = o115434",
+      "1p: decimal = 39708"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1c: the binary value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary            | octal | decimal | hexadecimal |\n|-------------------|-------|---------|-------------|\n| b1010000111111010 | ?     | ?       | ?           |",
+     "answer": "octal = o120772; decimal = 41466; hexadecimal = 0xA1FA. Group the 16 bits in 4s for hex (1010 0001 1111 1010) and in 3s from the right for octal; decimal = sum of the powers of 2.",
+     "rubric": [
+      "1p: octal = o120772",
+      "1p: decimal = 41466",
+      "1p: hexadecimal = 0xA1FA"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1d: the octal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal   | decimal | hexadecimal |\n|--------|---------|---------|-------------|\n| ?      | o166776 | ?       | ?           |",
+     "answer": "binary = b1110110111111110; decimal = 60926; hexadecimal = 0xEDFE. Each octal digit is 3 bits: 166776 -> 001110110111111110 (drop the two leading zeros to get 16 bits); regroup by 4 for hex.",
+     "rubric": [
+      "1p: binary = b1110110111111110",
+      "1p: decimal = 60926",
+      "1p: hexadecimal = 0xEDFE"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Natural numbers on 16 bits; stop the computation at 16 bits. a and b are given in binary. Fill in a and b in hexadecimal and the sum a+b in decimal, binary and hexadecimal.",
+     "code": "| a binary          | a hex | b binary          | b hex | a+b decimal | a+b binary | a+b hex |\n|-------------------|-------|-------------------|-------|-------------|------------|---------|\n| b1100101100001011 | ?     | b1000001111000100 | ?     | ?           | ?          | ?       |",
+     "answer": "a hex = 0xCB0B; b hex = 0x83C4; a+b decimal = 20175; a+b binary = b0100111011001111; a+b hex = 0x4ECF. The true sum is 51979 + 33732 = 85711, which does not fit in 16 bits (> 65535): the carry out of bit 15 is lost, so the 16-bit result is 85711 - 65536 = 20175 (carry/overflow for naturals). Writing the full 85711 with a note on the overflow is also accepted.",
+     "rubric": [
+      "1p: a hex = 0xCB0B",
+      "1p: b hex = 0x83C4",
+      "1p: a+b decimal = 20175",
+      "1p: a+b binary = b0100111011001111",
+      "1p: a+b hex = 0x4ECF"
+     ],
+     "refs": [
+      "c1 s40",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Natural numbers on 16 bits; stop the computation at 16 bits (keep the low 16 bits of the product). a and b are given in hexadecimal. Fill in a and b in binary and the product a x b in decimal, binary and hexadecimal.",
+     "code": "| a binary | a hex  | b binary | b hex  | axb decimal | axb binary | axb hex |\n|----------|--------|----------|--------|-------------|------------|---------|\n| ?        | 0xC090 | ?        | 0x088A | ?           | ?          | ?       |",
+     "answer": "a binary = b1100000010010000; b binary = b0000100010001010; axb decimal = 19872; axb binary = b0100110110100000; axb hex = 0x4DA0. Working: a = 49296, b = 2186, a x b = 107761056 = 0x66C4DA0; this needs 27 bits, so keeping only the low 16 bits gives 107761056 mod 65536 = 19872 = 0x4DA0. Answers giving the full product with a note on the overflow are also accepted.",
+     "rubric": [
+      "1p: a binary = b1100000010010000",
+      "1p: b binary = b0000100010001010",
+      "1p: axb decimal = 19872",
+      "1p: axb binary = b0100110110100000",
+      "1p: axb hex = 0x4DA0"
+     ],
+     "refs": [
+      "c5 s19",
+      "c5 s22"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement integers on 12 bits",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Integers on 12 bits in two's complement. Table row 2a: the octal value is given. Fill in the three missing cells (binary 12 bits, octal 4 digits, hexadecimal 3 digits, all as the 12-bit two's complement pattern).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | o3326 | ?       | ?           |",
+     "answer": "binary = b011011010110; decimal = 1750; hexadecimal = 0x6D6. MSB = 0, so the number is non-negative and reads like a natural number: 1750. Octal = groups of 3 bits (4 digits), hex = groups of 4 bits (3 digits) of the 12-bit pattern.",
+     "rubric": [
+      "1p: binary = b011011010110",
+      "1p: decimal = 1750",
+      "1p: hexadecimal = 0x6D6"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Integers on 12 bits in two's complement. Table row 2b: the binary value is given. Fill in the three missing cells (binary 12 bits, octal 4 digits, hexadecimal 3 digits, all as the 12-bit two's complement pattern).",
+     "code": "| binary        | octal | decimal | hexadecimal |\n|---------------|-------|---------|-------------|\n| b100000001111 | ?     | ?       | ?           |",
+     "answer": "octal = o4017; decimal = -2033; hexadecimal = 0x80F. MSB = 1, so the number is negative: unsigned value 2063 - 4096 = -2033. (Or: invert the bits and add 1 to get |v| = 2033 = 011111110001.) Octal = groups of 3 bits (4 digits), hex = groups of 4 bits (3 digits) of the 12-bit pattern.",
+     "rubric": [
+      "1p: octal = o4017",
+      "1p: decimal = -2033",
+      "1p: hexadecimal = 0x80F"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 7,
+     "q": "Integers on 12 bits in two's complement. a is given in binary and b in decimal. Fill in the missing cells for a and b, then the product a x b in decimal and as a 24-bit two's complement pattern (binary and hexadecimal), since the product of two 12-bit numbers can need 24 bits.",
+     "code": "| a decimal | a binary      | a hex | b decimal | b binary | b hex |\n|-----------|---------------|-------|-----------|----------|-------|\n| ?         | b110011100100 | ?     | -46       | ?        | ?     |\n\n| axb decimal | axb binary (24 bits) | axb hex (24 bits) |\n|-------------|----------------------|-------------------|\n| ?           | ?                    | ?                 |",
+     "answer": "a decimal = -796; a hex = 0xCE4; b binary = b111111010010; b hex = 0xFD2; axb decimal = 36616; axb binary = b000000001000111100001000; axb hex = 0x008F08. Working: a = b110011100100 has MSB 1, so a = 3300 - 4096 = -796; -796 x -46 = 36616. The product of two 12-bit numbers needs up to 24 bits; 36616 is positive, so its 24-bit pattern is just 36616 in binary, padded with zeros. (Only the low 12 bits would be 0xF08 = b111100001000; answers that stop at 12 bits and say so are also accepted.)",
+     "rubric": [
+      "1p: a decimal = -796",
+      "1p: a hex = 0xCE4",
+      "1p: b binary = b111111010010",
+      "1p: b hex = 0xFD2",
+      "1p: axb decimal = 36616",
+      "1p: axb binary (24 bits) = b000000001000111100001000",
+      "1p: axb hex (24 bits) = 0x008F08"
+     ],
+     "refs": [
+      "c1 s36",
+      "c5 s23",
+      "c5 s25"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 2,
+     "q": "Who described, in the 1945 report on the EDVAC, the stored-program architecture in which instructions and data are kept in the same memory?",
+     "answer": "John von Neumann (the von Neumann architecture).",
+     "rubric": [
+      "2p: John von Neumann"
+     ],
+     "refs": [
+      "c1 s11"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 2,
+     "q": "NAND is called a universal gate. Show how to obtain NOT A and A AND B using only NAND gates.",
+     "answer": "NOT A = A NAND A (= !(A*A) = !A). A AND B = NOT(A NAND B) = (A NAND B) NAND (A NAND B): two NAND gates.",
+     "rubric": [
+      "1p: NOT A = A NAND A",
+      "1p: A AND B = (A NAND B) NAND (A NAND B)"
+     ],
+     "refs": [
+      "c3 s13",
+      "c3 s20"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 2,
+     "q": "A direct-mapped cache has 64 KB and lines of 128 bytes; addresses are 32 bits. How many bits are used for offset, index and tag?",
+     "answer": "offset = log2 128 = 7 bits; lines = 65536 / 128 = 512, index = log2 512 = 9 bits; tag = 32 - 9 - 7 = 16 bits.",
+     "rubric": [
+      "0.5p: offset 7",
+      "1p: index 9 (512 lines)",
+      "0.5p: tag 16"
+     ],
+     "refs": [
+      "c9 s39"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 2,
+     "q": "What kind of dependence exists between the two instructions below, and how can the processor remove it without changing the program?",
+     "code": "addl %eax, %ebx\nmovl %ecx, %eax",
+     "answer": "WAR (Write After Read, anti-dependence): addl reads %eax and the next instruction writes %eax; if movl were completed before addl read %eax, addl would see the wrong value. It is a false dependence (only the register name is shared, not data), so it is removed by register renaming: the processor gives the new %eax a different physical register, and the two instructions can then execute in any order / in parallel.",
+     "rubric": [
+      "1p: WAR (anti-dependence) on %eax",
+      "1p: register renaming"
+     ],
+     "refs": [
+      "c8 s8",
+      "c8 s13"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 2,
+     "q": "When a PC is switched on, what program runs first, what is POST, and what is the goal of this first program?",
+     "answer": "The BIOS (firmware stored on the motherboard, copied/shadowed in memory) runs first. It performs the POST (Power-On Self Test: checks the hardware, memory, devices), then looks for a bootable device and loads the bootloader (its first 512-byte sector, marked by 0xAA55) at 0x7C00 and jumps to it; the goal is to find and start the operating system.",
+     "rubric": [
+      "0.5p: BIOS runs first",
+      "0.5p: POST = Power-On Self Test, hardware check",
+      "1p: loads the bootloader to find/start the OS"
+     ],
+     "refs": [
+      "c12 s4",
+      "c12 s5"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 2,
+     "q": "What is the entropy of the outcome of a fair 6-sided die? Can a code with 2 bits per outcome describe it? What is the shortest fixed-length code?",
+     "answer": "H = log2 6 = 2.585 bits (all 6 outcomes equally likely, p = 1/6). 2 bits give only 4 codewords, fewer than 6, so no; a fixed-length code needs ceil(log2 6) = 3 bits per outcome.",
+     "rubric": [
+      "1p: log2 6 = 2.585 bits",
+      "1p: 2 bits not enough, 3 bits needed"
+     ],
+     "refs": [
+      "c2 s16",
+      "c2 s20"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 2,
+     "q": "If %ebx = 0x100 and %ecx = 3, what does `leal 4(%ebx,%ecx,2), %eax` put in %eax? How is it different from `movl 4(%ebx,%ecx,2), %eax`?",
+     "answer": "The AT&T address d(b,i,s) = b + i*s + d = 0x100 + 3*2 + 4 = 0x10A. leal stores the address itself: %eax = 0x10A (= 266), no memory access. movl reads the 4 bytes in memory at address 0x10A and stores them in %eax.",
+     "rubric": [
+      "1p: %eax = 0x10A",
+      "1p: lea computes the address, mov loads the memory content"
+     ],
+     "refs": [
+      "c7 s22",
+      "c7 s23"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 3,
+     "q": "A structure must start at an address aligned to 8 bytes and the first free address is start = 0x1003. Give the formula for the padding using only AND and subtraction, compute the padding and the aligned address.",
+     "answer": "padding = (align - (start mod align)) mod align = (align - (start AND (align - 1))) AND (align - 1), valid for align a power of 2. start AND 7 = 3; (8 - 3) AND 7 = 5. Padding = 5 bytes, aligned address = 0x1003 + 5 = 0x1008.",
+     "rubric": [
+      "1p: formula with AND (align - 1)",
+      "1p: padding 5",
+      "1p: address 0x1008"
+     ],
+     "refs": [
+      "c11 s33",
+      "c11 s34"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Combinational circuits: adders, overflow, multiplexers",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 3,
+     "q": "Give the logic equations of a half adder and of a full adder (1-bit adder with inputs a, b, c_in and outputs s, c_out). Fill in the full adder truth table for the inputs (a, b, c_in) = (0,1,1), (1,0,1), (1,1,0), (1,1,1).",
+     "answer": "Half adder: s = a XOR b, c = a AND b. Full adder: s = a XOR b XOR c_in, c_out = a*b + (a XOR b)*c_in (equivalently a*b + (a + b)*c_in). Truth table: (0,1,1): s = 0, c_out = 1; (1,0,1): s = 0, c_out = 1; (1,1,0): s = 0, c_out = 1; (1,1,1): s = 1, c_out = 1.",
+     "rubric": [
+      "0.5p: half adder",
+      "1p: full adder s and c_out",
+      "1.5p: the four rows (0.5p for each wrong row deducted)"
+     ],
+     "refs": [
+      "c3 s48",
+      "c3 s41"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 4,
+     "q": "A 32-bit ripple-carry adder chains 32 full adders. If one full adder has propagation time t_P = 2 ns, what is the propagation time of the adder? The lecture improves it by splitting into two 16-bit halves: the low half, and two copies of the high half computed in parallel with carry-in 0 and 1, plus a multiplexer controlled by c16. With t_MUX = 1 ns, what is the new propagation time, what does it cost, and what happens if the idea is applied recursively?",
+     "answer": "Ripple-carry: the carry must pass through every stage, t = 32 x t_P = 64 ns. Carry-select: the three 16-bit adders work at the same time (16 x 2 = 32 ns), then the MUX picks the correct high half using c16: t = 16 t_P + t_MUX = 32 + 1 = 33 ns, almost 2 times faster. Cost: 3 16-bit adders instead of 2 (50% more adder hardware) plus a 17-bit MUX. Applied recursively to the 16-bit (then 8-bit...) adders, the time becomes O(log2 N) instead of O(N).",
+     "rubric": [
+      "1p: 64 ns ripple",
+      "1.5p: 16 t_P + t_MUX = 33 ns",
+      "0.5p: cost: extra adder + MUX",
+      "1p: recursive: O(log N)"
+     ],
+     "refs": [
+      "c3 s56",
+      "c3 s58",
+      "c3 s60"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 5,
+     "q": "Integers on 4 bits in two's complement. Compute 0110 + 0101 and 1011 + 1100, giving every carry c1..c4 (c_i = carry into bit i, c4 = carry out). Is there overflow? Give a logic formula for the overflow flag V using the carries, and another using only the sign bits a3, b3, s3.",
+     "answer": "0110 (6) + 0101 (5): carries c1 = 0, c2 = 0, c3 = 1, c4 = 0; s = 1011 = -5, but 6 + 5 = 11 > 7: overflow. 1011 (-5) + 1100 (-4): c1 = 0, c2 = 0, c3 = 0, c4 = 1; s = 0111 = 7, but -9 < -8: overflow. V = c3 XOR c4 (carry into the sign bit different from carry out). Equivalently V = a3*b3*!s3 + !a3*!b3*s3: two operands with the same sign give a result with the other sign.",
+     "rubric": [
+      "1p: 0110+0101 = 1011 with carries",
+      "1p: 1011+1100 = 0111 with carries",
+      "1p: both overflow, with reason",
+      "1p: V = c3 XOR c4",
+      "1p: V = a3 b3 !s3 + !a3 !b3 s3"
+     ],
+     "refs": [
+      "c1 s45",
+      "c1 s49",
+      "c3 s48"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 4,
+     "q": "Implement F(A, B, C) = 1 exactly for the minterms 1, 2, 4, 7 (i.e. ABC = 001, 010, 100, 111) using one 4-to-1 multiplexer with A, B on the selection inputs (A most significant) and, on the data inputs I0..I3, only C, !C, 0 or 1. What function is F?",
+     "answer": "For each value of AB, look at F as a function of C: AB = 00: F(0,0,C) = 1 only for C = 1, so I0 = C. AB = 01: minterm 2 = 010, F = 1 for C = 0, so I1 = !C. AB = 10: minterm 4 = 100, so I2 = !C. AB = 11: minterm 7 = 111, so I3 = C. F = A XOR B XOR C (odd parity of the three bits, the sum bit of a full adder).",
+     "rubric": [
+      "0.5p: I0 = C",
+      "1p: I1 = !C",
+      "1p: I2 = !C",
+      "0.5p: I3 = C",
+      "1p: F = A XOR B XOR C"
+     ],
+     "refs": [
+      "c3 s53",
+      "c3 s54"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Floating point: an 8-bit toy format",
+   "points": 15,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 2,
+     "q": "A small processor stores reals on 8 bits following the IEEE 754 rules: 1 sign bit s, 4 exponent bits E (bias 7), 3 mantissa bits M. Write the value of a normalised number, and say which exponent values are reserved and for what.",
+     "answer": "x = (-1)^s x 1.M x 2^(E - 7), for E = 1 .. 14. E = 0 is reserved for zero and denormals (0.M x 2^-6), E = 15 (all ones) for infinity (M = 0) and NaN (M != 0), as in IEEE 754.",
+     "rubric": [
+      "1p: (-1)^s 1.M 2^(E-7)",
+      "1p: E = 0 zero/denormals, E = 15 infinity/NaN"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 5,
+     "q": "Represent +1, -1, 2.5, 0.375 and -13 in this format (hexadecimal, 2 digits).",
+     "answer": "+1 = 1.000 x 2^0, E = 7 = 0111: 0 0111 000 = 0x38. -1: 1 0111 000 = 0xB8. 2.5 = 10.1 = 1.010 x 2^1, E = 8: 0 1000 010 = 0x42. 0.375 = 0.011 = 1.100 x 2^-2, E = 5: 0 0101 100 = 0x2C. -13 = -1101 = -1.101 x 2^3, E = 10: 1 1010 101 = 0xD5.",
+     "rubric": [
+      "1p: 0x38",
+      "1p: 0xB8",
+      "1p: 0x42",
+      "1p: 0x2C",
+      "1p: 0xD5"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 3,
+     "q": "What are the largest finite number and the smallest positive normalised number of this format (decimal and hex)?",
+     "answer": "Largest: E = 14, M = 111: 1.111 x 2^7 = 1.875 x 128 = 240, 0 1110 111 = 0x77. Smallest positive normal: E = 1, M = 000: 1.0 x 2^-6 = 0.015625, 0 0001 000 = 0x08.",
+     "rubric": [
+      "1p: 240",
+      "0.5p: 0x77",
+      "1p: 2^-6 = 0.015625",
+      "0.5p: 0x08"
+     ],
+     "refs": [
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 3,
+     "q": "What is the smallest natural number that cannot be represented exactly in this format? Explain.",
+     "answer": "The significand 1.M has 4 significant bits, so every natural with at most 4 significant bits is exact: 1..16 (16 = 1.000 x 2^4, E = 11, fine). 17 = 10001 needs 5 significant bits, so 17 is the first natural that cannot be represented (it rounds to 16).",
+     "rubric": [
+      "1p: significand has 4 bits",
+      "2p: 17"
+     ],
+     "refs": [
+      "c5 s41"
+     ]
+    },
+    {
+     "id": "5e",
+     "points": 2,
+     "q": "Compute 3.0 + 0.125 in this format (round to nearest, ties to even). What is the result and what does it show?",
+     "answer": "3.0 = 1.100 x 2^1, 0.125 = 1.000 x 2^-3. Aligning to 2^1: 0.125 = 0.0001 x 2^1, sum = 1.1001 x 2^1 = 3.125, which needs 4 mantissa bits. Exactly half-way between 1.100 and 1.101: ties to even gives 1.100 x 2^1 = 3.0. The small number is absorbed: a + b = a although b != 0 (precision loss when exponents differ a lot).",
+     "rubric": [
+      "1p: result 3.0 (rounding)",
+      "1p: explanation: absorption / limited mantissa"
+     ],
+     "refs": [
+      "c5 s41"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Performance and pipelining",
+   "points": 17,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 4,
+     "q": "A program executes 10^9 instructions with the instruction mix below. CPU X runs at 2.5 GHz. Compute the average CPI on X, the CPU time and the MIPS rating (millions of instructions per second).",
+     "code": "| class      | fraction | CPI on CPU X | CPI on CPU Y |\n|------------|----------|--------------|--------------|\n| ALU        | 45%      | 1            | 1            |\n| load/store | 30%      | 3            | 4            |\n| branch     | 15%      | 2            | 2            |\n| mul/div    | 10%      | 6            | 4            |",
+     "answer": "CPI_X = 0.45*1 + 0.30*3 + 0.15*2 + 0.10*6 = 0.45 + 0.9 + 0.3 + 0.6 = 2.25. CPU time = instructions x CPI / f = 10^9 x 2.25 / 2.5x10^9 = 0.9 s. MIPS = f / (CPI x 10^6) = 2500 / 2.25 = 1111 MIPS.",
+     "rubric": [
+      "1.5p: CPI = 2.25",
+      "1.5p: 0.9 s",
+      "1p: 1111 MIPS"
+     ],
+     "refs": [
+      "c10 s16",
+      "c10 s18"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 3,
+     "q": "CPU Y runs the same binary at 3 GHz with the CPIs in the last column. Which CPU is faster and by how much? Why can the MIPS rating alone be misleading?",
+     "answer": "CPI_Y = 0.45*1 + 0.30*4 + 0.15*2 + 0.10*4 = 0.45 + 1.2 + 0.3 + 0.4 = 2.35. Time_Y = 10^9 x 2.35 / 3x10^9 = 0.783 s. Y is faster: 0.9 / 0.783 = 1.15 times. MIPS ignores how much work an instruction does: different instruction sets (or compilers) need different instruction counts for the same program, so only the execution time (instructions x CPI / frequency) compares fairly; a higher clock alone also says nothing without CPI.",
+     "rubric": [
+      "1p: CPI_Y = 2.35",
+      "1p: 0.783 s, Y faster by 1.15x",
+      "1p: MIPS misleading: instruction count/ISA differ"
+     ],
+     "refs": [
+      "c10 s18",
+      "c10 s19"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 4,
+     "q": "70% of the execution time of the program can be parallelised perfectly. Using Amdahl's law, what is the speed-up on 4 cores? What is the maximum possible speed-up? How many cores are needed for a speed-up of 3?",
+     "answer": "S(s) = 1 / ((1 - p) + p/s), p = 0.7. S(4) = 1 / (0.3 + 0.175) = 1 / 0.475 = 2.11. Maximum (s -> infinity) = 1 / 0.3 = 3.33. For S = 3: 0.3 + 0.7/s = 1/3, so 0.7/s = 0.0333 and s = 21 cores.",
+     "rubric": [
+      "1p: formula",
+      "1p: 2.11 on 4 cores",
+      "1p: max 3.33",
+      "1p: 21 cores"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    },
+    {
+     "id": "6d",
+     "points": 3,
+     "q": "Explain the CISC vs RISC difference using the task \"multiply two numbers in memory and store the result in memory\". How does each approach affect the terms of the CPU time equation?",
+     "answer": "CISC (e.g. x86): one complex instruction can do it (e.g. MULT mem1, mem2, operands in memory), variable-length instructions, many addressing modes: few instructions per program but many cycles per instruction (high CPI), complex hardware. RISC (MIPS, ARM, RISC-V): only load/store access memory: LOAD r1, mem1; LOAD r2, mem2; MUL r1, r2; STORE mem1, r1. More instructions, but simple, fixed-length instructions with CPI close to 1, easy to pipeline, simpler hardware, better performance per watt. CPU time = instruction count x CPI x clock period: CISC lowers the instruction count, RISC lowers CPI (and allows a higher clock).",
+     "rubric": [
+      "1p: CISC: one memory-to-memory instruction, high CPI",
+      "1p: RISC: load/load/mul/store, simple instructions, CPI ~ 1",
+      "1p: link to instruction count vs CPI"
+     ],
+     "refs": [
+      "c10 s30",
+      "c10 s32"
+     ]
+    },
+    {
+     "id": "6e",
+     "points": 3,
+     "q": "The loop below runs on a 5-stage pipeline (IF, ID, EX, MEM, WB). List the data dependences (with their type) and the control hazard. Reorder or rewrite the body to reduce stalls, keeping the same result.",
+     "code": "et_loop:\n    movl (%esi,%ecx,4), %eax\n    addl %eax, %ebx\n    movl %ebx, (%edi,%ecx,4)\n    incl %ecx\n    cmpl %edx, %ecx\n    jl et_loop",
+     "answer": "RAW: movl -> addl on %eax (load-use: one stall even with forwarding); RAW: addl -> movl (store) on %ebx; RAW: incl -> cmpl on %ecx; cmpl -> jl through the flags; also WAR: the store reads %ecx before incl writes it. Control hazard: jl, the next instruction is not known until the branch is resolved (helped by branch prediction: predict taken for a loop). Rewrite: put an independent instruction between the load and its use, e.g.\net_loop:\n    movl (%esi,%ecx,4), %eax\n    incl %ecx\n    addl %eax, %ebx\n    movl %ebx, -4(%edi,%ecx,4)\n    cmpl %edx, %ecx\n    jl et_loop\n(the store uses offset -4 because %ecx was already incremented). Loop unrolling (2 elements per iteration) also reduces the number of branches.",
+     "rubric": [
+      "1p: RAW dependences identified (load-use on %eax, %ebx, %ecx, flags)",
+      "0.5p: control hazard on jl / branch prediction",
+      "1.5p: valid reordering that fills the load-use slot and keeps the result (offset -4 fix)"
+     ],
+     "refs": [
+      "c8 s9",
+      "c8 s19",
+      "c8 s21"
+     ]
+    }
+   ]
+  }
+ ]
+}

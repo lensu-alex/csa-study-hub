@@ -1,0 +1,524 @@
+{
+ "id": "exam03",
+ "title": "Practice exam 3",
+ "focus": "Bases and two's complement tables, short questions, Hamming distance, 2D parity and Hamming(7,4), IEEE 754, 5-stage pipeline hazards with and without forwarding, pipeline speed-up.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases: 16-bit natural numbers",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Row 1: the octal value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+--------+---------+---------+-----+\n| binary | octal   | decimal | hex |\n+--------+---------+---------+-----+\n| ?      | o057163 | ?       | ?   |\n+--------+---------+---------+-----+",
+     "answer": "Given octal o057163. binary: b0101111001110011; decimal: 24179; hex: 0x5E73.\nWorking: 24179 = 0x5E73; hex digits are groups of 4 bits (0101 1110 0111 0011), octal digits are groups of 3 bits from the right (000 101 111 001 110 011 = 057163), decimal = 16384 + 4096 + 2048 + 1024 + 512 + 64 + 32 + 16 + 2 + 1 = 24179.",
+     "rubric": [
+      "1p: binary = b0101111001110011",
+      "1p: decimal = 24179",
+      "1p: hex = 0x5E73"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Row 2: the decimal value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+--------+-------+---------+-----+\n| binary | octal | decimal | hex |\n+--------+-------+---------+-----+\n| ?      | ?     | 39127   | ?   |\n+--------+-------+---------+-----+",
+     "answer": "Given decimal 39127. binary: b1001100011010111; octal: o114327; hex: 0x98D7.\nWorking: 39127 = 0x98D7; hex digits are groups of 4 bits (1001 1000 1101 0111), octal digits are groups of 3 bits from the right (001 001 100 011 010 111 = 114327), decimal = 32768 + 4096 + 2048 + 128 + 64 + 16 + 4 + 2 + 1 = 39127.",
+     "rubric": [
+      "1p: binary = b1001100011010111",
+      "1p: octal = o114327",
+      "1p: hex = 0x98D7"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Row 3: the hex value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+--------+-------+---------+--------+\n| binary | octal | decimal | hex    |\n+--------+-------+---------+--------+\n| ?      | ?     | ?       | 0xAF10 |\n+--------+-------+---------+--------+",
+     "answer": "Given hex 0xAF10. binary: b1010111100010000; octal: o127420; decimal: 44816.\nWorking: 44816 = 0xAF10; hex digits are groups of 4 bits (1010 1111 0001 0000), octal digits are groups of 3 bits from the right (001 010 111 100 010 000 = 127420), decimal = 32768 + 8192 + 2048 + 1024 + 512 + 256 + 16 = 44816.",
+     "rubric": [
+      "1p: binary = b1010111100010000",
+      "1p: octal = o127420",
+      "1p: decimal = 44816"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Row 4: the binary value is given. Fill in the three missing cells (16-bit natural number; binary with all 16 bits, octal with 6 digits, hex with 4 digits).",
+     "code": "+-------------------+-------+---------+-----+\n| binary            | octal | decimal | hex |\n+-------------------+-------+---------+-----+\n| b0000110010001101 | ?     | ?       | ?   |\n+-------------------+-------+---------+-----+",
+     "answer": "Given binary b0000110010001101. octal: o006215; decimal: 3213; hex: 0x0C8D.\nWorking: 3213 = 0x0C8D; hex digits are groups of 4 bits (0000 1100 1000 1101), octal digits are groups of 3 bits from the right (000 000 110 010 001 101 = 006215), decimal = 2048 + 1024 + 128 + 8 + 4 + 1 = 3213.",
+     "rubric": [
+      "1p: octal = o006215",
+      "1p: decimal = 3213",
+      "1p: hex = 0x0C8D"
+     ],
+     "refs": [
+      "c1 s21",
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Addition row: a and b are given in binary (16-bit naturals). Fill in a and b in hex and the sum a+b in decimal, binary and hex. Stop the computation at 16 bits.",
+     "code": "+-------------------+-------+-------------------+-------+-------------+------------+---------+\n| a binary          | a hex | b binary          | b hex | a+b decimal | a+b binary | a+b hex |\n+-------------------+-------+-------------------+-------+-------------+------------+---------+\n| b0011111111111000 | ?     | b0100000010101001 | ?     | ?           | ?          | ?       |\n+-------------------+-------+-------------------+-------+-------------+------------+---------+",
+     "answer": "a = b0011111111111000 = 0x3FF8 = 16376; b = b0100000010101001 = 0x40A9 = 16553. a + b = 16376 + 16553 = 32929. No carry out of bit 15, so there is no overflow.\nCells: a hex = 0x3FF8; b hex = 0x40A9; a+b decimal = 32929; a+b binary = b1000000010100001; a+b hex = 0x80A1.",
+     "rubric": [
+      "1p: a hex = 0x3FF8",
+      "1p: b hex = 0x40A9",
+      "1p: a+b decimal = 32929",
+      "1p: a+b binary = b1000000010100001",
+      "1p: a+b hex = 0x80A1"
+     ],
+     "refs": [
+      "c1 s40",
+      "c1 s45"
+     ]
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Multiplication row: a and b are given in hex (16-bit naturals). Fill in a and b in binary and the product a x b in decimal, binary and hex. Stop the computation at 16 bits.",
+     "code": "+----------+--------+----------+--------+-------------+------------+---------+\n| a binary | a hex  | b binary | b hex  | axb decimal | axb binary | axb hex |\n+----------+--------+----------+--------+-------------+------------+---------+\n| ?        | 0x0A1F | ?        | 0x0019 | ?           | ?          | ?       |\n+----------+--------+----------+--------+-------------+------------+---------+",
+     "answer": "a = 0x0A1F = b0000101000011111 = 2591; b = 0x0019 = b0000000000011001 = 25. a x b = 2591 x 25 = 64775. The product fits in 16 bits, no overflow.\nCells: a binary = b0000101000011111; b binary = b0000000000011001; axb decimal = 64775; axb binary = b1111110100000111; axb hex = 0xFD07.",
+     "rubric": [
+      "1p: a binary = b0000101000011111",
+      "1p: b binary = b0000000000011001",
+      "1p: axb decimal = 64775",
+      "1p: axb binary = b1111110100000111",
+      "1p: axb hex = 0xFD07"
+     ],
+     "refs": [
+      "c5 s19",
+      "c1 s28"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement: 12-bit integers",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Row 1: the binary value is given. Fill in the three missing cells (12-bit integer in two's complement; binary with 12 bits, octal with 4 digits, hex with 3 digits).",
+     "code": "+---------------+-------+---------+-----+\n| binary        | octal | decimal | hex |\n+---------------+-------+---------+-----+\n| b100111100001 | ?     | ?       | ?   |\n+---------------+-------+---------+-----+",
+     "answer": "Given binary b100111100001. octal: o4741; decimal: -1567; hex: 0x9E1.\nWorking: b100111100001: the MSB is 1, so the number is negative: value = 2529 - 4096 = -1567 (equivalently: invert the bits and add 1 to get the magnitude 1567 = b011000011111). Octal = groups of 3 bits (100 111 100 001), hex = groups of 4 bits (1001 1110 0001).",
+     "rubric": [
+      "1p: octal = o4741",
+      "1p: decimal = -1567",
+      "1p: hex = 0x9E1"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Row 2: the decimal value is given. Fill in the three missing cells (12-bit integer in two's complement; binary with 12 bits, octal with 4 digits, hex with 3 digits).",
+     "code": "+--------+-------+---------+-----+\n| binary | octal | decimal | hex |\n+--------+-------+---------+-----+\n| ?      | ?     | -77     | ?   |\n+--------+-------+---------+-----+",
+     "answer": "Given decimal -77. binary: b111110110011; octal: o7663; hex: 0xFB3.\nWorking: b111110110011: the MSB is 1, so the number is negative: value = 4019 - 4096 = -77 (equivalently: invert the bits and add 1 to get the magnitude 77 = b000001001101). Octal = groups of 3 bits (111 110 110 011), hex = groups of 4 bits (1111 1011 0011).",
+     "rubric": [
+      "1p: binary = b111110110011",
+      "1p: octal = o7663",
+      "1p: hex = 0xFB3"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 7,
+     "q": "a is given in binary and b in decimal (12-bit two's complement integers). Fill in the missing cells for a and b, then the exact product a x b in decimal, and in binary and hex as a 24-bit two's complement number.",
+     "code": "+-----------+---------------+-------+-----------+----------+-------+\n| a decimal | a binary      | a hex | b decimal | b binary | b hex |\n+-----------+---------------+-------+-----------+----------+-------+\n| ?         | b011010010110 | ?     | -12       | ?        | ?     |\n+-----------+---------------+-------+-----------+----------+-------+\n\n+-------------+----------------------+-------------------+\n| axb decimal | axb binary (24 bits) | axb hex (24 bits) |\n+-------------+----------------------+-------------------+\n| ?           | ?                    | ?                 |\n+-------------+----------------------+-------------------+",
+     "answer": "a = b011010010110: MSB 0, positive: 1686; a hex = 0x696.\nb = -12: 12 = b000000001100, invert and add 1: b111111110100; b hex = 0xFF4.\nProduct: 1686 x -12 = -20232. It needs more than 12 bits, so it is written on 24 bits (2 x 12) in two's complement: b111111111011000011111000 = 0xFFB0F8 (= 16756984 - 2^24).\nCells: a decimal = 1686; a hex = 0x696; b binary = b111111110100; b hex = 0xFF4; axb decimal = -20232; axb binary = b111111111011000011111000; axb hex = 0xFFB0F8.",
+     "rubric": [
+      "1p: a decimal = 1686",
+      "1p: a hex = 0x696",
+      "1p: b binary = b111111110100",
+      "1p: b hex = 0xFF4",
+      "1p: axb decimal = -20232",
+      "1p: axb binary = b111111111011000011111000",
+      "1p: axb hex = 0xFFB0F8"
+     ],
+     "refs": [
+      "c1 s38",
+      "c5 s23",
+      "c1 s51"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 2,
+     "q": "Who is called the \"father of information theory\"? Name one of his contributions presented in the course.",
+     "answer": "Claude Shannon (1916-2001). Contributions: showed that Boolean logic problems can be solved with electrical (relay/switching) circuits; created information theory (entropy, the bit as unit of information, \"A Mathematical Theory of Communication\", 1948); also cryptography.",
+     "rubric": [
+      "1p: Claude Shannon",
+      "1p: one correct contribution"
+     ],
+     "refs": [
+      "c1 s12"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 2,
+     "q": "The 8-bit value 0xB4 is extended to 16 bits. Give the result if it is a natural number (zero extension) and if it is a two's complement integer (sign extension), and the decimal value in each case.",
+     "answer": "Natural: zero extension 0x00B4 = 180. Integer: 0xB4 = 10110100 has MSB 1, so it is negative (180 - 256 = -76); sign extension copies the MSB: 0xFFB4 = -76. The value is preserved in both cases.",
+     "rubric": [
+      "1p: 0x00B4 = 180",
+      "1p: 0xFFB4 = -76"
+     ],
+     "refs": [
+      "c1 s51",
+      "c1 s52"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 2,
+     "q": "For a system call with `int $0x80` on 32-bit Linux, in which register do you put the system call number, and which call numbers are exit and write? Where does the exit status go?",
+     "answer": "The call number goes in %eax: 1 = exit, 4 = write. The exit status (the first argument) goes in %ebx (for write: %ebx = file descriptor, %ecx = buffer address, %edx = length).",
+     "rubric": [
+      "1p: %eax with exit = 1, write = 4",
+      "1p: exit status in %ebx"
+     ],
+     "refs": [
+      "c7 s16",
+      "c7 s23"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 2,
+     "q": "A 4-way set-associative cache holds 64 KB of data with 64-byte lines; addresses are 32 bits. How many sets are there and how many bits are used for offset, index (set) and tag?",
+     "answer": "Lines = 65536 / 64 = 1024; sets = 1024 / 4 = 256. Offset = log2(64) = 6 bits, index = log2(256) = 8 bits, tag = 32 - 8 - 6 = 18 bits.",
+     "rubric": [
+      "0.5p: 256 sets",
+      "0.5p: offset 6",
+      "0.5p: index 8",
+      "0.5p: tag 18"
+     ],
+     "refs": [
+      "c9 s40"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 2,
+     "q": "Give two differences between CISC and RISC processors and one example of each.",
+     "answer": "CISC (Complex Instruction Set Computer, e.g. x86): many complex, variable-length instructions; instructions may operate directly on memory (e.g. multiply two values in memory with one instruction); fewer instructions per program but more cycles per instruction. RISC (Reduced Instruction Set Computer, e.g. ARM, RISC-V, MIPS): few simple fixed-length instructions; load/store architecture (only loads/stores access memory, arithmetic only on registers); more instructions but about 1 cycle each, easier to pipeline.",
+     "rubric": [
+      "1p: two correct differences",
+      "1p: correct examples (x86 vs ARM/RISC-V/MIPS)"
+     ],
+     "refs": [
+      "c10 s30",
+      "c10 s32"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 2,
+     "q": "In a C program, `const char msg[] = \"Hello\";` is a global, `int counter = 3;` is a global and `int table[50];` is a global without initializer. In which ELF sections do they go?",
+     "answer": "msg (read-only constant data) -> .rodata; counter (initialized global) -> .data; table (uninitialized global) -> .bss. The code of the functions is in .text.",
+     "rubric": [
+      "0.5p: msg in .rodata",
+      "0.5p: counter in .data",
+      "1p: table in .bss"
+     ],
+     "refs": [
+      "c11 s7"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 2,
+     "q": "A conditional jump (e.g. `jne`) enters the pipeline. What kind of hazard can it cause, and which technique do modern processors use to avoid waiting?",
+     "answer": "A control hazard: until the condition is evaluated the CPU does not know which instruction to fetch next. Processors use branch prediction: they guess the outcome (based on the history of the branch) and execute speculatively; on a misprediction the wrongly fetched instructions are flushed.",
+     "rubric": [
+      "1p: control hazard",
+      "1p: branch prediction / speculative execution (flush on mispredict)"
+     ],
+     "refs": [
+      "c8 s6",
+      "c8 s20"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 3,
+     "q": "Two processors with the same ISA run the same program. A: 3 GHz, average CPI 2.0. B: 2 GHz, average CPI 1.2. Which one is faster and by how much?",
+     "answer": "CPU time = instructions x CPI / frequency. Time per instruction: A: 2.0 / 3 GHz = 0.667 ns; B: 1.2 / 2 GHz = 0.6 ns. B is faster by 0.667 / 0.6 = 1.11 times (about 11%), despite its lower frequency.",
+     "rubric": [
+      "1p: correct formula",
+      "1p: 0.667 ns vs 0.6 ns per instruction",
+      "1p: B faster, 1.11x"
+     ],
+     "refs": [
+      "c10 s15",
+      "c10 s18"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Error detection and correction",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 3,
+     "q": "A code has only these 4 valid code words: 00000, 01011, 10101, 11110. What is its minimum Hamming distance? How many bit errors can it detect, and how many can it correct?",
+     "answer": "Distances: 00000-01011: 3, 00000-10101: 3, 00000-11110: 4, 01011-10101: 4, 01011-11110: 3, 10101-11110: 3. Minimum distance d = 3. It detects d - 1 = 2 errors and corrects (d - 1)/2 = 1 error.",
+     "rubric": [
+      "1p: d = 3 (with the pairwise distances)",
+      "1p: detects 2",
+      "1p: corrects 1"
+     ],
+     "refs": [
+      "c2 s39",
+      "c2 s40"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 5,
+     "q": "16 data bits are sent as a 4 x 4 block with even parity: one parity bit per row, one per column and a total parity bit (as in the seminar). The block below is received. Is it correct? If not, find and correct the error and justify.",
+     "code": "        c0 c1 c2 c3 | row parity\nrow 0:  1  0  1  1  |  1\nrow 1:  0  1  1  0  |  0\nrow 2:  1  0  0  0  |  0\nrow 3:  0  0  1  0  |  1\n------------------------------\ncol p.: 0  0  1  1  |  0 (total)",
+     "answer": "Check each row: row 2 = 1 0 0 0 has one 1 but its parity bit is 0: row 2 is wrong. All other rows are fine. Check each column: column c1 = 0 1 0 0 has one 1 but its parity bit is 0: column 1 is wrong. Exactly one row and one column fail, so the data bit at their intersection, row 2 column 1, was flipped: it was received as 0 and must be corrected to 1. Corrected row 2: 1 1 0 0. (If only a row or only a column parity failed, the parity bit itself would be the corrupted bit.)",
+     "rubric": [
+      "1.5p: row 2 detected as wrong",
+      "1.5p: column 1 detected as wrong",
+      "1p: error at row 2, column 1",
+      "1p: corrected to 1 (1 1 0 0)"
+     ],
+     "refs": [
+      "c2 s38"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 6,
+     "q": "Hamming(7,4) code: bit positions 1..7, parity bits at positions 1, 2, 4, data bits d1 d2 d3 d4 at positions 3, 5, 6, 7. Parity bit p1 covers positions 1,3,5,7; p2 covers 2,3,6,7; p4 covers 4,5,6,7 (even parity). (i) Encode the data 1011 (d1 d2 d3 d4). (ii) The word 1010001 (positions 1..7) is received. Find the error with the syndrome, correct it and give the data bits.",
+     "answer": "(i) d1=1, d2=0, d3=1, d4=1. p1 = d1^d2^d4 = 1^0^1 = 0; p2 = d1^d3^d4 = 1^1^1 = 1; p4 = d2^d3^d4 = 0^1^1 = 0. Code word (positions 1..7: p1 p2 d1 p4 d2 d3 d4) = 0110011.\n(ii) Received 1010001. Check 1 (positions 1,3,5,7 = 1,1,0,1): odd, fails -> 1. Check 2 (positions 2,3,6,7 = 0,1,0,1): even -> 0. Check 4 (positions 4,5,6,7 = 0,0,0,1): odd, fails -> 1. Syndrome = 4 + 1 = 101 = 5: bit 5 is wrong. Corrected word: 1010101. Data (positions 3,5,6,7) = 1101.",
+     "rubric": [
+      "1p: p1 p2 p4 computed",
+      "1p: code word 0110011",
+      "2p: the three checks / syndrome = 5",
+      "1p: corrected word 1010101",
+      "1p: data 1101"
+     ],
+     "refs": [
+      "c2 s39",
+      "c2 s40"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 2,
+     "q": "What is the overhead (redundancy) of Hamming(7,4) compared with the 4 x 4 block from 4b? How do you extend Hamming(7,4) so that it also detects (not corrects) double errors (SECDED)?",
+     "answer": "Hamming(7,4): 3 parity bits for 4 data bits (rate 4/7 = 57%, 75% extra bits). 4 x 4 block: 9 parity bits for 16 data bits (rate 16/25 = 64%, 56% extra). SECDED: add an overall parity bit over all 7 bits, giving an (8,4) code with minimum distance 4: it corrects 1 error and detects 2.",
+     "rubric": [
+      "1p: correct overheads (4/7 vs 16/25)",
+      "1p: overall parity bit, distance 4"
+     ],
+     "refs": [
+      "c2 s40"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "IEEE 754 single precision",
+   "points": 15,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 3,
+     "q": "Write 37.75 in IEEE 754 single precision (hex), showing sign, exponent and mantissa.",
+     "answer": "37.75 = 100101.11 (binary) = 1.0010111 x 2^5. Sign 0, exponent 5 + 127 = 132 = 10000100, mantissa 00101110000000000000000. Bits 0 10000100 00101110000000000000000 = 0x42170000.",
+     "rubric": [
+      "1p: 100101.11 = 1.0010111 x 2^5",
+      "1p: fields",
+      "1p: 0x42170000"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 3,
+     "q": "Which number is represented by 0xBE600000?",
+     "answer": "0xBE600000 = 1 01111100 11000000000000000000000. Sign negative, exponent 124 - 127 = -3, mantissa 1.11 (binary) = 1.75. Value = -1.75 / 8 = -0.21875.",
+     "rubric": [
+      "1p: fields",
+      "1p: exponent -3, mantissa 1.75",
+      "1p: -0.21875"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 3,
+     "q": "Give the largest finite single-precision number (hex and approximate value). What is the result (hex) if you multiply it by 2?",
+     "answer": "Largest finite: exponent 11111110 (254 - 127 = 127), mantissa all ones: (2 - 2^-23) x 2^127 = 3.4028235 x 10^38, hex 0x7F7FFFFF. Multiplying by 2 overflows: the result is +infinity, 0x7F800000.",
+     "rubric": [
+      "1p: 0x7F7FFFFF",
+      "1p: (2 - 2^-23) x 2^127 = 3.4e38",
+      "1p: x2 gives +infinity 0x7F800000"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 3,
+     "q": "What is the smallest positive integer that cannot be represented exactly in single precision? Explain.",
+     "answer": "16777217 = 2^24 + 1. Up to 2^24 all integers fit, because the significand has 24 bits (1 implicit + 23 stored). 2^24 + 1 would need 25 significant bits; above 2^24 the spacing between floats is 2, so it is rounded to 16777216.",
+     "rubric": [
+      "1.5p: 16777217 (2^24 + 1)",
+      "1.5p: 24-bit significand explanation"
+     ],
+     "refs": [
+      "c5 s41"
+     ]
+    },
+    {
+     "id": "5e",
+     "points": 3,
+     "q": "Give the hex of the float nearest to 1/3 and say whether it is above or below 1/3.",
+     "answer": "1/3 = 0.010101... (binary) = 1.0101...01|0101... x 2^-2. Exponent 125 = 01111101. The 23 mantissa bits are 01010101010101010101010 and the next bits are 1010..., more than half, so we round up: 01010101010101010101011. Hex 0x3EAAAAAB = 0.3333333432674408, slightly above 1/3.",
+     "rubric": [
+      "1p: binary expansion 0.0101...",
+      "1p: 0x3EAAAAAB",
+      "1p: rounding up, slightly above 1/3"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Pipelining and performance",
+   "points": 17,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 3,
+     "q": "The sequence below runs on the classic 5-stage pipeline (IF, ID, EX, MEM, WB). List all data dependencies (producer, consumer, register) and their type (RAW, WAR, WAW).",
+     "code": "I1: lw  r1, 0(r2)\nI2: add r3, r1, r4\nI3: sub r5, r3, r6\nI4: sw  r5, 4(r2)\nI5: add r7, r8, r9",
+     "answer": "RAW (true) dependencies: I1 -> I2 on r1 (load then use), I2 -> I3 on r3, I3 -> I4 on r5 (the value stored). I5 is independent of all others. There are no WAR or WAW dependencies (no register is written twice or written after being read by an earlier instruction).",
+     "rubric": [
+      "1p: I1->I2 r1 RAW",
+      "1p: I2->I3 r3 RAW",
+      "1p: I3->I4 r5 RAW (and I5 independent, no WAR/WAW)"
+     ],
+     "refs": [
+      "c8 s8"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 5,
+     "q": "Without forwarding (a value can be read in ID only in the same cycle as, or after, the producer's WB; the register file is written in the first half of a cycle and read in the second half), draw the pipeline diagram. How many stall cycles are there and how many cycles does the sequence take?",
+     "code": "I1: lw  r1, 0(r2)\nI2: add r3, r1, r4\nI3: sub r5, r3, r6\nI4: sw  r5, 4(r2)\nI5: add r7, r8, r9",
+     "answer": "Each RAW dependency between adjacent instructions forces the consumer to wait in ID until the producer's WB: 2 stall cycles each (s = stall).\n        1   2   3   4   5   6   7   8   9  10  11  12  13  14  15\nI1     IF  ID  EX MEM  WB                                        \nI2         IF   s   s  ID  EX MEM  WB                            \nI3             IF   s   s   s   s  ID  EX MEM  WB                \nI4                 IF   s   s   s   s   s   s  ID  EX MEM  WB    \nI5                     IF   s   s   s   s   s   s  ID  EX MEM  WB\nI2 ID waits for I1 WB (cycle 5), I3 ID waits for I2 WB (cycle 8), I4 ID waits for I3 WB (cycle 11); I5 follows I4. 3 x 2 = 6 stall cycles; total 9 + 6 = 15 cycles.",
+     "rubric": [
+      "2p: correct diagram (stalls in the right places)",
+      "1.5p: 6 stall cycles",
+      "1.5p: 15 cycles"
+     ],
+     "refs": [
+      "c8 s8",
+      "c8 s9"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 3,
+     "q": "With full forwarding (bypassing from the EX/MEM and MEM/WB pipeline registers to the ALU inputs), how many stalls remain and how many cycles does the sequence take? Draw the diagram.",
+     "answer": "ALU results are forwarded from EX to the next instruction's EX with no stall. The load is the exception: its value is available only after MEM, so I2 needs 1 stall (load-use hazard). I3 and I4 get their values by forwarding.\n        1   2   3   4   5   6   7   8   9  10\nI1     IF  ID  EX MEM  WB                    \nI2         IF  ID   s  EX MEM  WB            \nI3             IF   s  ID  EX MEM  WB        \nI4                 IF   s  ID  EX MEM  WB    \nI5                     IF   s  ID  EX MEM  WB\n1 stall; total 9 + 1 = 10 cycles.",
+     "rubric": [
+      "1p: load-use needs 1 stall, others 0",
+      "1p: diagram",
+      "1p: 10 cycles"
+     ],
+     "refs": [
+      "c8 s9",
+      "c8 s12"
+     ]
+    },
+    {
+     "id": "6d",
+     "points": 2,
+     "q": "With forwarding, reorder the instructions (without changing the result) to remove the remaining stall. How many cycles now? What are the CPIs of 6b, 6c and 6d for these 5 instructions?",
+     "answer": "Move I5 (independent) between I1 and I2: I1, I5, I2, I3, I4. Now there is one instruction between the load and its use, so the loaded value can be forwarded from MEM/WB: 0 stalls, 5 + 4 = 9 cycles. CPI = cycles / instructions: no forwarding 15/5 = 3.0; forwarding 10/5 = 2.0; reordered 9/5 = 1.8 (or, ignoring the 4 cycles to fill the pipeline: 2.2, 1.2, 1.0).",
+     "rubric": [
+      "1p: correct reordering, 9 cycles",
+      "1p: CPIs 3.0 / 2.0 / 1.8 (or 2.2 / 1.2 / 1.0 without fill)"
+     ],
+     "refs": [
+      "c8 s5",
+      "c10 s16"
+     ]
+    },
+    {
+     "id": "6e",
+     "points": 4,
+     "q": "The stage latencies are IF 200 ps, ID 150 ps, EX 250 ps, MEM 300 ps, WB 150 ps. Compare a non-pipelined (single-cycle) processor with the 5-stage pipelined one (clock = slowest stage, no hazards) for 10^6 instructions: clock period, total time and speed-up. Why is the speed-up smaller than 5?",
+     "answer": "Single-cycle: clock = 200 + 150 + 250 + 300 + 150 = 1050 ps; time = 10^6 x 1050 ps = 1.05 ms. Pipelined: clock = max stage = 300 ps; time = (10^6 + 4) x 300 ps = 0.300 ms. Speed-up = 1050 / 300 = 3.5. It is below 5 because the stages are not balanced: every stage must take as long as the slowest one (MEM, 300 ps); register overhead and hazards would reduce it further.",
+     "rubric": [
+      "1p: clocks 1050 ps and 300 ps",
+      "1p: times 1.05 ms and 0.3 ms",
+      "1p: speed-up 3.5",
+      "1p: unbalanced stages explanation"
+     ],
+     "refs": [
+      "c8 s5",
+      "c10 s15"
+     ]
+    }
+   ]
+  }
+ ]
+}

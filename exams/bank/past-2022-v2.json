@@ -1,0 +1,558 @@
+{
+ "id": "past-2022-v2",
+ "kind": "past",
+ "date": "2023-01-21",
+ "title": "Final exam 2022-23, variant 2 (21 January 2023)",
+ "focus": "The real 2022-23 final (variant 2), translated from Romanian, with the official answers. Only the even-numbered short questions (3.2, 3.4, ...) belong to this variant.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases (unsigned, 12 bits)",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 12,
+     "q": "Fill in the table with the correct values. All numbers are natural (unsigned) numbers on 12 bits. Each row is one number in binary, octal, decimal and hexadecimal; fill every \"?\" cell (1 point each).",
+     "code": "row | binary         | octal | decimal | hexadecimal\n----+----------------+-------+---------+------------\n 1  | 0001 1111 1001 |   ?   |    ?    |     ?\n 2  |       ?        |   ?   |   404   |     ?\n 3  |       ?        |  173  |    ?    |     ?\n 4  |       ?        |   ?   |   333   |     ?",
+     "answer": "Row 1: 0001 1111 1001 → octal 771, decimal 505, hex 0x1F9.\nRow 2: decimal 404 → binary 0001 1001 0100 (256+128+16+4), octal 624, hex 0x194.\nRow 3: octal 173 → binary 0000 0111 1011 (001 111 011), decimal 123, hex 0x07B.\nRow 4: decimal 333 → binary 0001 0100 1101 (256+64+8+4+1), octal 515, hex 0x14D.",
+     "rubric": [
+      "1p: row 1 octal 771",
+      "1p: row 1 decimal 505",
+      "1p: row 1 hex 0x1F9",
+      "1p: row 2 binary 0001 1001 0100",
+      "1p: row 2 octal 624",
+      "1p: row 2 hex 0x194",
+      "1p: row 3 binary 0000 0111 1011",
+      "1p: row 3 decimal 123",
+      "1p: row 3 hex 0x07B",
+      "1p: row 4 binary 0001 0100 1101",
+      "1p: row 4 octal 515",
+      "1p: row 4 hex 0x14D"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s29"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 5,
+     "q": "Addition table (unsigned, 12 bits): fill the \"?\" cells (1 point each).",
+     "code": "a binary | a hex | b binary | b hex | a+b decimal | a+b binary | a+b hex\n---------+-------+----------+-------+-------------+------------+--------\n    ?    | 0x07B |    ?     | 0x0A9 |      ?      |     ?      |    ?",
+     "answer": "a = 0x07B = 0000 0111 1011 = 123; b = 0x0A9 = 0000 1010 1001 = 169. a + b = 292 = (0) 0001 0010 0100 = 0x124.",
+     "rubric": [
+      "1p: a binary 0000 0111 1011",
+      "1p: b binary 0000 1010 1001",
+      "1p: a+b decimal 292",
+      "1p: a+b binary 0001 0010 0100",
+      "1p: a+b hex 0x124"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s29"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 5,
+     "q": "Multiplication table (unsigned, 12-bit operands): fill the \"?\" cells (1 point each).",
+     "code": "a binary       | a hex | b binary       | b hex | axb decimal | axb binary | axb hex\n---------------+-------+----------------+-------+-------------+------------+--------\n0000 0010 1010 |   ?   | 0000 0000 0111 |   ?   |      ?      |     ?      |    ?",
+     "answer": "a = 0000 0010 1010 = 0x02A = 42; b = 0000 0000 0111 = 0x007 = 7. a × b = 294 = (0) 0001 0010 0110 = 0x126.",
+     "rubric": [
+      "1p: a hex 0x02A",
+      "1p: b hex 0x007",
+      "1p: axb decimal 294",
+      "1p: axb binary 0001 0010 0110",
+      "1p: axb hex 0x126"
+     ],
+     "refs": [
+      "c1 s28",
+      "c5 s18"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement (signed, 8 bits)",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 6,
+     "q": "Fill in the table with the correct values. All numbers are integers (two's complement) on 8 bits. Fill every \"?\" cell (1 point each).",
+     "code": "row | binary    | octal | decimal | hexadecimal\n----+-----------+-------+---------+------------\n 1  | 1110 0110 |   ?   |    ?    |     ?\n 2  |     ?     |   ?   |    ?    |   0xEF",
+     "note": "Official sheet accepts octal written on 9 bits with sign extension or on the 8 bits only.",
+     "answer": "Row 1: 1110 0110 → octal 746 (sign-extended to 9 bits: 111 100 110; 346 on the 8 bits alone), decimal -26 (230 - 256), hex 0xE6.\nRow 2: 0xEF → binary 1110 1111, octal 757 (or 357), decimal -17 (239 - 256).",
+     "rubric": [
+      "1p: row 1 octal 746 (or 346)",
+      "1p: row 1 decimal -26",
+      "1p: row 1 hex 0xE6",
+      "1p: row 2 binary 1110 1111",
+      "1p: row 2 octal 757 (or 357)",
+      "1p: row 2 decimal -17"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 4,
+     "q": "Fill the \"?\" cells for the two 8-bit integers a and b (1 point each).",
+     "code": "a decimal | a binary | a hex | b decimal | b binary | b hex\n----------+----------+-------+-----------+----------+------\n    ?     |    ?     | 0xEF  |    -7     |    ?     |   ?",
+     "answer": "a = 0xEF = 1110 1111 = -17. b = -7: 7 = 0000 0111, invert and add 1 → 1111 1001 = 0xF9.",
+     "rubric": [
+      "1p: a decimal -17",
+      "1p: a binary 1110 1111",
+      "1p: b binary 1111 1001",
+      "1p: b hex 0xF9"
+     ],
+     "refs": [
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 3,
+     "q": "Compute the product a × b of the two numbers above (result on 16 bits): decimal, binary, hex (1 point each).",
+     "code": "product axb decimal | product axb binary | product axb hex\n--------------------+--------------------+----------------\n         ?          |         ?          |        ?",
+     "answer": "(-17) × (-7) = 119 = 0000 0000 0111 0111 = 0x0077.",
+     "rubric": [
+      "1p: 119",
+      "1p: 0000 0000 0111 0111",
+      "1p: 0x0077"
+     ],
+     "refs": [
+      "c5 s18",
+      "c1 s39"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 1,
+     "q": "3.2 Name one of the authors of the PH book (the general reference book of the course).",
+     "answer": "David Patterson or John Hennessy.",
+     "rubric": [
+      "1p: Patterson or Hennessy"
+     ],
+     "refs": [
+      "c0 s26"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 1,
+     "q": "3.4 According to the lecture and the lab material, the first programmer is considered to be ...",
+     "answer": "Ada Lovelace (program for Babbage's Analytical Engine, computing Bernoulli numbers).",
+     "rubric": [
+      "1p: Ada Lovelace"
+     ],
+     "refs": [
+      "c1 s8"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 1,
+     "q": "3.6 We have a natural number a ≥ 1 on N bits. Is the expression a & (a - 1) always even, always odd, or either depending on a? (& is bitwise AND)",
+     "answer": "Always even. a & (a - 1) clears the lowest set bit of a: if a is odd that bit is bit 0, so bit 0 becomes 0; if a is even bit 0 is already 0 in a.",
+     "rubric": [
+      "1p: always even"
+     ],
+     "refs": [
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 1,
+     "q": "3.8 Four symbols A, B, C, D have occurrence probabilities {1/2, 1/4, 1/8, 1/8}. What is the entropy of these symbols?",
+     "answer": "H = 1/2·1 + 1/4·2 + 2·1/8·3 = 0.5 + 0.5 + 0.75 = 1.75 bits.",
+     "rubric": [
+      "1p: 1.75 bits"
+     ],
+     "refs": [
+      "c2 s16",
+      "c2 s21"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 1,
+     "q": "3.10 For a logic function of 7 binary variables, the maximum size of its logic expression (maximum number of terms in the sum) is ...",
+     "answer": "64 = 2^(7-1). A function has at most 2^7 = 128 minterms, but if two adjacent minterms are both present they merge, so the worst minimal sum of products is the parity function (XOR of the 7 variables) with 2^6 = 64 terms.",
+     "rubric": [
+      "1p: 64"
+     ],
+     "refs": [
+      "c3 s25"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 1,
+     "q": "3.12 Simplify as much as possible X AND (NOT(X) OR Y) OR (X AND Y) OR (NOT(X) AND Y) (write using only AND, OR, NOT).",
+     "answer": "Y. X(!X + Y) = XY, so XY + XY + !XY = XY + !XY = Y.",
+     "rubric": [
+      "1p: Y"
+     ],
+     "refs": [
+      "c3 s36"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 1,
+     "q": "3.14 Write A OR B using only NOR and NOT.",
+     "answer": "NOT(A NOR B).",
+     "rubric": [
+      "1p: NOT(A NOR B)"
+     ],
+     "refs": [
+      "c3 s13"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 1,
+     "q": "3.16 In 32-bit IEEE-FP, +inf and -inf have the hexadecimal representations ...",
+     "answer": "+inf = 0x7F800000, -inf = 0xFF800000 (exponent all ones, mantissa 0).",
+     "rubric": [
+      "1p: 0x7F800000 and 0xFF800000"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "3i",
+     "points": 1,
+     "q": "3.18 The technology that allows direct communication between main memory and storage is ...",
+     "answer": "DMA (Direct Memory Access).",
+     "rubric": [
+      "1p: DMA"
+     ],
+     "refs": [
+      "c6 s15"
+     ]
+    },
+    {
+     "id": "3j",
+     "points": 1,
+     "q": "3.20 In the x86/x87 architecture, what is the name of the instruction that counts how many \"1\" bits are in the binary representation of the number in register eax?",
+     "answer": "POPCNT (population count).",
+     "rubric": [
+      "1p: POPCNT"
+     ],
+     "refs": [
+      "c10 s36"
+     ]
+    },
+    {
+     "id": "3k",
+     "points": 1,
+     "q": "3.22 If we care about improving performance per Watt (performance relative to energy consumed), we will use ... computing architectures.",
+     "answer": "RISC architectures (e.g. ARM).",
+     "rubric": [
+      "1p: RISC"
+     ],
+     "refs": [
+      "c10 s33",
+      "c10 s30"
+     ]
+    },
+    {
+     "id": "3l",
+     "points": 1,
+     "q": "3.24 To scientifically compare the running times of two programs we use ...",
+     "answer": "A statistical test (the p-value mechanism) over repeated measurements; the official key also accepts the geometric mean.",
+     "rubric": [
+      "1p: statistical test / p-value (or geometric mean)"
+     ],
+     "refs": [
+      "c10 s11"
+     ]
+    },
+    {
+     "id": "3m",
+     "points": 1,
+     "q": "3.26 The speed of the L1 cache compared with the speed of the L3 cache is ...",
+     "answer": "Higher (L1 is faster, it is closest to the core and smallest).",
+     "rubric": [
+      "1p: higher / faster"
+     ],
+     "refs": [
+      "c9 s20"
+     ]
+    },
+    {
+     "id": "3n",
+     "points": 1,
+     "q": "3.28 The technology on modern GPU boards that allows real-time computation of the lighting in a game scene is called ...",
+     "answer": "Ray tracing.",
+     "rubric": [
+      "1p: ray tracing"
+     ],
+     "refs": [
+      "c10 s6"
+     ]
+    },
+    {
+     "id": "3o",
+     "points": 1,
+     "q": "3.30 The x86/x87 assembly instruction that computes c ← c + a × b in one go is called ...",
+     "answer": "FMA (Fused Multiply-Add).",
+     "rubric": [
+      "1p: FMA"
+     ],
+     "refs": [
+      "c10 s16"
+     ]
+    },
+    {
+     "id": "3p",
+     "points": 1,
+     "q": "3.32 We discussed ELF binary files in the lecture. The acronym ELF comes from ...",
+     "answer": "Executable and Linkable Format.",
+     "rubric": [
+      "1p: Executable and Linkable Format"
+     ],
+     "refs": [
+      "c11 s5"
+     ]
+    },
+    {
+     "id": "3q",
+     "points": 1,
+     "q": "3.34 The segment of an ELF executable that contains the machine code to execute is:",
+     "answer": ".text.",
+     "rubric": [
+      "1p: .text"
+     ],
+     "refs": [
+      "c11 s7"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "A digital circuit (full adder)",
+   "points": 14,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 3,
+     "q": "The digital circuit in the figure (drawn in `code`) is given. What are the logic functions of the two outputs S and Cout?",
+     "code": "Inputs A, B, Cin; outputs S and Cout.\n\nA ---+--------\\\n     |         XOR1 --- P ---+-------\\\nB -+-|--------/              |        XOR2 ------------------- S\n   | |                       |  Cin--/\n   | |                       |\n   | +----\\                  +---\\\n   |       AND1 --- G -----\\      AND2 --- H ---\\\n   +------/                 \\ Cin-/              OR --------- Cout\n                             \\------------------/\n\nXOR1(A, B) = P        XOR2(P, Cin) = S\nAND1(A, B) = G        AND2(P, Cin) = H\nOR(G, H)   = Cout",
+     "answer": "S = A ⊕ B ⊕ Cin and Cout = AB + (A ⊕ B)·Cin. Reading the figure: the first XOR gives P = A ⊕ B, the second XOR gives S = P ⊕ Cin; the first AND gives AB, the second AND gives (A ⊕ B)·Cin, and the OR combines them into Cout.",
+     "rubric": [
+      "1.5p: S = A XOR B XOR Cin",
+      "1.5p: Cout = AB + (A XOR B)Cin"
+     ],
+     "refs": [
+      "c3 s47",
+      "c3 s48"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 3,
+     "q": "Have you seen similar formulas in the lecture? Is this circuit equivalent to a circuit from the lecture?",
+     "answer": "Yes: it is the 1-bit full adder from Lecture 0x04 (one bit of binary addition). In the lecture we had S = A ⊕ B ⊕ Cin and Cout = AB + (A + B)·Cin. The expressions for S are identical, and the two expressions for Cout are equivalent: they differ only when A = B = 1 (A + B = 1 but A ⊕ B = 0), and in that case the term AB = 1 already makes Cout = 1. A truth table over the 8 input combinations confirms it.",
+     "rubric": [
+      "1p: identifies it as the 1-bit full adder from the lecture",
+      "1p: states the lecture formula Cout = AB + (A + B)Cin",
+      "1p: justifies equivalence (AB term covers the A=B=1 case, or truth table)"
+     ],
+     "refs": [
+      "c3 s47",
+      "c3 s52"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 3,
+     "q": "If the circuit is equivalent to one from the lecture, is it more efficient than the lecture circuit?",
+     "answer": "Yes, when we need both outputs: this version Cout = AB + (A ⊕ B)Cin reuses A ⊕ B, which must be computed anyway for S, so no extra gate is needed for A + B. The lecture version computes an extra A + B, so it is less efficient when both S and Cout are needed. (If we only wanted Cout, the lecture formula would be preferable, since OR/AND are simpler than XOR.)",
+     "rubric": [
+      "2p: reuses A XOR B already needed for S, saves the A+B gate",
+      "1p: correct conclusion (more efficient when both outputs are needed; nuance for Cout only)"
+     ],
+     "refs": [
+      "c3 s47",
+      "c3 s52"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 5,
+     "q": "Write the logic functions of the outputs and simplify them as much as possible, knowing that B = 1. Write the final result using only AND, OR and NOT.",
+     "answer": "With B = 1: S = A ⊕ 1 ⊕ Cin = NOT(A ⊕ Cin) = A·Cin + !A·!Cin. Cout = A·1 + (A ⊕ 1)·Cin = A + !A·Cin = A + Cin. This is equivalent to adding a + 11...11 (a plus N bits of 1, i.e. a - 1 in two's complement) bit by bit.",
+     "rubric": [
+      "1p: substitutes B = 1 into S",
+      "1.5p: S = A·Cin + !A·!Cin (XNOR written with AND/OR/NOT)",
+      "1p: substitutes B = 1 into Cout, gets A + !A·Cin",
+      "1.5p: simplifies to Cout = A + Cin"
+     ],
+     "refs": [
+      "c3 s47",
+      "c3 s36"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "IEEE 754 single precision",
+   "points": 16,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 4,
+     "q": "You are given the real number 6.875. Represent it in IEEE 754 single precision (32-bit) floating point, in hexadecimal.",
+     "answer": "6.875 = 110.111b = 1.10111b × 2^2. Sign 0; exponent 2 + 127 = 129 = 1000 0001; mantissa 1011 1000 0000 ... Bits: 0 10000001 10111000000000000000000 = 0100 0000 1101 1100 0000 ... = 0x40DC0000.",
+     "rubric": [
+      "1p: binary 110.111 normalized to 1.10111 × 2^2",
+      "1p: biased exponent 129",
+      "1p: mantissa bits 10111 followed by zeros",
+      "1p: 0x40DC0000"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 4,
+     "q": "What is the next IEEE 754 single precision number after 6.875? Give the hexadecimal and decimal representations.",
+     "answer": "0x40DC0001, value 6.875 + 2^(2-23) = 6.875 + 2^-21 ≈ 6.87500048.",
+     "rubric": [
+      "2p: 0x40DC0001",
+      "2p: 6.875 + 2^-21"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 4,
+     "q": "What is the IEEE 754 single precision number just before 6.875? Give only the hexadecimal representation.",
+     "answer": "0x40DC0000 - 1 = 0x40DBFFFF (value 6.875 - 2^-21).",
+     "rubric": [
+      "2p: subtract one unit in the last place",
+      "2p: 0x40DBFFFF"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 4,
+     "q": "What is 6.875 / 2 in IEEE 754 single precision? Give the hexadecimal and decimal representations.",
+     "answer": "Exponent 129 → 128, mantissa unchanged: 0 10000000 10111000... = 0x405C0000 = 3.4375.",
+     "rubric": [
+      "1p: exponent decreases by 1, mantissa unchanged",
+      "2p: 0x405C0000",
+      "1p: 3.4375"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Amdahl's law with a synchronization penalty",
+   "points": 18,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 3,
+     "q": "In the lecture we discussed Amdahl's law, which computes how much the computation speeds up with parallel computing on s cores. Often, adding new cores also brings an initial slowdown (new cores must be synchronized, which costs clock cycles). For s = 4 and p = 0.8 compute the speed-up with Amdahl's law.",
+     "answer": "S = 1 / ((1 - p) + p/s) = 1 / (0.2 + 0.8/4) = 1 / 0.4 = 2.5.",
+     "rubric": [
+      "1p: Amdahl formula",
+      "2p: 2.5"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 5,
+     "q": "Unfortunately, when we add a new core we also pay a 5% penalty in overall speed for each new core added beyond the initial one. Starting from Amdahl's formula, compute the new speed-up for a general s (variable), for the program with p = 0.8.",
+     "answer": "The penalty adds to the denominator (the run time): S = 1 / (0.2 + 0.8/s + 0.05(s - 1)) = 20s / (s^2 + 3s + 16). Check: s = 1 gives 20/20 = 1, consistent with Amdahl.",
+     "rubric": [
+      "2p: penalty 0.05(s-1) added to the time (denominator)",
+      "2p: S = 1/(0.2 + 0.8/s + 0.05(s-1))",
+      "1p: simplified 20s/(s^2+3s+16) (or consistency check)"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 4,
+     "q": "Because of this penalty, for a very large number of cores we may get no improvement at all. For p = 0.8, for which s is there no speed-up?",
+     "answer": "No speed-up when the time equals 1: 0.2 + 0.8/s + 0.05(s - 1) = 1 → multiply by 20s: s^2 - 17s + 16 = 0 → (s - 1)(s - 16) = 0. So s = 16 (s = 1 is the single-core case); for 1 < s < 16 there is a speed-up, for s ≥ 16 none (S ≤ 1).",
+     "rubric": [
+      "2p: sets the time (denominator) equal to 1",
+      "1p: quadratic s^2 - 17s + 16 = 0",
+      "1p: s = 16 (s ≥ 16 gives no improvement)"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    },
+    {
+     "id": "6d",
+     "points": 4,
+     "q": "In 6.2 we assumed each new core increases the overall run time by 5% (linear in the number of cores). In reality the penalty grows: adding the first extra core costs 5%, two extra cores 20%, three extra cores 45%, and so on (a quadratic cost). Starting from 6.2, compute the new speed-up for general s and p = 0.8.",
+     "answer": "Penalty 0.05(s - 1)^2: S = 1 / (0.2 + 0.8/s + 0.05(s - 1)^2) = 20s / (s^3 - 2s^2 + 5s + 16). (Also accepted: S = 1 / (0.2 + (0.8/s)·1.05^(s-1)), as long as the extra penalty appears only in the denominator.)",
+     "rubric": [
+      "2p: quadratic penalty 0.05(s-1)^2",
+      "2p: S = 1/(0.2 + 0.8/s + 0.05(s-1)^2) = 20s/(s^3-2s^2+5s+16)"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    },
+    {
+     "id": "6e",
+     "points": 2,
+     "q": "For s = 4, compute the two new speed-ups from 6.2 and 6.4.",
+     "answer": "6.2: 80 / (16 + 12 + 16) = 80/44 ≈ 1.82. 6.4: 80 / (64 - 32 + 20 + 16) = 80/68 ≈ 1.18. Both are below the 2.5 obtained without penalty.",
+     "rubric": [
+      "1p: ≈ 1.82",
+      "1p: ≈ 1.18"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+CSA Study Hub
+=============
+
+Study site for Computer Systems Architecture (University of Bucharest, Cristian Rusu, Fall 2026).
+Live: https://lensu-alex.github.io/csa-study-hub/   Locally: open index.html (or any static server).
+Progress is kept in the browser; the Flashcards page saves/loads a progress file to move it between devices.
+
+Pages
+  index.html  lectures (slide viewer with an English explanation per slide), quizzes, flashcards,
+              cheat sheet, glossary, search. Lectures 0x06-0x0C exist only in Romanian.
+  asm.html    assembly lab: x86 AT&T simulator + gdb console (assets/x86.js, assets/gdb.js),
+              lessons, exercises that check themselves, past + practice lab tests, tracing drills.
+  exams.html  final-exam practice, graded by Claude Code on your laptop (see below).
+
+Folders
+  pdfs/, pdfs-ro/  original PDFs from cs.unibuc.ro/~crusu/asc_en and /asc (gitignored; the viewer links
+                   to the course site instead)
+  slides/ thumbs/  every page as an image (tools/build.py)
+  data/            slides.js (generated), notes-1..4.js (explanations per slide), quiz-1..4.js,
+                   theory-1..4.js (flashcards), gloss-*.js (glossary), cheats.js (cheat sheet),
+                   asm-lessons.js, asm-exercises.js, asm-tests.js (lab), formats in tools/*GUIDE.md
+  exams/bank/      final exams as JSON (past-* = real papers translated, exam01-08 = practice)
+  tools/           build.py (render slides), asm-run.js (run a program in the simulator from the CLI),
+                   test/ (differential test of the simulator against Unicorn)
+
+Adding a lecture (e.g. when 0x06+ appear in English)
+  1. Put the PDF in pdfs/ (or pdfs-ro/), add/adjust its entry in DOCS in tools/build.py.
+  2. python3 -m venv .venv && .venv/bin/pip install pymupdf && .venv/bin/python tools/build.py .
+  3. Rewrite that lecture's block in data/notes-N.js (slide numbers change!) and its quiz/theory refs.
+  Bump ?v=N on the script tags in index.html / asm.html after changes (GitHub Pages caches ~10 min).
+
+Simulator checks
+  node tools/asm-run.js prog.s --bp et_exit        run a program, show registers
+  .venv/bin/pip install unicorn; .venv/bin/python tools/test/fuzz.py 600 1 > /tmp/c.json; node tools/test/fuzzcheck.js /tmp/c.json
+    (needs clang; compares random instruction sequences with Unicorn; only undefined-flag cases may differ)
+
+Practice exams (exams.html)
+  Start:   python3 exams/server.py --open        (http://localhost:8643/exams.html)
+  Shortcut: sh exams/make-shortcut.sh once per laptop puts "CSA Exams" on the Desktop.
+  Needs python3 and Claude Code (`claude`, logged in). Attempts + grades go to exams/results/ (gitignored,
+  synced between laptops with proj data pull / push).

@@ -1,0 +1,535 @@
+{
+ "id": "past-2022-v1",
+ "kind": "past",
+ "date": "2023-01-21",
+ "title": "Final exam 2022-23, variant 1 (21 January 2023)",
+ "focus": "The real 2022-23 final (variant 1), translated from Romanian, with the official answers. Only the odd-numbered short questions (3.1, 3.3, ...) belong to this variant.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases (unsigned, 12 bits)",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 12,
+     "q": "Fill in the table with the correct values. All numbers are natural (unsigned) numbers on 12 bits. Each row is one number in binary, octal, decimal and hexadecimal; fill every \"?\" cell (1 point each).",
+     "code": "row | binary         | octal | decimal | hexadecimal\n----+----------------+-------+---------+------------\n 1  | 0001 1111 1001 |   ?   |    ?    |     ?\n 2  |       ?        |   ?   |    ?    |   0x02A\n 3  | 0000 1010 1001 |   ?   |    ?    |     ?\n 4  |       ?        |  674  |    ?    |     ?",
+     "answer": "Row 1: 0001 1111 1001 = 0x1F9 = 505 = octal 771 (1·256+15·16+9 = 505; groups of 3 bits 000 111 111 001 → 0771).\nRow 2: 0x02A → binary 0000 0010 1010, octal 52 (0052), decimal 42.\nRow 3: 0000 1010 1001 → octal 251 (0251), decimal 169, hex 0x0A9.\nRow 4: octal 674 → binary 0001 1011 1100 (110 111 100), decimal 444 (6·64+7·8+4), hex 0x1BC.",
+     "rubric": [
+      "1p: row 1 octal 771",
+      "1p: row 1 decimal 505",
+      "1p: row 1 hex 0x1F9",
+      "1p: row 2 binary 0000 0010 1010",
+      "1p: row 2 octal 52",
+      "1p: row 2 decimal 42",
+      "1p: row 3 octal 251",
+      "1p: row 3 decimal 169",
+      "1p: row 3 hex 0x0A9",
+      "1p: row 4 binary 0001 1011 1100",
+      "1p: row 4 decimal 444",
+      "1p: row 4 hex 0x1BC"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s29"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 5,
+     "q": "Addition table (unsigned, 12 bits): fill the \"?\" cells (1 point each).",
+     "code": "a binary       | a hex | b binary       | b hex | a+b decimal | a+b binary | a+b hex\n---------------+-------+----------------+-------+-------------+------------+--------\n0000 0010 1010 |   ?   | 0001 1001 0100 |   ?   |      ?      |     ?      |    ?",
+     "answer": "a = 0000 0010 1010 = 0x02A = 42; b = 0001 1001 0100 = 0x194 = 404. a + b = 446 = binary (0) 0001 1011 1110 = 0x1BE (no carry out of 12 bits, the leading 0 is the carry bit).",
+     "rubric": [
+      "1p: a hex 0x02A",
+      "1p: b hex 0x194",
+      "1p: a+b decimal 446",
+      "1p: a+b binary 0001 1011 1110",
+      "1p: a+b hex 0x1BE"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s29"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 5,
+     "q": "Multiplication table (unsigned, 12-bit operands): fill the \"?\" cells (1 point each).",
+     "code": "a binary       | a hex | b binary | b hex | axb decimal | axb binary | axb hex\n---------------+-------+----------+-------+-------------+------------+--------\n0000 0001 0111 |   ?   |    ?     | 0x010 |      ?      |     ?      |    ?",
+     "answer": "a = 0000 0001 0111 = 0x017 = 23; b = 0x010 = 16 = 0000 0001 0000. a × b = 23 × 16 = 368 = binary (0) 0001 0111 0000 = 0x170 (multiplying by 16 is a shift left by 4 bits).",
+     "rubric": [
+      "1p: a hex 0x017",
+      "1p: b binary 0000 0001 0000",
+      "1p: axb decimal 368",
+      "1p: axb binary 0001 0111 0000",
+      "1p: axb hex 0x170"
+     ],
+     "refs": [
+      "c1 s28",
+      "c5 s18"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement (signed, 8 bits)",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 6,
+     "q": "Fill in the table with the correct values. All numbers are integers (two's complement) on 8 bits. Fill every \"?\" cell (1 point each).",
+     "code": "row | binary    | octal | decimal | hexadecimal\n----+-----------+-------+---------+------------\n 1  |     ?     |  716  |    ?    |     ?\n 2  | 1111 1001 |   ?   |    ?    |     ?",
+     "note": "Official sheet accepts octal written on 9 bits with sign extension (771) or on the 8 bits only (371).",
+     "answer": "Row 1: octal 716 (the 8 bits sign-extended to 9 bits: 111 001 110) → binary 1100 1110, decimal -50 (206 - 256), hex 0xCE.\nRow 2: 1111 1001 → octal 771 (sign-extended to 9 bits; 371 if you write just the 8 bits), decimal -7 (249 - 256), hex 0xF9.",
+     "rubric": [
+      "1p: row 1 binary 1100 1110",
+      "1p: row 1 decimal -50",
+      "1p: row 1 hex 0xCE",
+      "1p: row 2 octal 771 (or 371)",
+      "1p: row 2 decimal -7",
+      "1p: row 2 hex 0xF9"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 4,
+     "q": "Fill the \"?\" cells for the two 8-bit integers a and b (1 point each).",
+     "code": "a decimal | a binary | a hex | b decimal | b binary  | b hex\n----------+----------+-------+-----------+-----------+------\n   -26    |    ?     |   ?   |     ?     | 1110 1111 |   ?",
+     "answer": "a = -26: 26 = 0001 1010, invert and add 1 → 1110 0110 = 0xE6. b = 1110 1111 = 0xEF = 239 - 256 = -17.",
+     "rubric": [
+      "1p: a binary 1110 0110",
+      "1p: a hex 0xE6",
+      "1p: b decimal -17",
+      "1p: b hex 0xEF"
+     ],
+     "refs": [
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 3,
+     "q": "Compute the product a × b of the two numbers above (result on 16 bits): decimal, binary, hex (1 point each).",
+     "code": "product axb decimal | product axb binary | product axb hex\n--------------------+--------------------+----------------\n         ?          |         ?          |        ?",
+     "answer": "(-26) × (-17) = 442 = 0000 0001 1011 1010 = 0x01BA (positive, fits in 16 bits).",
+     "rubric": [
+      "1p: 442",
+      "1p: 0000 0001 1011 1010",
+      "1p: 0x01BA"
+     ],
+     "refs": [
+      "c5 s18",
+      "c1 s39"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 1,
+     "q": "3.1 The person who wrote the first Linux kernel is ...",
+     "answer": "Linus Torvalds.",
+     "rubric": [
+      "1p: Linus Torvalds."
+     ],
+     "refs": [
+      "c11 s16"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 1,
+     "q": "3.3 Who wrote the series of volumes The Art of Computer Programming?",
+     "answer": "Donald Knuth.",
+     "rubric": [
+      "1p: Donald Knuth."
+     ],
+     "refs": []
+    },
+    {
+     "id": "3c",
+     "points": 1,
+     "q": "3.5 We have natural numbers on N bits. How many of them are even?",
+     "answer": "2^(N-1): half of the 2^N values, those with LSB = 0.",
+     "rubric": [
+      "1p: 2^(N-1)"
+     ],
+     "refs": [
+      "c1 s28"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 1,
+     "q": "3.7 We have integers (two's complement) on N bits. How many are strictly negative and how many strictly positive?",
+     "answer": "2^(N-1) - 1 strictly positive (1 … 2^(N-1)-1) and 2^(N-1) strictly negative (-2^(N-1) … -1); zero is the remaining value.",
+     "rubric": [
+      "1p: 2^(N-1)-1 positive and 2^(N-1) negative"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s42"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 1,
+     "q": "3.9 For circuits, the maximum time needed to produce correct and valid digital signals at the output of a circuit, from the moment correct and valid digital signals were applied at its input, is called ...",
+     "answer": "The propagation time (propagation delay, tP).",
+     "rubric": [
+      "1p: propagation time/delay"
+     ],
+     "refs": [
+      "c3 s8",
+      "c3 s11"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 1,
+     "q": "3.11 In your opinion, what is the biggest advantage of a sequential circuit compared with a combinational one?",
+     "answer": "It implements memory: it has an internal state, so its output can depend on past inputs (e.g. latches, flip-flops, counters, adding bit by bit over time).",
+     "rubric": [
+      "1p: implements memory / internal state"
+     ],
+     "refs": [
+      "c3 s61",
+      "c3 s71"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 1,
+     "q": "3.13 Simplify as much as possible the logic expression (XZ + !XY + YZ)·X·(!X + Y) (write it using only AND, OR and NOT).",
+     "answer": "XYZ. X·(!X + Y) = XY; then (XZ + !XY + YZ)·XY = XYZ + 0 + XYZ = XYZ.",
+     "rubric": [
+      "1p: XYZ"
+     ],
+     "refs": [
+      "c3 s36"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 1,
+     "q": "3.15 Write the logic expression A AND B using only NOR and NOT.",
+     "answer": "(NOT A) NOR (NOT B) = NOT(!A + !B) = AB (De Morgan).",
+     "rubric": [
+      "1p: (NOT A) NOR (NOT B)"
+     ],
+     "refs": [
+      "c3 s13"
+     ]
+    },
+    {
+     "id": "3i",
+     "points": 1,
+     "q": "3.17 The technology that allows running virtual machines is ...",
+     "answer": "Virtualization (hardware virtualization support / hypervisor).",
+     "rubric": [
+      "1p: virtualization"
+     ],
+     "refs": [
+      "c6 s10"
+     ]
+    },
+    {
+     "id": "3j",
+     "points": 1,
+     "q": "3.19 Given the two instructions %ebx ← %ecx * %eax, %eax ← %eax - %edx, what kind of hazard appears in this sequence?",
+     "answer": "WAR (Write After Read, anti-dependence): the second instruction writes %eax, which the first one reads.",
+     "rubric": [
+      "1p: WAR"
+     ],
+     "refs": [
+      "c8 s8"
+     ]
+    },
+    {
+     "id": "3k",
+     "points": 1,
+     "q": "3.21 A piece of code is 40% parallelizable. Assuming we can speed up the parallel part by δ = 5, what is the speed-up of the execution?",
+     "answer": "By Amdahl's law S = 1 / ((1 - p) + p/δ) = 1 / (0.6 + 0.4/5) = 1 / 0.68 ≈ 1.47. (The official sheet says 2.6; that value does not follow from the given data, 1.47 is correct.)",
+     "rubric": [
+      "1p: about 1.47 via Amdahl (accept 2.6 as the official key)"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    },
+    {
+     "id": "3l",
+     "points": 1,
+     "q": "3.23 The law telling us that processor frequency is hard to improve significantly because of the electrical power required and heat dissipation is ...",
+     "answer": "Dennard scaling (its breakdown, the power wall).",
+     "rubric": [
+      "1p: Dennard (scaling)"
+     ],
+     "refs": [
+      "c10 s21",
+      "c10 s22"
+     ]
+    },
+    {
+     "id": "3m",
+     "points": 1,
+     "q": "3.25 In a system with cache memory, the miss rate of the RAM alone is ...",
+     "answer": "0%: RAM is the last level, everything is found there (only page faults to disk aside).",
+     "rubric": [
+      "1p: 0%"
+     ],
+     "refs": [
+      "c9 s20"
+     ]
+    },
+    {
+     "id": "3n",
+     "points": 1,
+     "q": "3.27 To compute the average improvement between ratios of execution times of a \"program A\" and \"program B\" we use the ... mean.",
+     "answer": "The geometric mean (it is the right mean for ratios).",
+     "rubric": [
+      "1p: geometric mean"
+     ],
+     "refs": [
+      "c10 s11"
+     ]
+    },
+    {
+     "id": "3o",
+     "points": 1,
+     "q": "3.29 The time (measured in ms) that a process spends executing on the processor is called ...",
+     "answer": "CPU time (CPU execution time).",
+     "rubric": [
+      "1p: CPU time"
+     ],
+     "refs": [
+      "c10 s14",
+      "c10 s15"
+     ]
+    },
+    {
+     "id": "3p",
+     "points": 1,
+     "q": "3.31 Name one of the 8 great ideas in computer architecture (according to our reference book, the PH book).",
+     "answer": "Any one of: design for Moore's Law; use abstraction to simplify design; make the common case fast; performance via parallelism; performance via pipelining; performance via prediction; hierarchy of memories; dependability via redundancy.",
+     "rubric": [
+      "1p: one of the 8 great ideas"
+     ],
+     "refs": [
+      "c10 s49"
+     ]
+    },
+    {
+     "id": "3q",
+     "points": 1,
+     "q": "3.33 The syscall used to execute an ELF binary file under Linux is:",
+     "answer": "exec (the execve system call).",
+     "rubric": [
+      "1p: exec / execve"
+     ],
+     "refs": [
+      "c11 s17"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "A digital circuit (full adder)",
+   "points": 14,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 3,
+     "q": "The digital circuit in the figure (drawn in `code`) is given. What are the logic functions of the two outputs S and Cout?",
+     "code": "Inputs A, B, Cin; outputs S and Cout.\n\nA ---+--------\\\n     |         XOR1 --- P ---+-------\\\nB -+-|--------/              |        XOR2 ------------------- S\n   | |                       |  Cin--/\n   | |                       |\n   | +----\\                  +---\\\n   |       AND1 --- G -----\\      AND2 --- H ---\\\n   +------/                 \\ Cin-/              OR --------- Cout\n                             \\------------------/\n\nXOR1(A, B) = P        XOR2(P, Cin) = S\nAND1(A, B) = G        AND2(P, Cin) = H\nOR(G, H)   = Cout",
+     "answer": "S = A ⊕ B ⊕ Cin and Cout = AB + (A ⊕ B)·Cin. Reading the figure: the first XOR gives P = A ⊕ B, the second XOR gives S = P ⊕ Cin; the first AND gives AB, the second AND gives (A ⊕ B)·Cin, and the OR combines them into Cout.",
+     "rubric": [
+      "1.5p: S = A XOR B XOR Cin",
+      "1.5p: Cout = AB + (A XOR B)Cin"
+     ],
+     "refs": [
+      "c3 s47",
+      "c3 s48"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 3,
+     "q": "Have you seen similar formulas in the lecture? Is this circuit equivalent to a circuit from the lecture?",
+     "answer": "Yes: it is the 1-bit full adder from Lecture 0x04 (one bit of binary addition). In the lecture we had S = A ⊕ B ⊕ Cin and Cout = AB + (A + B)·Cin. The expressions for S are identical, and the two expressions for Cout are equivalent: they differ only when A = B = 1 (A + B = 1 but A ⊕ B = 0), and in that case the term AB = 1 already makes Cout = 1. A truth table over the 8 input combinations confirms it.",
+     "rubric": [
+      "1p: identifies it as the 1-bit full adder from the lecture",
+      "1p: states the lecture formula Cout = AB + (A + B)Cin",
+      "1p: justifies equivalence (AB term covers the A=B=1 case, or truth table)"
+     ],
+     "refs": [
+      "c3 s47",
+      "c3 s52"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 3,
+     "q": "If the circuit is equivalent to one from the lecture, is it more efficient than the lecture circuit?",
+     "answer": "Yes, when we need both outputs: this version Cout = AB + (A ⊕ B)Cin reuses A ⊕ B, which must be computed anyway for S, so no extra gate is needed for A + B. The lecture version computes an extra A + B, so it is less efficient when both S and Cout are needed. (If we only wanted Cout, the lecture formula would be preferable, since OR/AND are simpler than XOR.)",
+     "rubric": [
+      "2p: reuses A XOR B already needed for S, saves the A+B gate",
+      "1p: correct conclusion (more efficient when both outputs are needed; nuance for Cout only)"
+     ],
+     "refs": [
+      "c3 s47",
+      "c3 s52"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 5,
+     "q": "Write the logic functions of the outputs and simplify them as much as possible, knowing that B = 1. Write the final result using only AND, OR and NOT.",
+     "answer": "With B = 1: S = A ⊕ 1 ⊕ Cin = NOT(A ⊕ Cin) = A·Cin + !A·!Cin. Cout = A·1 + (A ⊕ 1)·Cin = A + !A·Cin = A + Cin. This is equivalent to adding a + 11...11 (a plus N bits of 1, i.e. a - 1 in two's complement) bit by bit.",
+     "rubric": [
+      "1p: substitutes B = 1 into S",
+      "1.5p: S = A·Cin + !A·!Cin (XNOR written with AND/OR/NOT)",
+      "1p: substitutes B = 1 into Cout, gets A + !A·Cin",
+      "1.5p: simplifies to Cout = A + Cin"
+     ],
+     "refs": [
+      "c3 s47",
+      "c3 s36"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "IEEE 754 single precision",
+   "points": 16,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 4,
+     "q": "You are given the real number 30.5. Represent it in IEEE 754 single precision (32-bit) floating point, in hexadecimal.",
+     "answer": "30.5 = 11110.1b = 1.11101b × 2^4. Sign 0; exponent 4 + 127 = 131 = 1000 0011; mantissa (after the hidden 1) 1110 1000 0000 0000 0000 000. Bits: 0 10000011 11101000000000000000000 = 0100 0001 1111 0100 0000 ... = 0x41F40000.",
+     "rubric": [
+      "1p: binary 11110.1 normalized to 1.11101 × 2^4",
+      "1p: biased exponent 131",
+      "1p: mantissa bits 11101 followed by zeros",
+      "1p: 0x41F40000"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 4,
+     "q": "What is the next IEEE 754 single precision number after 30.5? Give the hexadecimal and decimal representations.",
+     "answer": "Add 1 to the last mantissa bit: 0x41F40001. Its value is 30.5 + 2^(4-23) = 30.5 + 2^-19 ≈ 30.5000019073.",
+     "rubric": [
+      "2p: 0x41F40001",
+      "2p: value 30.5 + 2^-19 (≈ 30.5000019)"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 4,
+     "q": "What is the IEEE 754 single precision number just before 30.5? Give only the hexadecimal representation.",
+     "answer": "Subtract 1 from the encoding: 0x41F40000 - 1 = 0x41F3FFFF (same exponent, mantissa 1110 0111 1111 ...; value 30.5 - 2^-19).",
+     "rubric": [
+      "2p: subtract one unit in the last place (borrow through the mantissa)",
+      "2p: 0x41F3FFFF"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 4,
+     "q": "What is 30.5 / 2 in IEEE 754 single precision? Give the hexadecimal and decimal representations.",
+     "answer": "Dividing by 2 only decrements the exponent: 131 → 130. 15.25 = 1.11101 × 2^3 → 0 10000010 11101000... = 0x41740000, value 15.25.",
+     "rubric": [
+      "1p: exponent decreases by 1, mantissa unchanged",
+      "2p: 0x41740000",
+      "1p: 15.25"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Branchless Collatz",
+   "points": 18,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 2,
+     "q": "For natural n ≥ 1, the recursive Collatz formula is: n ← n/2 if n is even, n ← 3n + 1 if n is odd. E.g. from n = 12: 12, 6, 3, 10, 5, 16, 8, 4, 2, 1 (we always stop at 1). Notice that when n is odd, 3n + 1 is always even, so after every odd step we can automatically do an even step. Update the formula so the odd case does both steps at once. The goal is to reach 1 as fast as possible.",
+     "answer": "n ← n/2 if n is even; n ← (3n + 1)/2 if n is odd (3n + 1 is even, so dividing by 2 is exact).",
+     "rubric": [
+      "1p: even case unchanged n/2",
+      "1p: odd case (3n+1)/2"
+     ],
+     "refs": [
+      "c5 s18"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 4,
+     "q": "With the new update formula, compute again the sequence for n = 12. It must be shorter than the one in the statement.",
+     "answer": "12, 6, 3, 5, 8, 4, 2, 1 (3 → (9+1)/2 = 5, 5 → 16/2 = 8). 8 values instead of 10.",
+     "rubric": [
+      "1p: 12, 6, 3",
+      "2p: 3 → 5 → 8 (merged odd steps)",
+      "1p: 8, 4, 2, 1"
+     ],
+     "refs": [
+      "c5 s18"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 12,
+     "q": "Write an arithmetic/logic expression for updating n without \"if\", i.e. branchless Collatz. Simplify the expression as much as possible. Start from the formula found at 6.1. Careful: n always stays a natural number, so division by 2 is integer division (rounded down when the numerator is odd).",
+     "answer": "Use the parity bit n & 1 as the select signal of a MUX: n ← ((3n+1)/2)·(n & 1) + (n/2)·!(n & 1).\nWith exact fractions: (3n/2)(n&1) + (n/2)!(n&1) + (1/2)(n&1) = (n + n/2)(n&1) + (n/2)!(n&1) + (1/2)(n&1) = n/2 + ((2n+1)/2)(n&1).\nBut with integer division 2n + 1 is odd and we would lose 1, so correct it: n ← (n >> 1) + ((2n + 3) >> 1)·(n & 1) = (n >> 1) + n(n & 1) + (3 >> 1)(n & 1) = (n >> 1) + (n + 1)·(n & 1).\nCheck: n even → n/2; n odd → (n-1)/2 + n + 1 = (3n+1)/2. E.g. n = 5: 2 + 6 = 8. (Equivalent forms like (n >> 1) + ((n + 1) & -(n & 1)) also earn full marks.)",
+     "rubric": [
+      "2p: uses parity n & 1 as selector (MUX idea) instead of if",
+      "3p: correct combined expression ((3n+1)/2)(n&1) + (n/2)(1-(n&1))",
+      "3p: handles integer division correctly (n>>1, the lost 1)",
+      "3p: simplified final form (n >> 1) + (n + 1)(n & 1)",
+      "1p: verification on an example"
+     ],
+     "refs": [
+      "c3 s38",
+      "c5 s18"
+     ]
+    }
+   ]
+  }
+ ]
+}

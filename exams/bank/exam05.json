@@ -1,0 +1,530 @@
+{
+ "id": "exam05",
+ "title": "Practice exam 5",
+ "focus": "Full-course paper in the 2025 layout: bases and two's complement tables, short questions, sequential circuits (latches, flip-flops, a 110 detector), IEEE 754, and an x86 array loop.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases: natural numbers on 16 bits",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1a: the binary value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary            | octal | decimal | hexadecimal |\n|-------------------|-------|---------|-------------|\n| b0010011001001101 | ?     | ?       | ?           |",
+     "answer": "octal = o023115; decimal = 9805; hexadecimal = 0x264D. Group the 16 bits in 4s for hex (0010 0110 0100 1101) and in 3s from the right for octal; decimal = sum of the powers of 2.",
+     "rubric": [
+      "1p: octal = o023115",
+      "1p: decimal = 9805",
+      "1p: hexadecimal = 0x264D"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1b: the octal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal   | decimal | hexadecimal |\n|--------|---------|---------|-------------|\n| ?      | o040702 | ?       | ?           |",
+     "answer": "binary = b0100000111000010; decimal = 16834; hexadecimal = 0x41C2. Each octal digit is 3 bits: 040702 -> 000100000111000010 (drop the two leading zeros to get 16 bits); regroup by 4 for hex.",
+     "rubric": [
+      "1p: binary = b0100000111000010",
+      "1p: decimal = 16834",
+      "1p: hexadecimal = 0x41C2"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1c: the decimal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | 55333   | ?           |",
+     "answer": "binary = b1101100000100101; octal = o154045; hexadecimal = 0xD825. Repeated division by 2 (or by 16: 55333 = 0xD825), then expand each hex digit into 4 bits; regroup by 3 for octal.",
+     "rubric": [
+      "1p: binary = b1101100000100101",
+      "1p: octal = o154045",
+      "1p: hexadecimal = 0xD825"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1d: the hexadecimal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | ?       | 0x4CA7      |",
+     "answer": "binary = b0100110010100111; octal = o046247; decimal = 19623. Each hex digit is 4 bits: 0x4CA7 -> 0100110010100111; regroup by 3 from the right for octal; decimal = 4*16^3 + 12*16^2 + 10*16^1 + 7*16^0 = 19623.",
+     "rubric": [
+      "1p: binary = b0100110010100111",
+      "1p: octal = o046247",
+      "1p: decimal = 19623"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Natural numbers on 16 bits; stop the computation at 16 bits. a and b are given in binary. Fill in a and b in hexadecimal and the sum a+b in decimal, binary and hexadecimal.",
+     "code": "| a binary          | a hex | b binary          | b hex | a+b decimal | a+b binary | a+b hex |\n|-------------------|-------|-------------------|-------|-------------|------------|---------|\n| b0100011111001111 | ?     | b0101011010001001 | ?     | ?           | ?          | ?       |",
+     "answer": "a hex = 0x47CF; b hex = 0x5689; a+b decimal = 40536; a+b binary = b1001111001011000; a+b hex = 0x9E58. a = 18383, b = 22153, a + b = 40536 (fits in 16 bits, no carry out).",
+     "rubric": [
+      "1p: a hex = 0x47CF",
+      "1p: b hex = 0x5689",
+      "1p: a+b decimal = 40536",
+      "1p: a+b binary = b1001111001011000",
+      "1p: a+b hex = 0x9E58"
+     ],
+     "refs": [
+      "c1 s40",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Natural numbers on 16 bits; stop the computation at 16 bits (keep the low 16 bits of the product). a and b are given in hexadecimal. Fill in a and b in binary and the product a x b in decimal, binary and hexadecimal.",
+     "code": "| a binary | a hex  | b binary | b hex  | axb decimal | axb binary | axb hex |\n|----------|--------|----------|--------|-------------|------------|---------|\n| ?        | 0xB49F | ?        | 0x0788 | ?           | ?          | ?       |",
+     "answer": "a binary = b1011010010011111; b binary = b0000011110001000; axb decimal = 19832; axb binary = b0100110101111000; axb hex = 0x4D78. Working: a = 46239, b = 1928, a x b = 89148792 = 0x5504D78; this needs 27 bits, so keeping only the low 16 bits gives 89148792 mod 65536 = 19832 = 0x4D78. Answers giving the full product with a note on the overflow are also accepted.",
+     "rubric": [
+      "1p: a binary = b1011010010011111",
+      "1p: b binary = b0000011110001000",
+      "1p: axb decimal = 19832",
+      "1p: axb binary = b0100110101111000",
+      "1p: axb hex = 0x4D78"
+     ],
+     "refs": [
+      "c5 s19",
+      "c5 s22"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement integers on 12 bits",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Integers on 12 bits in two's complement. Table row 2a: the binary value is given. Fill in the three missing cells (binary 12 bits, octal 4 digits, hexadecimal 3 digits, all as the 12-bit two's complement pattern).",
+     "code": "| binary        | octal | decimal | hexadecimal |\n|---------------|-------|---------|-------------|\n| b100011110111 | ?     | ?       | ?           |",
+     "answer": "octal = o4367; decimal = -1801; hexadecimal = 0x8F7. MSB = 1, so the number is negative: unsigned value 2295 - 4096 = -1801. (Or: invert the bits and add 1 to get |v| = 1801 = 011100001001.) Octal = groups of 3 bits (4 digits), hex = groups of 4 bits (3 digits) of the 12-bit pattern.",
+     "rubric": [
+      "1p: octal = o4367",
+      "1p: decimal = -1801",
+      "1p: hexadecimal = 0x8F7"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Integers on 12 bits in two's complement. Table row 2b: the hexadecimal value is given. Fill in the three missing cells (binary 12 bits, octal 4 digits, hexadecimal 3 digits, all as the 12-bit two's complement pattern).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | ?       | 0x167       |",
+     "answer": "binary = b000101100111; octal = o0547; decimal = 359. MSB = 0, so the number is non-negative and reads like a natural number: 359. Octal = groups of 3 bits (4 digits), hex = groups of 4 bits (3 digits) of the 12-bit pattern.",
+     "rubric": [
+      "1p: binary = b000101100111",
+      "1p: octal = o0547",
+      "1p: decimal = 359"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 7,
+     "q": "Integers on 12 bits in two's complement. a is given in binary and b in decimal. Fill in the missing cells for a and b, then the product a x b in decimal and as a 24-bit two's complement pattern (binary and hexadecimal), since the product of two 12-bit numbers can need 24 bits.",
+     "code": "| a decimal | a binary      | a hex | b decimal | b binary | b hex |\n|-----------|---------------|-------|-----------|----------|-------|\n| ?         | b110011011001 | ?     | -37       | ?        | ?     |\n\n| axb decimal | axb binary (24 bits) | axb hex (24 bits) |\n|-------------|----------------------|-------------------|\n| ?           | ?                    | ?                 |",
+     "answer": "a decimal = -807; a hex = 0xCD9; b binary = b111111011011; b hex = 0xFDB; axb decimal = 29859; axb binary = b000000000111010010100011; axb hex = 0x0074A3. Working: a = b110011011001 has MSB 1, so a = 3289 - 4096 = -807; -807 x -37 = 29859. The product of two 12-bit numbers needs up to 24 bits; 29859 is positive, so its 24-bit pattern is just 29859 in binary, padded with zeros. (Only the low 12 bits would be 0x4A3 = b010010100011; answers that stop at 12 bits and say so are also accepted.)",
+     "rubric": [
+      "1p: a decimal = -807",
+      "1p: a hex = 0xCD9",
+      "1p: b binary = b111111011011",
+      "1p: b hex = 0xFDB",
+      "1p: axb decimal = 29859",
+      "1p: axb binary (24 bits) = b000000000111010010100011",
+      "1p: axb hex (24 bits) = 0x0074A3"
+     ],
+     "refs": [
+      "c1 s36",
+      "c5 s23",
+      "c5 s25"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 2,
+     "q": "Who is considered the first programmer, having written (around 1843) an algorithm for Charles Babbage's Analytical Engine that computes the Bernoulli numbers?",
+     "answer": "Ada Lovelace (Augusta Ada King, Countess of Lovelace).",
+     "rubric": [
+      "2p: Ada Lovelace"
+     ],
+     "refs": [
+      "c1 s8"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 2,
+     "q": "What does the expression x AND (x - 1) do to the bits of a natural number x? Give the result, in binary, for x = 0b01011000.",
+     "answer": "It clears (turns to 0) the lowest set bit (rightmost 1) of x and leaves the other bits unchanged: x - 1 turns the rightmost 1 into 0 and the zeros to its right into 1s, and the AND removes those. For x = 0b01011000: x - 1 = 0b01010111, x AND (x-1) = 0b01010000 (= 80).",
+     "rubric": [
+      "1p: clears the lowest 1 bit",
+      "1p: result 0b01010000"
+     ],
+     "refs": [
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 2,
+     "q": "A direct-mapped cache of 32 KB has lines (blocks) of 32 bytes; addresses are on 32 bits. How many address bits are used for the offset, for the index and for the tag?",
+     "answer": "offset = log2(32) = 5 bits; number of lines = 32 KB / 32 B = 1024, so index = log2(1024) = 10 bits; tag = 32 - 10 - 5 = 17 bits.",
+     "rubric": [
+      "0.5p: offset 5",
+      "1p: index 10 (1024 lines)",
+      "0.5p: tag 17"
+     ],
+     "refs": [
+      "c9 s39",
+      "c9 s40"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 2,
+     "q": "In a classic 5-stage pipeline (IF, ID, EX, MEM, WB) consider the sequence below. What kind of hazard appears and can forwarding (bypassing) remove it completely?",
+     "code": "movl (%esi), %eax\naddl %eax, %ebx",
+     "answer": "A data hazard of type RAW (Read After Write, true dependence): addl reads %eax, which movl writes. Because the value comes from memory, it is only available after the MEM stage of movl, while addl needs it at the start of its EX stage, so even with forwarding one stall (bubble) cycle remains (load-use hazard); forwarding removes the rest of the delay.",
+     "rubric": [
+      "1p: RAW data hazard on %eax",
+      "1p: forwarding is not enough, one stall cycle remains (load-use)"
+     ],
+     "refs": [
+      "c8 s8",
+      "c8 s9"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 2,
+     "q": "On a legacy BIOS boot, how does the BIOS recognise a bootloader on a disk and at which memory address is it loaded?",
+     "answer": "The BIOS reads the first sector (first 512 bytes, the boot sector / MBR) of the device; it is a bootloader if it ends with the magic number 0xAA55 (bytes 0x55, 0xAA at offsets 510 and 511). It is copied to memory at address 0x7C00 and executed there (CPU in 16-bit real mode).",
+     "rubric": [
+      "1p: first 512-byte sector ending with 0x55 0xAA (0xAA55)",
+      "1p: loaded at 0x7C00"
+     ],
+     "refs": [
+      "c12 s5",
+      "c12 s4"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 2,
+     "q": "A source emits the symbols A, B, C, D with probabilities 1/2, 1/4, 1/8, 1/8. What is its entropy?",
+     "answer": "H = -sum p log2 p = 1/2*1 + 1/4*2 + 1/8*3 + 1/8*3 = 0.5 + 0.5 + 0.375 + 0.375 = 1.75 bits per symbol (a Huffman code A=0, B=10, C=110, D=111 reaches it exactly).",
+     "rubric": [
+      "1p: correct formula",
+      "1p: 1.75 bits/symbol"
+     ],
+     "refs": [
+      "c2 s16",
+      "c2 s21"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 2,
+     "q": "After the two instructions below, what is in %eax (hex) and what are the flags CF, ZF, SF, OF?",
+     "code": "movl $0x7FFFFFFF, %eax\naddl $1, %eax",
+     "answer": "%eax = 0x80000000. CF = 0 (no carry out of bit 31 for unsigned: 2147483647 + 1 = 2147483648 fits), ZF = 0 (result not zero), SF = 1 (bit 31 is 1), OF = 1 (signed overflow: positive + positive gave a negative result, 2^31 - 1 + 1 does not fit in a signed 32-bit int).",
+     "rubric": [
+      "0.5p: %eax = 0x80000000",
+      "0.5p: CF = 0, ZF = 0",
+      "1p: SF = 1 and OF = 1 with reason"
+     ],
+     "refs": [
+      "c7 s15",
+      "c1 s45"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 3,
+     "q": "80% of the running time of a program can be parallelised perfectly. What is the speed-up on 8 cores, according to Amdahl's law? What is the maximum speed-up with an unlimited number of cores?",
+     "answer": "Amdahl: S = 1 / ((1 - p) + p/s) with p = 0.8, s = 8: S = 1 / (0.2 + 0.1) = 1 / 0.3 = 3.33. With s -> infinity, S -> 1 / 0.2 = 5: the sequential 20% limits the speed-up.",
+     "rubric": [
+      "1p: Amdahl formula",
+      "1p: 3.33 on 8 cores",
+      "1p: maximum 5"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Sequential circuits: latches, flip-flops and a sequence detector",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 3,
+     "q": "Describe the behaviour of an SR latch (Set-Reset latch): give its output Q for each of the four combinations of S and R, and explain why one combination is not allowed.",
+     "answer": "S=0, R=0: Q keeps its previous value (the latch stores / remembers the bit). S=1, R=0: Q becomes 1 (set). S=0, R=1: Q becomes 0 (reset). S=1, R=1: forbidden, because the two cross-coupled gates are forced into a state where Q and !Q are equal (both 0 for the NOR version), and when S and R return to 0 together the final state is unpredictable (race).",
+     "rubric": [
+      "0.5p: S=R=0 holds the value",
+      "0.5p: S=1,R=0 sets Q=1",
+      "0.5p: S=0,R=1 resets Q=0",
+      "1.5p: S=R=1 forbidden, with reason (Q = !Q violated / unpredictable)"
+     ],
+     "refs": [
+      "c3 s64",
+      "c3 s65"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 3,
+     "q": "What is the difference between a D latch and a D flip-flop? Why are processor registers built from flip-flops?",
+     "answer": "D latch: has inputs D and E (enable); while E = 1 it is transparent, Q follows D continuously; while E = 0 it holds the last value. It is level-sensitive. D flip-flop: E is replaced by the system clock and Q takes the value of D only at the clock edge (e.g. rising edge), then holds it for the whole cycle; it is edge-triggered (built e.g. from two D latches, master-slave). Registers use flip-flops so that all the devices are synchronised: each register changes exactly once per clock cycle, at the same moment, and a value cannot run through several stages (e.g. output fed back to its own input through an adder) within one cycle.",
+     "rubric": [
+      "1p: D latch transparent while E=1, holds while E=0",
+      "1p: flip-flop captures D only on the clock edge",
+      "1p: reason: synchronisation, one update per cycle"
+     ],
+     "refs": [
+      "c3 s66",
+      "c3 s67",
+      "c3 s68"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 6,
+     "q": "We want a sequential circuit that reads a digital signal A (one bit per clock cycle) and sets Y = 1 exactly when the last three bits received were 1, 1, 0 (in this order; occurrences may overlap). Use the four states below (each state remembers the useful suffix of what was received so far) and fill in the transition table: the next state for A = 0 and A = 1, and the output Y in each state. How many D flip-flops are needed to store the state?",
+     "code": "| state | meaning             | next if A=0 | next if A=1 | Y |\n|-------|---------------------|-------------|-------------|---|\n| S1    | \"\" (nothing useful) | ?           | ?           | ? |\n| S2    | \"1\"                 | ?           | ?           | ? |\n| S3    | \"11\"                | ?           | ?           | ? |\n| S4    | \"110\"               | ?           | ?           | ? |",
+     "answer": "S1 (\"\"): A=0 -> S1, A=1 -> S2, Y=0.\nS2 (\"1\"): A=0 -> S1 (\"10\" is not a prefix of 110), A=1 -> S3, Y=0.\nS3 (\"11\"): A=0 -> S4, A=1 -> S3 (\"111\" still ends in \"11\"), Y=0.\nS4 (\"110\"): A=0 -> S1, A=1 -> S2 (the last 1 can start a new 110), Y=1.\nY = 1 only in S4 (Moore machine). 4 states need ceil(log2 4) = 2 D flip-flops (e.g. S1=00, S2=01, S3=10, S4=11), plus combinational logic for the next state and for Y.",
+     "rubric": [
+      "1p: S1 transitions (0->S1, 1->S2)",
+      "1p: S2 transitions (0->S1, 1->S3)",
+      "1.5p: S3 transitions (0->S4, 1->S3)",
+      "1p: S4 transitions (0->S1, 1->S2)",
+      "0.5p: Y = 1 only in S4",
+      "1p: 2 flip-flops"
+     ],
+     "refs": [
+      "c5 s5",
+      "c5 s6",
+      "c5 s8"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 4,
+     "q": "Starting in S1, run your machine from 4c on the input sequence below. For each step give the state reached after reading A and the output Y.",
+     "code": "| step  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |\n|-------|---|---|---|---|---|---|---|---|---|----|----|----|\n| A     | 0 | 1 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 1  | 1  | 0  |\n| state | ? | ? | ? | ? | ? | ? | ? | ? | ? | ?  | ?  | ?  |\n| Y     | ? | ? | ? | ? | ? | ? | ? | ? | ? | ?  | ?  | ?  |",
+     "answer": "States after each step: S1, S2, S3, S4, S2, S3, S3, S4, S1, S2, S3, S4.\nY: 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1.\nY = 1 at steps 4, 8 and 12, exactly where the last three inputs are 1,1,0.",
+     "rubric": [
+      "2p: state sequence S1 S2 S3 S4 S2 S3 S3 S4 S1 S2 S3 S4 (deduct 0.5p per wrong state)",
+      "2p: Y = 1 at steps 4, 8, 12 and 0 elsewhere"
+     ],
+     "refs": [
+      "c5 s7",
+      "c5 s9"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "IEEE 754 single precision (32 bits)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 3,
+     "q": "Write -13.375 in IEEE 754 single precision (32 bits). Give the sign, exponent and mantissa fields and the final value in hexadecimal.",
+     "answer": "13.375 = 1101.011 (binary) = 1.101011 x 2^3. Sign s = 1; exponent field = 3 + 127 = 130 = 10000010; mantissa = 10101100000000000000000. Bits: 1 10000010 10101100000000000000000 = 1100 0001 0101 0110 0000 ... = 0xC1560000.",
+     "rubric": [
+      "1p: 1101.011 = 1.101011 x 2^3",
+      "1p: s = 1, exponent 130 = 10000010, mantissa 101011000...",
+      "1p: 0xC1560000"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 3,
+     "q": "Which real number is represented by the IEEE 754 single precision value 0x42F64000?",
+     "answer": "0x42F64000 = 0100 0010 1111 0110 0100 0000 0000 0000: s = 0, exponent = 10000101 = 133, so 2^(133-127) = 2^6; mantissa = 1110110010000... so the value is 1.11101100100 x 2^6 = 1111011.00100 (binary) = 123 + 0.125 = 123.125.",
+     "rubric": [
+      "1p: fields s=0, e=133",
+      "1p: 1.111011001 x 2^6",
+      "1p: 123.125"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 3,
+     "q": "What is the smallest single precision number strictly greater than 1024.0? Give it in hexadecimal and say how far it is from 1024 (the gap).",
+     "answer": "1024 = 1.0 x 2^10 = 0x44800000 (exponent field 137). The next number adds 1 to the last mantissa bit: 0x44800001 = (1 + 2^-23) x 2^10 = 1024 + 2^-13 = 1024.0001220703125. The gap is 2^(10-23) = 2^-13 = 0.0001220703125.",
+     "rubric": [
+      "1p: 1024 = 0x44800000",
+      "1p: next = 0x44800001",
+      "1p: gap 2^-13 = 0.000122..."
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 3,
+     "q": "What do the following single precision values represent: 0x7F800000, 0xFF800000, 0x80000000, 0x7FC00000? What result does the hardware give for 1.0/0.0 and for 0.0/0.0?",
+     "answer": "0x7F800000 = +infinity (exponent all ones, mantissa 0); 0xFF800000 = -infinity; 0x80000000 = -0 (negative zero, compares equal to +0); 0x7FC00000 = NaN (quiet NaN, exponent all ones, mantissa non-zero). 1.0/0.0 = +infinity; 0.0/0.0 = NaN.",
+     "rubric": [
+      "0.5p: +infinity",
+      "0.5p: -infinity",
+      "0.5p: -0",
+      "0.5p: NaN",
+      "1p: 1/0 = +inf and 0/0 = NaN"
+     ],
+     "refs": [
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5e",
+     "points": 3,
+     "q": "Can 0.1 be represented exactly in IEEE 754 single precision? Explain, and give the hexadecimal value of the float closest to 0.1.",
+     "answer": "No. 0.1 = 1/10 and 10 contains the factor 5, so in binary it is periodic: 0.1 = 0.0001100110011... = 1.100110011001100... x 2^-4; the infinite mantissa must be cut to 23 bits (rounded). Only numbers of the form integer / 2^k (with few enough significant bits) are exact. Exponent field = -4 + 127 = 123 = 01111011, mantissa 10011001100110011001100|11... rounds up to ...1101, giving 0x3DCCCCCD (value 0.100000001490116...).",
+     "rubric": [
+      "1p: not exact",
+      "1p: reason: periodic binary expansion (denominator not a power of 2)",
+      "1p: 0x3DCCCCCD"
+     ],
+     "refs": [
+      "c5 s40",
+      "c5 s43"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "x86 assembly (AT&T, 32-bit): a loop over an array",
+   "points": 17,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 4,
+     "q": "The program below is assembled and run (as --32 / ld -m elf_i386, or gcc -m32). What does it compute? What value is stored in res, and what does `echo $?` print after the program ends? Explain.",
+     "code": ".data\nv: .long 7, -3, 12, 0, -8, 5\nn: .long 6\nres: .space 4\n.text\n.global main\nmain:\n    lea v, %edi\n    movl $0, %ecx\n    movl $0, %eax\n    movl $0, %ebx\net_loop:\n    cmpl n, %ecx\n    je et_exit\n    movl (%edi,%ecx,4), %edx\n    cmpl $0, %edx\n    jle et_next\n    addl %edx, %eax\n    incl %ebx\net_next:\n    incl %ecx\n    jmp et_loop\net_exit:\n    movl %eax, res\n    movl $1, %eax\n    int $0x80",
+     "answer": "The loop goes over the 6 elements of v (index %ecx from 0 to 5, element address v + 4*%ecx). For each element it compares it with 0 and skips it if it is <= 0 (jle is a signed comparison); otherwise it adds it to %eax and increments %ebx. So %eax = sum of the strictly positive elements = 7 + 12 + 5 = 24 and %ebx = their count = 3. res = 24. The exit system call (%eax = 1, int $0x80) returns %ebx as exit status, so `echo $?` prints 3.",
+     "rubric": [
+      "1p: sums the positive elements and counts them",
+      "1p: res = 24",
+      "1p: exit status 3",
+      "1p: explanation: exit syscall uses %ebx as status / jle skips <= 0"
+     ],
+     "refs": [
+      "c7 s23",
+      "c7 s22"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 4,
+     "q": "Fill in the table with the values of %edx, %eax and %ebx at the end of each iteration (just before `incl %ecx`, i.e. for index %ecx = 0..5). Write values in decimal.",
+     "code": "| after iteration | %ecx (index) | %edx | %eax | %ebx |\n|-----------------|--------------|------|------|------|\n| 0               | 0            | ?    | ?    | ?    |\n| 1               | 1            | ?    | ?    | ?    |\n| 2               | 2            | ?    | ?    | ?    |\n| 3               | 3            | ?    | ?    | ?    |\n| 4               | 4            | ?    | ?    | ?    |\n| 5               | 5            | ?    | ?    | ?    |",
+     "answer": "index 0: %edx = 7, %eax = 7, %ebx = 1\nindex 1: %edx = -3 (0xFFFFFFFD), %eax = 7, %ebx = 1\nindex 2: %edx = 12, %eax = 19, %ebx = 2\nindex 3: %edx = 0, %eax = 19, %ebx = 2\nindex 4: %edx = -8 (0xFFFFFFF8), %eax = 19, %ebx = 2\nindex 5: %edx = 5, %eax = 24, %ebx = 3",
+     "rubric": [
+      "0.5p: row 0",
+      "0.5p: row 1",
+      "1p: row 2",
+      "0.5p: row 3",
+      "0.5p: row 4",
+      "1p: row 5"
+     ],
+     "refs": [
+      "c7 s22"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 3,
+     "q": "Give the flags ZF, SF, CF, OF set by `cmpl $0, %edx` when %edx = -3 and when %edx = 0, and explain why `jle` jumps in both cases. What would change if `jle` were replaced by `jbe` (unsigned)?",
+     "answer": "cmpl $0, %edx computes %edx - 0 and sets flags without storing the result. %edx = -3 (0xFFFFFFFD): ZF = 0, SF = 1, CF = 0 (no borrow: unsigned 0xFFFFFFFD - 0), OF = 0. %edx = 0: ZF = 1, SF = 0, CF = 0, OF = 0. jle jumps if ZF = 1 or SF != OF: for -3, SF=1 != OF=0, jump; for 0, ZF=1, jump. With jbe (jump if CF = 1 or ZF = 1, unsigned <=): -3 is seen as 4294967293 > 0, CF=0 and ZF=0, so no jump: the negative numbers would be added too (the sum would become 7-3+12-8+5 = 13 and the count 5); 0 would still be skipped.",
+     "rubric": [
+      "1p: flags for -3 (ZF0 SF1 CF0 OF0)",
+      "0.5p: flags for 0 (ZF1, others 0)",
+      "0.5p: jle condition ZF=1 or SF!=OF",
+      "1p: jbe treats negatives as large unsigned: they would be counted (sum 13, count 5)"
+     ],
+     "refs": [
+      "c7 s15",
+      "c7 s16"
+     ]
+    },
+    {
+     "id": "6d",
+     "points": 6,
+     "q": "Modify the program so that it stores in res the maximum element of v (signed) and exits with status equal to the index of the (first) maximum. Write the complete code. What are res and the exit status for this v?",
+     "answer": "One solution:\n.data\nv: .long 7, -3, 12, 0, -8, 5\nn: .long 6\nres: .space 4\n.text\n.global main\nmain:\n    lea v, %edi\n    movl (%edi), %eax      # max = v[0]\n    movl $0, %ebx          # index of max\n    movl $1, %ecx          # start from index 1\net_loop:\n    cmpl n, %ecx\n    je et_exit\n    movl (%edi,%ecx,4), %edx\n    cmpl %eax, %edx        # flags from %edx - %eax\n    jle et_next            # v[i] <= max: keep the old one (first max kept)\n    movl %edx, %eax\n    movl %ecx, %ebx\net_next:\n    incl %ecx\n    jmp et_loop\net_exit:\n    movl %eax, res\n    movl $1, %eax\n    int $0x80\nThe maximum must be initialised with v[0] (not 0, otherwise an all-negative array fails), the comparison must be signed (jle/jg, not jbe/ja), and using jle (not jl) keeps the first maximum. For this v: res = 12, exit status 2.",
+     "rubric": [
+      "1p: max initialised with v[0] (or the smallest int), not 0",
+      "1.5p: correct loop over all elements with (%edi,%ecx,4) addressing",
+      "1.5p: signed comparison with correct operand order (cmpl %eax, %edx; jle/jg)",
+      "1p: index stored in %ebx and used as exit status",
+      "1p: res = 12, exit status 2"
+     ],
+     "refs": [
+      "c7 s22",
+      "c7 s23",
+      "c7 s15"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,580 @@
+{
+ "id": "past-2023-v2",
+ "kind": "past",
+ "date": "2024-02-09",
+ "title": "Final exam 2023-24, variant 2 (9 February 2024)",
+ "focus": "The real 2023-24 final (variant 2), translated from Romanian, with the official answers. Number tables, 17 short questions, binary search overflow, converting naturals to IEEE 754, and a simplified Spectre attack (out-of-order execution, cache timing, branch prediction).",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases, unsigned 12-bit",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Fill in the missing cells of row 1. All numbers are unsigned (natural) on 12 bits.",
+     "code": "binary         | octal  | decimal | hexadecimal\nb000110101100   | ?      | ?       | ?",
+     "answer": "000 110 101 100 = o0654; 256+128+32+8+4 = 428; 0001 1010 1100 = 0x1AC.",
+     "rubric": [
+      "1p: octal o0654",
+      "1p: decimal 428",
+      "1p: hex 0x1AC"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Fill in the missing cells of row 2. Unsigned, 12 bits.",
+     "code": "binary         | octal  | decimal | hexadecimal\n?               | o0507  | ?       | ?",
+     "answer": "o0507 = 000 101 000 111 = b000101000111; 5*64+7 = 327; 0001 0100 0111 = 0x147.",
+     "rubric": [
+      "1p: binary b000101000111",
+      "1p: decimal 327",
+      "1p: hex 0x147"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Fill in the missing cells of row 3. Unsigned, 12 bits.",
+     "code": "binary         | octal  | decimal | hexadecimal\n?               | ?      | 131     | ?",
+     "answer": "131 = 128+2+1 = b000010000011; octal 000 010 000 011 = o0203; hex 0000 1000 0011 = 0x083.",
+     "rubric": [
+      "1p: binary b000010000011",
+      "1p: octal o0203",
+      "1p: hex 0x083"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Fill in the missing cells of row 4. Unsigned, 12 bits.",
+     "code": "binary         | octal  | decimal | hexadecimal\n?               | ?      | ?       | 0x095",
+     "answer": "0x095 = 0000 1001 0101 = b000010010101; octal 000 010 010 101 = o0225; decimal 9*16+5 = 149.",
+     "rubric": [
+      "1p: binary b000010010101",
+      "1p: octal o0225",
+      "1p: decimal 149"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Addition table: a and b given in binary (unsigned, 12 bits). Fill in a and b in hex, and a+b in decimal, binary and hex.",
+     "code": "a binary      | a hex | b binary      | b hex | a+b dec | a+b binary | a+b hex\nb000011100011 | ?     | b000000101011 | ?     | ?       | ?          | ?",
+     "note": "Answers that take overflow into account are also accepted.",
+     "answer": "a = b000011100011 = 0x0E3 = 227; b = b000000101011 = 0x02B = 43.\na+b = 270 = b000100001110 = 0x10E.",
+     "rubric": [
+      "1p: a hex 0x0E3",
+      "1p: b hex 0x02B",
+      "1p: a+b decimal 270",
+      "1p: a+b binary b000100001110",
+      "1p: a+b hex 0x10E"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s40"
+     ]
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Multiplication table: a and b given in hex (unsigned, 12 bits). Fill in a and b in binary, and a×b in decimal, binary and hex.",
+     "code": "a binary | a hex | b binary | b hex | axb dec | axb binary | axb hex\n?        | 0x1B3 | ?        | 0x19C | ?       | ?          | ?",
+     "note": "Answers that take overflow into account are also accepted.",
+     "answer": "a = 0x1B3 = 435 = b000110110011; b = 0x19C = 412 = b000110011100.\na×b = 435×412 = 179220 = 0b101011110000010100 = 0x2BC14 (18 bits). On 12 bits it overflows: the low 12 bits are 0xC14 = 3092, also accepted.",
+     "rubric": [
+      "1p: a binary b000110110011",
+      "1p: b binary b000110011100",
+      "1p: a×b decimal 179220",
+      "1p: a×b binary 101011110000010100",
+      "1p: a×b hex 0x2BC14 (or the 12-bit overflow value 0xC14)"
+     ],
+     "refs": [
+      "c1 s28",
+      "c5 s18"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement, 12-bit integers",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Fill in binary, octal and hex for this 12-bit two's complement integer.",
+     "code": "binary         | octal  | decimal | hexadecimal\n?               | ?      | -315    | ?",
+     "answer": "315 = 000100111011; invert 111011000100; +1 = b111011000101. Octal 111 011 000 101 = o7305; hex 1110 1100 0101 = 0xEC5.",
+     "rubric": [
+      "1p: binary b111011000101",
+      "1p: octal o7305",
+      "1p: hex 0xEC5"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Fill in binary, octal and decimal for this 12-bit two's complement integer.",
+     "code": "binary         | octal  | decimal | hexadecimal\n?               | ?      | ?       | 0xBD2",
+     "answer": "0xBD2 = b101111010010; octal 101 111 010 010 = o5722; decimal 3026 − 4096 = −1070.",
+     "rubric": [
+      "1p: binary b101111010010",
+      "1p: octal o5722",
+      "1p: decimal -1070"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 4,
+     "q": "a is given in binary and b in decimal (12-bit two's complement). Fill in a in decimal and hex, b in binary and hex.",
+     "code": "a dec | a binary      | a hex | b dec | b binary | b hex\n?     | b101111100111 | ?     | -24   | ?        | ?",
+     "answer": "a = b101111100111 = 0xBE7 = 3047 unsigned, 3047 − 4096 = −1049.\nb = −24: 24 = 000000011000, invert 111111100111, +1 = b111111101000 = 0xFE8.",
+     "rubric": [
+      "1p: a decimal -1049",
+      "1p: a hex 0xBE7",
+      "1p: b binary b111111101000",
+      "1p: b hex 0xFE8"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2d",
+     "points": 3,
+     "q": "Fill in the product a×b (a, b from the previous row) in decimal, binary and hex.",
+     "code": "axb dec | axb binary | axb hex\n?       | ?          | ?",
+     "note": "Answers that take overflow into account are also accepted.",
+     "answer": "(−1049)×(−24) = 25176 = b110001001011000 = 0x6258. Outside the 12-bit range (max 2047); wrapped to 12 bits: 0x258 = 600 (overflow), also accepted.",
+     "rubric": [
+      "1p: decimal 25176",
+      "1p: binary 110001001011000",
+      "1p: hex 0x6258"
+     ],
+     "refs": [
+      "c5 s24",
+      "c1 s45"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 1,
+     "q": "Who is considered the father of information theory?",
+     "answer": "Claude Shannon.",
+     "rubric": [
+      "1p: Claude Shannon."
+     ],
+     "refs": [
+      "c1 s12"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 1,
+     "q": "Mathematician of Hungarian origin after whom a computer architecture is named.",
+     "answer": "John von Neumann (the von Neumann architecture).",
+     "rubric": [
+      "1p: John von Neumann"
+     ],
+     "refs": [
+      "c1 s11",
+      "c6 s17"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 1,
+     "q": "We use 32 bits to count the seconds since 1 January 1970 (UNIX time). Assuming there is NO sign bit among the 32, in what year do we get an overflow? (a year has 31556926 ≈ 2^25 seconds)",
+     "answer": "1970 + 2^32/2^25 = 1970 + 128 = 2098 with the given approximation (exactly: 2106; both fine).",
+     "rubric": [
+      "1p: 1970 + 2^32/2^25 = 1970 + 128 = 2098 with the given approximation"
+     ],
+     "refs": [
+      "c1 s45"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 1,
+     "q": "a is a natural on n bits and b a natural on m bits. On how many bits is the product a × b?",
+     "answer": "n + m bits.",
+     "rubric": [
+      "1p: n + m bits."
+     ],
+     "refs": [
+      "c5 s18"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 1,
+     "q": "Entropy computed with log base 2 is in bits. In what logarithm base should we compute so that the result is in nibbles?",
+     "answer": "2^4 = 16 (a nibble is 4 bits).",
+     "rubric": [
+      "1p: 2^4 = 16"
+     ],
+     "refs": [
+      "c2 s16",
+      "c2 s17"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 1,
+     "q": "What is the representation of the natural number B^2 in base B, for B > 1?",
+     "answer": "100.",
+     "rubric": [
+      "1p: 100."
+     ],
+     "refs": [
+      "c1 s19"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 1,
+     "q": "A piece of code should return 425, but we find 169. What happens?",
+     "answer": "Overflow: the result is kept on 8 bits (unsigned), 425 mod 256 = 169.",
+     "rubric": [
+      "1p: Overflow: the result is kept on 8 bits"
+     ],
+     "refs": [
+      "c1 s45"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 1,
+     "q": "a, b are n-bit naturals and a + b − (a AND b) = a ??? b. Which logic operation balances the equation?",
+     "answer": "OR (a + b = (a OR b) + (a AND b)).",
+     "rubric": [
+      "1p: OR"
+     ],
+     "refs": [
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "3i",
+     "points": 1,
+     "q": "A computer's FPU is made 2 times faster. 20% of the program's operations are FP. But this comes with a drawback: another 10% of the operations (memory accesses) become slower by a factor of 2/3 (they take 3/2 of the time). What is the program's speed-up?",
+     "answer": "1/(0.7 + 0.2/2 + 0.1×3/2) = 1/0.95 ≈ 1.05.",
+     "rubric": [
+      "1p: 1/(0.7 + 0.2/2 + 0.1×3/2) = 1/0.95 ≈ 1.05."
+     ],
+     "refs": [
+      "c9 s16",
+      "c10 s18"
+     ]
+    },
+    {
+     "id": "3j",
+     "points": 1,
+     "q": "In a code sequence the parallelizable part is three times shorter than the sequential part. With s = 5 cores, what is the maximum possible speed-up?",
+     "answer": "Parallel fraction p = 1/4, sequential 3/4: 1/(0.75 + 0.25/5) = 1/0.8 = 1.25 (Amdahl).",
+     "rubric": [
+      "1p: Parallel fraction p = 1/4, sequential 3/4: 1/(0.75 + 0.25/5) = 1/0.8 = 1.25"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    },
+    {
+     "id": "3k",
+     "points": 1,
+     "q": "a, b, c are binary variables. Simplify as much as possible: (a + !b)·(a + !b)",
+     "answer": "a + !b (idempotence: X·X = X).",
+     "rubric": [
+      "1p: a + !b"
+     ],
+     "refs": [
+      "c3 s36"
+     ]
+    },
+    {
+     "id": "3l",
+     "points": 1,
+     "q": "a, b, c are binary variables. Simplify as much as possible: (a + b + c)·a·(a + c)·(b + c)",
+     "answer": "a(b + c) (absorption: a·(a + b + c) = a and a·(a + c) = a).",
+     "rubric": [
+      "1p: a(b + c)"
+     ],
+     "refs": [
+      "c3 s36"
+     ]
+    },
+    {
+     "id": "3m",
+     "points": 1,
+     "q": "You must compute a mod m where m = 2^M. How? Simplify the logic expression as much as possible.",
+     "answer": "a & (m − 1).",
+     "rubric": [
+      "1p: a &"
+     ],
+     "refs": [
+      "c11 s32",
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "3n",
+     "points": 1,
+     "q": "a, b are N-bit naturals. You must compute a − b, but the system has no two's complement representation and only knows +, ×, div, mod (all logic operations exist). Assume a − b is a natural. How do you subtract?",
+     "answer": "(a + not(b) + 1) & (2^N − 1), or (a + (2^N − 1)×b) & (2^N − 1): add the two's complement of b and drop the carry beyond N bits.",
+     "rubric": [
+      "1p: (a + not(b) + 1) &"
+     ],
+     "refs": [
+      "c1 s41",
+      "c1 s38"
+     ]
+    },
+    {
+     "id": "3o",
+     "points": 1,
+     "q": "Registers R1…R9. Assembly code has R4 <- R1 + R5 followed by R5 <- R1 + R2. What kind of hazard is this?",
+     "answer": "WAR (write after read, anti-dependence): the second instruction writes R5, which the first one reads.",
+     "rubric": [
+      "1p: WAR"
+     ],
+     "refs": [
+      "c8 s8"
+     ]
+    },
+    {
+     "id": "3p",
+     "points": 1,
+     "q": "UPX is …",
+     "answer": "an executable packer: a compressor for executable binaries (Ultimate Packer for eXecutables).",
+     "rubric": [
+      "1p: an executable packer: a compressor for executable binaries"
+     ],
+     "refs": [
+      "c2 s50"
+     ]
+    },
+    {
+     "id": "3q",
+     "points": 1,
+     "q": "What is the sequence of tests your computer runs at boot to make sure the hardware works called?",
+     "answer": "Power-On Self Test (POST), run by the BIOS.",
+     "rubric": [
+      "1p: Power-On Self Test"
+     ],
+     "refs": [
+      "c12 s4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Binary search and overflow",
+   "points": 8,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 2,
+     "q": "In Seminar 0x00 we saw two versions of binary search (below) for a vector of size N, where N is a 32-bit natural. For binarySearch2, what is the maximum possible value of mid?",
+     "code": "int binarySearch1(int arr[], int start, int end, int x) {\n    if (end >= start) {\n        int mid = start + (end - start) / 2;\n        if (arr[mid] == x) return mid;\n        if (arr[mid] > x) return binarySearch1(arr, start, mid - 1, x);\n        return binarySearch1(arr, mid + 1, end, x);\n    }\n    return -1;\n}\nint binarySearch2(int arr[], int start, int end, int x) {\n    if (end >= start) {\n        int mid = (start + end) / 2;\n        if (arr[mid] == x) return mid;\n        if (arr[mid] > x) return binarySearch2(arr, start, mid - 1, x);\n        return binarySearch2(arr, mid + 1, end, x);\n    }\n    return -1;\n}",
+     "answer": "mid ≤ end ≤ N − 1, and N can be as large as 2^32 − 1; the official answer gives N, i.e. 2^32 − 1. The point: the intermediate sum start + end can reach about 2·(2^32 − 1), which needs 33 bits, so in binarySearch2 the sum overflows and mid becomes wrong.",
+     "rubric": [
+      "1p: mid up to about N (2^32 − 1)",
+      "1p: start + end can exceed 32 bits (overflow)"
+     ],
+     "refs": [
+      "c1 s45"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 6,
+     "q": "Remember the difference between binarySearch1 and binarySearch2: one is faster (fewer operations), the other is correct (no overflow). Assuming both are available, combine them (you may call both, several times) so that the resulting procedure is both correct and efficient.",
+     "answer": "binarySearch2 computes (start + end)/2: one addition and one shift, but start + end can overflow. binarySearch1 computes start + (end − start)/2: one more operation, never overflows.\nLet MAXN = 2^32 − 1. If N ≤ MAXN/2 (computed with a shift: MAXN >> 1 = 2^31 − 1) then start + end ≤ 2(N − 1) fits, so call binarySearch2; otherwise call binarySearch1.\nRefinement: start with binarySearch1 while end is large, and as soon as the interval satisfies end ≤ MAXN/2 (after the first step that goes left), switch to binarySearch2 for the rest.",
+     "rubric": [
+      "2p: explains which is faster (2) and which is safe (1)",
+      "2p: threshold N ≤ MAXN/2 = 2^31 − 1 so start + end cannot overflow",
+      "2p: dispatch: binarySearch2 below the threshold, binarySearch1 otherwise (switching inside the recursion also fine)"
+     ],
+     "refs": [
+      "c1 s45"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Converting a 16-bit natural to IEEE 754",
+   "points": 18,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 7,
+     "q": "Given a natural a ≠ 0 on 16 bits, with bits a_i (i = 0…15). Find a sequence of arithmetic and logic operations that converts a to the IEEE 754 single-precision (32-bit) format. Give the operations for the sign bit, the exponent and the mantissa.",
+     "answer": "sign s = 0 (a is natural).\nLet imax = position of the most significant 1 bit of a = floor(log2 a) (as in Seminar 0x00; e.g. shift right until a becomes 1, counting shifts).\nexponent = imax + 127 (bias 127, since the format subtracts 127).\nmantissa = bits a_{imax−1}, a_{imax−2}, …, a_0, written right after the binary point: the leading 1 is implicit (1.mmm). In operations: mantissa = (a << (23 − imax)) & 0x007FFFFF. At most 15 bits go into the 23-bit mantissa, so nothing is lost.\nresult = (s << 31) | (exponent << 23) | mantissa.",
+     "rubric": [
+      "1p: sign = 0",
+      "2p: imax = floor(log2 a), position of the leading 1",
+      "2p: exponent = imax + 127",
+      "2p: mantissa = bits below the leading 1, aligned left: (a << (23 − imax)) & 0x7FFFFF"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s42"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 3,
+     "q": "Can all naturals a ≠ 0 on 16 bits be converted exactly to 32-bit IEEE FP? What if a is a natural on 32 bits? Justify.",
+     "answer": "16 bits: yes, at most 15 bits after the leading 1 and the mantissa has 23. 32 bits: no, a number can have up to 31 significant bits after the leading 1, but only 23 fit in the mantissa, so the low bits are lost (e.g. 2^24 + 1).",
+     "rubric": [
+      "1p: 16-bit: yes",
+      "1p: 32-bit: no",
+      "1p: reason: 23-bit mantissa (24 significant bits)"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 5,
+     "q": "What is the smallest natural (on any number of bits) that cannot be represented in 32-bit IEEE FP? Give the representation of this number in hexadecimal.",
+     "answer": "16777217 = 2^24 + 1. Before it, 16777216 = 2^24 is exact; after it, 16777218 is exact. With exponent 24 (stored 151 = 24 + 127) the 23 mantissa bits reach only down to 2^1, so the 2^0 bit is always 0 and odd numbers cannot be represented. The nearest float is 2^24 = 0x4B800000 (16777217 rounds to it, round-to-nearest-even), and that is the hex the official answer gives. This is the example from the lecture.",
+     "rubric": [
+      "2p: 16777217 = 2^24 + 1",
+      "2p: reason: 24 significant bits, last bit worth 2 at exponent 24",
+      "1p: hex 0x4B800000 (2^24, exponent 151)"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 3,
+     "q": "A floating-point format has a mantissa of M bits. What is the maximum number of decimal digits it can hold?",
+     "answer": "floor(M · log10 2) ≈ M/3 (log10 2 ≈ 0.301).",
+     "rubric": [
+      "2p: M·log10(2)",
+      "1p: floor, ≈ M/3"
+     ],
+     "refs": [
+      "c5 s41"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Out-of-order execution, cache timing and Spectre",
+   "points": 22,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 4,
+     "q": "Modern computers use out-of-order execution, branch prediction and caching. Registers R1…R9 and the assembly sequence I1–I5 (below). I1 finishes in clock cycle 5, I2 in cycle 2 and I3 in cycle 3. In which clock cycles are I4 and I5 computed if the system has out-of-order execution?",
+     "code": "I1. R1 <- memory location 1\nI2. R2 <- memory location 2\nI3. R3 <- memory location 3\nI4. R2 <- R2 + R3\nI5. R1 <- R1 + R2 + R3\n\nfunction read_value(index):\n    if (index < max_vector_size) then return vector[index]\n    else return NULL",
+     "answer": "I4 needs R2 (I2, ready after cycle 2) and R3 (I3, ready after cycle 3): computed in cycle 4. I5 needs R1 (I1, ready after cycle 5) and the new R2 (I4): computed in cycle 6. With out-of-order execution I4 does not wait for I1.",
+     "rubric": [
+      "2p: I4 in cycle 4 (depends only on I2, I3)",
+      "2p: I5 in cycle 6 (waits for I1)"
+     ],
+     "refs": [
+      "c8 s16"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 6,
+     "q": "The system also has caches (L1/L2/L3). Cache blocks are 64 bytes and cannot be controlled directly by the programmer (reading one byte brings the next 63 too). Our program reads one byte from memory. How can we tell whether that byte came from main memory (RAM) or from the cache?",
+     "answer": "By measuring time: the only observable difference between an access to RAM and to L1 is the latency (e.g. ~50 ns vs ~1 ns). Read a high-resolution timer before and after the read; a short time means a cache hit, a long time means it came from RAM.",
+     "rubric": [
+      "3p: measure the access time",
+      "2p: RAM much slower than cache (orders of magnitude)",
+      "1p: timer before/after the read, threshold"
+     ],
+     "refs": [
+      "c9 s20",
+      "c9 s18"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 6,
+     "q": "The system has branch prediction: if a jump was taken in each of the last 7 situations, it is predicted taken next time. Function read_value (below) returns the element at position index of a vector. Using 6.2 as well, write code with as few conditional jumps as possible that brings into the cache, one at a time, elements located after the maximum size of the vector.",
+     "code": "I1. R1 <- memory location 1\nI2. R2 <- memory location 2\nI3. R3 <- memory location 3\nI4. R2 <- R2 + R3\nI5. R1 <- R1 + R2 + R3\n\nfunction read_value(index):\n    if (index < max_vector_size) then return vector[index]\n    else return NULL",
+     "answer": "Train the predictor with 7 in-bounds calls, then make the 8th call out of bounds; the predictor guesses 'in bounds' and the CPU speculatively executes vector[index] (the access happens before the condition is resolved, as in 6.1), loading that out-of-bounds byte into the cache. The index is computed without if statements:\nj = 0\nfor i = 1, 2, …:\n    index = i + (max_vector_size + j − i) * !(i & 7)\n    j = j + !(i & 7)\n    value = read_value(index)\nWhen i is a multiple of 8, !(i & 7) = 1 and index = max_vector_size + j (the next out-of-bounds element), otherwise index = i (in bounds; in practice use i mod size so it stays valid).",
+     "rubric": [
+      "2p: train the branch predictor with in-bounds indices (7 times)",
+      "2p: then an out-of-bounds index is speculatively read into the cache",
+      "2p: index chosen with arithmetic/logic, no conditional jumps"
+     ],
+     "refs": [
+      "c8 s22",
+      "c8 s24"
+     ]
+    },
+    {
+     "id": "6d",
+     "points": 6,
+     "q": "Using 6.1–6.3, explain how in principle we can extract from the cache the information located after the maximum size of the vector.",
+     "answer": "The speculatively read secret byte v = vector[index] must leave a trace: in the same speculative window execute buffer[v * 512] (any stride much larger than the 64-byte block, so each value has its own cache line). This loads the line of buffer[v*512] into the cache even though the result is later discarded. Then, with the timing method of 6.2, time reading buffer[k*512] for k = 0…255: the one that is fast (cache hit), say k = 5, reveals that the byte beyond the end of the vector was 5. Repeat for the next indices. This is a simplified Spectre attack (https://spectreattack.com/spectre.pdf).",
+     "rubric": [
+      "2p: use the secret byte as an index: buffer[v*stride], stride > 64 bytes",
+      "2p: time accesses to all 256 candidate lines, the fast one gives v",
+      "2p: recognizes speculative execution + cache side channel (Spectre)"
+     ],
+     "refs": [
+      "c8 s24",
+      "c9 s20"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,469 @@
+{
+ "id": "past-2021",
+ "kind": "past",
+ "date": "2022-01",
+ "title": "Final exam 2021-22 (online question pool)",
+ "focus": "The real 2021-22 final, translated from Romanian. It was an online quiz: each question was drawn at random from a pool of variants, and we show the first variant of each. The pool has no answer key or points, so the answers are ours and the points and time were assigned by us.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Lecture 0x00: the fastest computer",
+   "points": 4,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 4,
+     "q": "According to Lecture 0x00, which was the most powerful computing system in 2020? Options: (a) Fugaku; (b) CERN; (c) NASA; (d) Lawrence Livermore Laboratory; (e) Zuchongchi; (f) another one.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 6 variants. This is the first variant.",
+     "answer": "(a) Fugaku, the Japanese supercomputer (RIKEN, ARM A64FX processors) that topped the TOP500 list in 2020.",
+     "rubric": [
+      "4p: Fugaku"
+     ],
+     "refs": [
+      "c0 s15"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Lecture 0x01: personalities",
+   "points": 4,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 4,
+     "q": "Who created the Pascaline calculating machine? Options: (a) Blaise Pascal; (b) Gottfried Wilhelm von Leibniz; (c) George Boole; (d) Charles Babbage; (e) Ada Lovelace; (f) Konrad Zuse; (g) Alan Turing; (h) John von Neumann; (i) Claude Shannon; (j) someone else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 18 variants. This is the first variant.",
+     "answer": "(a) Blaise Pascal: the Pascaline (1642) was a mechanical calculator able to add and subtract.",
+     "rubric": [
+      "4p: Blaise Pascal"
+     ],
+     "refs": [
+      "c1 s4"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Binary addition (4-bit unsigned registers)",
+   "points": 4,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 4,
+     "q": "A computer has 2 registers of 4 bits each: eax and ebx. eax holds 0x7 and ebx holds 0xA. The result of eax <- eax + ebx, in decimal, is (the numbers are natural): Options: (a) 1; (b) 17; (c) 7; (d) 10; (e) 2; (f) 3; (g) 4; (h) 5; (i) 16; (j) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 15 variants. This is the first variant.",
+     "answer": "(a) 1. 7 + 10 = 17 = 1 0001 in binary, which needs 5 bits; the register keeps only the low 4 bits 0001 = 1 (the carry is lost, unsigned overflow: 17 mod 16 = 1).",
+     "rubric": [
+      "2p: 7 + 10 = 17 does not fit in 4 bits",
+      "2p: result 1 (17 mod 16)"
+     ],
+     "refs": [
+      "c1 s45",
+      "c1 s47"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Signed addition with overflow (8 bits)",
+   "points": 4,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 4,
+     "q": "A computer has 2 registers of 8 bits each: eax and ebx. eax holds 0xD9 and ebx holds 0x5C. The result of eax <- eax + ebx, in decimal, is (the numbers are integers, two's complement): Options: (a) 53; (b) 92; (c) 76; (d) 50; (e) 51; (f) -39; (g) -51; (h) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 10 variants. This is the first variant.",
+     "answer": "(a) 53. 0xD9 = 217 - 256 = -39, 0x5C = 92; -39 + 92 = 53 (= 0x35: 0xD9 + 0x5C = 0x135, keep 8 bits). Different signs, so no signed overflow.",
+     "rubric": [
+      "1p: 0xD9 = -39",
+      "1p: 0x5C = 92",
+      "2p: 53"
+     ],
+     "refs": [
+      "c1 s39",
+      "c1 s45"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Bitwise logic operations",
+   "points": 4,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 4,
+     "q": "A computer has 2 registers of 32 bits each: eax and ebx. eax holds 0xFEED and ebx holds 0xBEEF. The result of eax <- eax AND ebx, in decimal, is: Options: (a) 48877; (b) 65261; (c) 48879; (d) 65263; (e) 16386; (f) 16636; (g) 32532; (h) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 15 variants. This is the first variant.",
+     "answer": "(a) 48877. Bitwise per hex digit: F&B = B, E&E = E, E&E = E, D&F = D → 0xBEED = 11·4096 + 14·256 + 14·16 + 13 = 48877.",
+     "rubric": [
+      "2p: 0xFEED AND 0xBEEF = 0xBEED",
+      "2p: 48877"
+     ],
+     "refs": [
+      "c3 s21",
+      "c1 s29"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Binary addition and multiplication",
+   "points": 4,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 4,
+     "q": "The result of (1111 + 1010) × (1001 + 1110), considering natural numbers, in binary is: Options: (a) 1000111111; (b) 1111110001; (c) 1110111001; (d) 1110111100; (e) 1001111011; (f) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 10 variants. This is the first variant.",
+     "answer": "(a) 1000111111. 1111 + 1010 = 15 + 10 = 25 = 11001; 1001 + 1110 = 9 + 14 = 23 = 10111; 25 × 23 = 575 = 1000111111.",
+     "rubric": [
+      "1p: 25",
+      "1p: 23",
+      "2p: 575 = 1000111111"
+     ],
+     "refs": [
+      "c5 s18",
+      "c1 s28"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Entropy",
+   "points": 4,
+   "parts": [
+    {
+     "id": "7a",
+     "points": 4,
+     "q": "The entropy of events with probabilities [1/2, 1/8, 1/8, 1/8, 1/8] is: Options: (a) 2; (b) 1; (c) 0; (d) 2.25; (e) 2.75; (f) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 10 variants. This is the first variant.",
+     "answer": "(a) 2 bits. H = -Σ p log2 p = 1/2·1 + 4·(1/8·3) = 0.5 + 1.5 = 2.",
+     "rubric": [
+      "1p: formula H = -Σ p log2 p",
+      "3p: 2 bits"
+     ],
+     "refs": [
+      "c2 s16",
+      "c2 s21"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Simplifying logic expressions",
+   "points": 4,
+   "parts": [
+    {
+     "id": "8a",
+     "points": 4,
+     "q": "Simplify the expression (x + y)·(x + z) + (y + !z): Options: (a) x + y + !z; (b) x·z + y·!z; (c) (x·y)·(x + z) + (y + !z); (d) x·y; (e) x + y + z; (f) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 15 variants. This is the first variant.",
+     "answer": "(a) x + y + !z. (x + y)(x + z) = x + yz (distributivity). Then x + yz + y + !z = x + y + !z (yz is absorbed by y).",
+     "rubric": [
+      "2p: (x + y)(x + z) = x + yz",
+      "2p: x + y + !z"
+     ],
+     "refs": [
+      "c3 s36"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "IEEE 754 decoding",
+   "points": 4,
+   "parts": [
+    {
+     "id": "9a",
+     "points": 4,
+     "q": "The FP (IEEE 754 single precision) number with hex representation 0xc4a42a00 has the decimal value: Options: (a) -1313.3125; (b) 1313.3125; (c) 816.125; (d) -816.125; (e) 15872.0; (f) -15872.0; (g) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 14 variants. This is the first variant.",
+     "answer": "(a) -1313.3125. 0xC4A42A00 = 1 10001001 01001000010101000000000: sign 1 (negative), exponent 137 - 127 = 10, mantissa 1.01001000010101b; × 2^10 = 10100100001.0101b = 1024 + 256 + 32 + 1 + 0.25 + 0.0625 = 1313.3125.",
+     "rubric": [
+      "1p: sign negative",
+      "1p: exponent 137 - 127 = 10",
+      "2p: -1313.3125"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Data hazards",
+   "points": 4,
+   "parts": [
+    {
+     "id": "10a",
+     "points": 4,
+     "q": "Given the two instructions %ebx <- %edx + %ecx, %ebx <- %eax + %edx, what kind of hazard appears? Options: (a) RAW; (b) WAW; (c) RAR; (d) WAR; (e) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 6 variants. This is the first variant.",
+     "answer": "(b) WAW (Write After Write, output dependence): both instructions write %ebx; the second must not finish before the first. No register written by the first is read by the second, so it is not RAW.",
+     "rubric": [
+      "4p: WAW (both write %ebx)"
+     ],
+     "refs": [
+      "c8 s8"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Memory hierarchy",
+   "points": 4,
+   "parts": [
+    {
+     "id": "11a",
+     "points": 4,
+     "q": "A computer has the memory hierarchy L1 -> L2 -> L3 -> RAM. Which of the following statements is correct? Options: (a) the access time increases as we go down the hierarchy (from L1 to RAM); (b) the miss rate increases as we go down the hierarchy (from L1 to RAM); (c) the miss rate of L1 is the smallest; (d) the miss rate of RAM is 100%; (e) the access time of RAM is the smallest; (f) the access time of L2 is smaller than that of L1; (g) none.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 8 variants. This is the first variant.",
+     "answer": "(a) The access time increases from L1 to RAM: L1 is the fastest (≈1 ns in the lecture example), then L2, L3, and RAM is the slowest (≈50 ns). RAM's miss rate is 0% (everything is there), not 100%, and L2 is slower than L1.",
+     "rubric": [
+      "4p: access time increases from L1 to RAM"
+     ],
+     "refs": [
+      "c9 s20",
+      "c9 s17"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Parallelism (Amdahl)",
+   "points": 4,
+   "parts": [
+    {
+     "id": "12a",
+     "points": 4,
+     "q": "A program can be parallelized in proportion of 50%. How many processors do we need to get a performance speed-up of at least 2 times? Options: (a) 1; (b) 2; (c) 3; (d) 4; (e) 5; (f) 6; (g) not possible.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 10 variants. This is the first variant.",
+     "answer": "(g) Not possible. Amdahl: S = 1 / (0.5 + 0.5/s) < 1/0.5 = 2 for every finite s; the speed-up only approaches 2 as s → ∞.",
+     "rubric": [
+      "2p: Amdahl formula with p = 0.5",
+      "2p: limit 2 is never reached, not possible"
+     ],
+     "refs": [
+      "c9 s16"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "CISC vs RISC",
+   "points": 4,
+   "parts": [
+    {
+     "id": "13a",
+     "points": 4,
+     "q": "What is true about the CISC instruction set (compared with the RISC instruction set)? Options: (a) it is an instruction set introduced recently in computer architectures; (b) the hardware of the computer is simple, the software is complicated; (c) it has variable-length instructions; (d) the only operations possible are register-register; (e) it supports few addressing modes; (f) the source code written is longer (in number of instructions) than RISC source code; (g) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 8 variants. This is the first variant.",
+     "answer": "(c) It has variable-length instructions (e.g. x86, 1 to 15 bytes). The other statements describe RISC (simple hardware, register-register operations, few addressing modes, longer code) or are false (CISC is the older approach).",
+     "rubric": [
+      "4p: variable-length instructions"
+     ],
+     "refs": [
+      "c10 s30",
+      "c10 s31"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "New processors (2021)",
+   "points": 4,
+   "parts": [
+    {
+     "id": "14a",
+     "points": 4,
+     "q": "In 2021, Intel introduced the 12th generation of its processors. The i9-12900K processor has a number of cores equal to Options: (a) 16; (b) 2; (c) 4; (d) 8; (e) 12; (f) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 11 variants. This is the first variant.",
+     "answer": "(a) 16 cores: 8 performance cores (P-cores) + 8 efficiency cores (E-cores), 24 threads (Alder Lake hybrid architecture).",
+     "rubric": [
+      "4p: 16 (8 P + 8 E)"
+     ],
+     "refs": [
+      "c9 s6"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Detecting overflow without flags",
+   "points": 4,
+   "parts": [
+    {
+     "id": "15a",
+     "points": 4,
+     "q": "You have two 32-bit registers eax and ebx, holding natural (unsigned) numbers. If you perform eax <- eax + ebx, how can you tell that an overflow happened (no access to the overflow flag)? Which condition checks this? Options: (a) eax + ebx < eax; (b) eax < ebx; (c) ebx < eax; (d) 2*eax < ebx; (e) eax - ebx > eax; (f) none.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 9 variants. This is the first variant.",
+     "answer": "(a) eax + ebx < eax: unsigned addition modulo 2^32 wrapped around exactly when the (truncated) sum is smaller than one of the operands (equivalently smaller than ebx).",
+     "rubric": [
+      "2p: wrap-around modulo 2^32 makes the sum smaller",
+      "2p: condition eax + ebx < eax"
+     ],
+     "refs": [
+      "c1 s45",
+      "c1 s47"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Floating point arithmetic",
+   "points": 4,
+   "parts": [
+    {
+     "id": "16a",
+     "points": 4,
+     "q": "We have 4 IEEE FP variables a, b, c, d. We want to compute value1 = a + b + c and value2 = b + c + d. At compilation, the compiler notices that (b + c) is repeated and replaces the code with: temp = b + c, value1 = a + temp, value2 = temp + d. What can you say about value1 and value2? Options: (a) the new computation is much slower; (b) it is not guaranteed that the optimized version computes the same values; (c) it is guaranteed that the optimized version computes the same values; (d) the optimized version (by number of operations) also uses less memory (or fewer registers); (e) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 11 variants. This is the first variant.",
+     "answer": "(b) It is not guaranteed that the values are the same: floating-point addition is not associative because every operation rounds. a + b + c means (a + b) + c, while the new code computes a + (b + c), which can round differently (e.g. a = 1e20, b = -1e20, c = 1: (a + b) + c = 1 but a + (b + c) = 0). That is why compilers do not do this without -ffast-math.",
+     "rubric": [
+      "2p: not guaranteed to be the same",
+      "2p: reason: FP addition is not associative (rounding), order changed"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Flags and conditional jumps",
+   "points": 4,
+   "parts": [
+    {
+     "id": "17a",
+     "points": 4,
+     "q": "A computer has the flags: Sign Flag (SF, result negative), Zero Flag (ZF, result zero), Overflow Flag (OF, signed overflow) and the unsigned overflow flag, also called Carry Flag (CF). Consider the instruction \"jg label\" (signed greater). How can we write its jump condition using these flags? Options: (a) not(SF XOR OF) AND not(ZF); (b) not(SF XOR OF); (c) SF XOR OF; (d) (SF XOR OF) OR ZF; (e) not(CF) AND not(ZF); (f) CF OR ZF; (g) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 6 variants. This is the first variant.",
+     "answer": "(a) not(SF XOR OF) AND not(ZF). After cmp (a - b), the signed result is non-negative when SF = OF (the sign is correct when there is no overflow, flipped when there is), and \"greater\" also needs the result to be non-zero (ZF = 0). (jge is not(SF XOR OF); ja for unsigned is not(CF) AND not(ZF).)",
+     "rubric": [
+      "2p: SF = OF means signed a ≥ b",
+      "2p: and ZF = 0 for strictly greater"
+     ],
+     "refs": [
+      "c7 s20"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "title": "x86 instructions",
+   "points": 4,
+   "parts": [
+    {
+     "id": "18a",
+     "points": 4,
+     "q": "In the x86 architecture, what is the name of the instruction that counts how many \"1\" bits are in the binary representation of the number in register eax? Options: (a) popcnt; (b) lzcnt; (c) lea; (d) mov; (e) something else.",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 6 variants. This is the first variant.",
+     "answer": "(a) popcnt (population count). lzcnt counts leading zeros, lea computes an address, mov copies.",
+     "rubric": [
+      "4p: popcnt"
+     ],
+     "refs": [
+      "c10 s36"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "title": "The 8 great ideas",
+   "points": 8,
+   "parts": [
+    {
+     "id": "19a",
+     "points": 8,
+     "q": "Choose one of the 8 great ideas in computer architecture according to Patterson & Hennessy and explain it briefly.",
+     "note": "Free-answer question in the real (online) exam.",
+     "answer": "Any one, with a correct short explanation. The 8 ideas: (1) design for Moore's Law (plan for the resources available when the product ships, transistor counts double every ~2 years); (2) use abstraction to simplify design (hide lower-level details: ISA, high-level languages); (3) make the common case fast (optimize what happens most often, cf. Amdahl); (4) performance via parallelism (do several operations at once: multi-core, SIMD); (5) performance via pipelining (overlap the stages of consecutive instructions); (6) performance via prediction (guess and start working, e.g. branch prediction, recover if wrong); (7) hierarchy of memories (small fast expensive memory near the CPU, larger slower cheaper further away: registers, caches, RAM, disk); (8) dependability via redundancy (spare/duplicate components to tolerate failures, e.g. RAID, ECC). Example: pipelining splits instruction execution into stages (fetch, decode, execute, memory, write-back) so that while one instruction executes the next is being decoded and another fetched, raising throughput.",
+     "rubric": [
+      "3p: names one of the 8 great ideas correctly",
+      "4p: correct explanation of what it means",
+      "1p: concrete example"
+     ],
+     "refs": [
+      "c10 s49",
+      "c8 s5"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Tracing a disassembled program (lab)",
+   "points": 10,
+   "parts": [
+    {
+     "id": "20a",
+     "points": 10,
+     "q": "Consider the program in `code` (a 32-bit disassembly in Intel syntax, objdump style; f starts at 0x565561ad, x is at 0x56559008 and the format string \"%d\\n\" at 0x5655900c). The line with * will be replaced by: add eax,0x9. What will be printed on the screen? Options: (a) 0; (b) 1; (c) 2; (d) 3; (e) Segmentation Fault.",
+     "code": ".data\n<x>:\n00 00 00 00\n<formatPrintf>:\n00 0a 64 25\n.text\n<f>:\npush   ebp\nmov    ebp,esp\npush   0x565561e6\npush   0x565561f2\nmov    eax,0x565561c2\n********************\njmp    eax\nmov    eax,DWORD PTR [ebp+0x8]\ninc    eax\nmov    DWORD PTR [ebp+0x8],eax\npop    eax\npop    eax\npop    ebp\nret\n<main>:\npush   0x565561fe\ncall   0x565561ad <f>\npop    edx\nmov    DWORD PTR ds:0x56559008,0x0\njmp    0x5655620a <final>\nmov    DWORD PTR ds:0x56559008,0x1\njmp    0x5655620a <final>\nmov    DWORD PTR ds:0x56559008,0x2\njmp    0x5655620a <final>\nmov    DWORD PTR ds:0x56559008,0x3\njmp    0x5655620a <final>\npush   DWORD PTR ds:0x56559008\npush   0x5655900c\ncall   0xf7e1ede0 <printf>\npop    eax\npop    eax\nmov    eax,0x1\nxor    ebx,ebx\nint    0x80",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 5 variants. This is the first variant.",
+     "answer": "(a) 0.\nWork out the addresses from the instruction sizes (f starts at 0x...1ad): push ebp (1 B) 1ad; mov ebp,esp (2) 1ae; push imm32 (5) 1b0; push imm32 (5) 1b5; mov eax,imm32 (5) 1ba; add eax,imm8 (3) 1bf; jmp eax (2) 1c2; mov eax,[ebp+8] (3) 1c4; inc eax (1) 1c7; mov [ebp+8],eax (3) 1c8; pop eax 1cb; pop eax 1cc; pop ebp 1cd; ret 1ce. In main: push 1cf, call 1d4, pop edx 1d9, mov x,0 1da, jmp 1e4, mov x,1 1e6, jmp 1f0, mov x,2 1f2, jmp 1fc, mov x,3 1fe, jmp 208, final 20a. So the pushed constants 0x...1e6, 0x...1f2, 0x...1fe are the addresses of the instructions that set x to 1, 2, 3.\nStack inside f: [ebp+8] = 0x...1fe (argument), [ebp+4] = return address 0x...1d9, [ebp] = saved ebp, [ebp-4] = 0x...1e6, [ebp-8] = 0x...1f2.\neax = 0x565561c2 + 9 = 0x565561cb, so jmp eax lands on the first pop eax: both pops remove the two pushed constants, pop ebp restores ebp, ret returns normally to 0x...1d9: pop edx, x = 0, jump to final, printf prints 0.\n(For comparison: +0xa → pop eax, pop ebp, ret returns to the saved ebp value, a stack address → segmentation fault; +0xb → ret pops 0x...1e6 → prints 1; +0xc → ret pops 0x...1f2 → prints 2; +5 → inc/store path then normal return → 0.)",
+     "rubric": [
+      "3p: computes instruction addresses/sizes, jmp target 0x565561cb = first pop eax",
+      "3p: tracks the stack (two pushed addresses popped, return address intact)",
+      "2p: ret goes back to main after the call, x = 0",
+      "2p: prints 0"
+     ],
+     "refs": [
+      "c7 s34",
+      "c7 s20",
+      "c7 s27"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "title": "What does this compiled code do?",
+   "points": 10,
+   "parts": [
+    {
+     "id": "21a",
+     "points": 10,
+     "q": "What does the following code do, compiled with godbolt x86-64 gcc 11.2, flag -O3 (Intel syntax; the int argument is in edi, the result is returned in eax)? Options: (a) computes the minimum; (b) computes the maximum; (c) checks whether a given number is prime; (d) computes the sum of the elements of an array; (e) computes the product of the elements of an array; (f) computes the length of a string; (g) something else.",
+     "code": "func1(int):\n        cmp     edi, 1\n        jle     .L5\n        test    dil, 1\n        je      .L6\n        mov     ecx, 2\n        jmp     .L3\n.L4:\n        mov     eax, edi\n        cdq\n        idiv    ecx\n        test    edx, edx\n        je      .L1\n.L3:\n        add     ecx, 1\n        cmp     edi, ecx\n        jge     .L4\n.L5:\n        mov     edx, 1\n.L1:\n        mov     eax, edx\n        ret\n.L6:\n        xor     edx, edx\n        jmp     .L1",
+     "note": "Multiple-choice question in the real (online) exam; it was drawn at random from a pool of 4 variants. This is the first variant.",
+     "answer": "(c) It checks whether a given number is prime (trial division). Reading it: n = edi; if n ≤ 1 jump to .L5 and return 1; test dil,1 checks the parity: if n is even return 0 (.L6: xor edx,edx); otherwise loop with divisor ecx = 3, 4, 5, ... while ecx ≤ n: cdq + idiv ecx computes n / ecx with the remainder in edx; if the remainder is 0 return 0 (edx = 0), otherwise continue; if the loop ends return 1. The single int argument and the division/remainder test rule out min/max/sum/product/strlen.\n(Strictly, as compiled the loop runs up to and including ecx = n, so n % n = 0 makes it return 0 even for primes: the C source evidently had an off-by-one (i <= n instead of i < n); the intended answer is still the prime test.)",
+     "rubric": [
+      "2p: identifies argument edi and return value via edx→eax",
+      "2p: parity test returns 0 for even n",
+      "3p: loop with idiv and remainder test edx == 0 returns 0 (trial division)",
+      "3p: conclusion: primality test"
+     ],
+     "refs": [
+      "c7 s11",
+      "c7 s26"
+     ]
+    }
+   ]
+  }
+ ]
+}

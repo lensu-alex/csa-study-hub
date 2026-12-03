@@ -1,0 +1,481 @@
+{
+ "id": "past-2025-v3",
+ "kind": "past",
+ "date": "2026-01",
+ "title": "Final exam 2025-26, variant 3",
+ "focus": "The real 2025-26 final (variant 3), translated from Romanian, with the official answers. 6 questions: number bases, two's complement, short questions, branchless absolute value/min/max, a 16-bit float format, data hazards in loops.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases, unsigned 16-bit",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Fill in the table with the correct values. All numbers are natural (unsigned) numbers on 16 bits. In each row one representation is given; fill in the other three (1 point per correct cell). This part: row 1.",
+     "answer": "Row 1 (value 23808): octal = o056400, decimal = 23808, hexadecimal = 0x5D00. Method: from the binary digits: group by 3 bits for octal, by 4 bits for hex, sum of powers of 2 for decimal.",
+     "rubric": [
+      "1p: octal = o056400",
+      "1p: decimal = 23808",
+      "1p: hexadecimal = 0x5D00"
+     ],
+     "code": "row  binary                  octal     decimal  hexadecimal\n 1   b00000101110100000000   ?         ?        ?\n 2   ?                       o017036   ?        ?\n 3   ?                       ?         21770    ?\n 4   ?                       ?         ?        0x6712",
+     "refs": [
+      "c1 s29",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Row 2 of the table in subject 1: fill in the three missing representations.",
+     "answer": "Row 2 (value 7710): binary = b0001111000011110, decimal = 7710, hexadecimal = 0x1E1E. Method: each octal digit becomes 3 bits; regroup the bits by 4 for hex.",
+     "rubric": [
+      "1p: binary = b0001111000011110",
+      "1p: decimal = 7710",
+      "1p: hexadecimal = 0x1E1E"
+     ],
+     "refs": [
+      "c1 s29",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Row 3 of the table in subject 1: fill in the three missing representations.",
+     "answer": "Row 3 (value 21770): binary = b0101010100001010, octal = o052412, hexadecimal = 0x550A. Method: repeated division by 2 (or by 16) gives the binary/hex digits.",
+     "rubric": [
+      "1p: binary = b0101010100001010",
+      "1p: octal = o052412",
+      "1p: hexadecimal = 0x550A"
+     ],
+     "refs": [
+      "c1 s29",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Row 4 of the table in subject 1: fill in the three missing representations.",
+     "answer": "Row 4 (value 26386): binary = b0110011100010010, octal = o063422, decimal = 26386. Method: each hex digit becomes 4 bits; regroup by 3 for octal.",
+     "rubric": [
+      "1p: binary = b0110011100010010",
+      "1p: octal = o063422",
+      "1p: decimal = 26386"
+     ],
+     "refs": [
+      "c1 s29",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Same rules (natural numbers on 16 bits, stop the computation at 16 bits). Fill in the missing cells of the addition table (1 point per cell).",
+     "code": "a binary            a hex    b binary            b hex    a+b decimal  a+b binary          a+b hex\nb1011001101100      ?        b1100011001010      ?        ?            ?                   ?",
+     "answer": "a = 0x166C (5740), b = 0x18CA (6346). a+b = 12086. a+b binary = b0010111100110110, a+b hex = 0x2F36.",
+     "rubric": [
+      "1p: a hex = 0x166C",
+      "1p: b hex = 0x18CA",
+      "1p: a+b decimal = 12086",
+      "1p: a+b binary = b0010111100110110",
+      "1p: a+b hex = 0x2F36"
+     ],
+     "refs": [
+      "c1 s31",
+      "c1 s41"
+     ],
+     "note": "Official remark: answers that take overflow into account (e.g. the full product instead of the 16-bit truncation) were also accepted."
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Same rules (natural numbers on 16 bits, stop the computation at 16 bits). Fill in the missing cells of the multiplication table (1 point per cell).",
+     "code": "a binary            a hex    b binary            b hex    axb decimal  axb binary          axb hex\n?                   0x2B9C   ?                   0x3817   ?            ?                   ?",
+     "answer": "a = 0x2B9C = b0010101110011100 (11164), b = 0x3817 = b0011100000010111 (14359). Full product a x b = 160303876 = 0x98E0B04; stopping at 16 bits (keep the low 16 bits, i.e. mod 65536): 2820 = b0000101100000100 = 0x0B04.",
+     "rubric": [
+      "1p: a binary = b0010101110011100",
+      "1p: b binary = b0011100000010111",
+      "1p: a x b decimal = 2820 (16-bit)",
+      "1p: a x b binary = b0000101100000100",
+      "1p: a x b hex = 0x0B04"
+     ],
+     "refs": [
+      "c5 s19",
+      "c1 s31"
+     ],
+     "note": "Official remark: answers that take overflow into account (e.g. the full product instead of the 16-bit truncation) were also accepted."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement, 12-bit",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Fill in the table with the correct values. All numbers are signed integers on 12 bits (two's complement); 1 point per correct cell. This part: row 1.",
+     "answer": "Row 1: octal = o7436, decimal = -226, hexadecimal = 0xF1E. (Unsigned value 3870; since the top bit is 1, the signed value is u - 4096 = -226.)",
+     "rubric": [
+      "1p: octal = o7436",
+      "1p: decimal = -226",
+      "1p: hexadecimal = 0xF1E"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s37"
+     ],
+     "code": "row  binary          octal   decimal  hexadecimal\n 1   b111100011110   ?       ?        ?\n 2   ?               o1664   ?        ?"
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Row 2 of the same table (signed 12-bit integers): fill in the three missing cells.",
+     "answer": "Row 2: binary = b001110110100, decimal = 948, hexadecimal = 0x3B4. (Unsigned value 948; since the top bit is 0, the signed value is 948.)",
+     "rubric": [
+      "1p: binary = b001110110100",
+      "1p: decimal = 948",
+      "1p: hexadecimal = 0x3B4"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s37"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 4,
+     "q": "Fill in the missing cells for the two signed 12-bit integers a and b (1 point per cell). (In the original paper the given binary values are printed with 10 digits; read them as 10-bit two's complement values sign-extended to 12 bits.)",
+     "code": "a decimal  a binary        a hex   b decimal  b binary        b hex\n?          b1010110110     ?       -24        ?               ?",
+     "answer": "a decimal = -330; a hexadecimal = 0xEB6; b binary = b111111101000; b hexadecimal = 0xFE8. Check: a = -330, b = -24.",
+     "rubric": [
+      "1p: a decimal = -330",
+      "1p: a hexadecimal = 0xEB6",
+      "1p: b binary = b111111101000 (10-bit form b1111101000 as on the official sheet also accepted)",
+      "1p: b hexadecimal = 0xFE8"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s37"
+     ],
+     "note": "Official remark: answers that take overflow into account were also accepted; answers where octal/hex were computed on only 10 bits (1 instead of F, or 1 instead of 7 in the leading digit) were also accepted."
+    },
+    {
+     "id": "2d",
+     "points": 3,
+     "q": "Compute the product a x b of the two integers above: decimal, binary and hexadecimal (1 point per cell).",
+     "code": "product axb decimal   product axb binary   product axb hex\n?                     ?                    ?",
+     "answer": "a x b = (-330) x (-24) = 7920. It does not fit in 12 bits (range -2048..2047), so it is written on more bits: binary 1111011110000 (e.g. 0001111011110000 on 16 bits), hex 0x1EF0. Truncated to 12 bits it would be 0xEF0 = -272 (overflow).",
+     "rubric": [
+      "1p: decimal 7920",
+      "1p: binary 1111011110000 (any width with leading zeros; the 12-bit overflow answer also accepted)",
+      "1p: hex 0x1EF0 (0xEF0 if truncated, also accepted)"
+     ],
+     "refs": [
+      "c5 s19",
+      "c1 s45"
+     ],
+     "note": "Official remark: answers that take overflow into account were also accepted; answers where octal/hex were computed on only 10 bits (1 instead of F, or 1 instead of 7 in the leading digit) were also accepted."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 2,
+     "q": "In the 19th century a \"bit\" was an amount of money. If 8 such bits were worth 1 dollar, what is the value of one bit, in cents?",
+     "answer": "100 cents / 8 = 12.5 cents (hence \"two bits\" = a quarter dollar).",
+     "rubric": [
+      "2p: 12.5 cents"
+     ],
+     "refs": [
+      "c1 s16"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 2,
+     "q": "If a number x is written with k digits in the decimal system, how many digits do we need to represent x in base four?",
+     "answer": "x < 10^k, so at most ceil(log4(10^k)) = ceil(k log4 10) = ceil(k (log2 10)/2) ~ ceil(1.66 k) base-4 digits (e.g. k = 3: up to 5 digits).",
+     "rubric": [
+      "1p: uses logarithms: digits = ceil(log4 x) idea",
+      "1p: ceil(k log4 10) = ceil(k log2(10)/2)"
+     ],
+     "refs": [
+      "c1 s19",
+      "c1 s21"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 2,
+     "q": "A number a ends (on the far right, consecutively) with n1 zero bits in binary. A number b ends with n2 zero bits. Compute the product a x b. At least how many zero bits does this number end with?",
+     "answer": "a = a' 2^n1 and b = b' 2^n2, so a x b = a'b' 2^(n1+n2): at least n1 + n2 trailing zeros (exactly n1 + n2 if n1, n2 are the exact counts, since a'b' is odd; on a fixed width the result is truncated).",
+     "rubric": [
+      "2p: n1 + n2"
+     ],
+     "refs": [
+      "c5 s19",
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 2,
+     "q": "For two digital values A and B you need to compute A OR B, but your computer only knows arithmetic operations (+, -, x). How do you compute A OR B in this situation?",
+     "answer": "A OR B = A + B - A x B (for bits: A x B = A AND B; inclusion-exclusion; check 1 + 1 - 1 = 1).",
+     "rubric": [
+      "2p: A + B - A x B"
+     ],
+     "refs": [
+      "c1 s55",
+      "c3 s20"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 2,
+     "q": "You have 4 symbols A, B, C and D, each with probability 25%. What are the Huffman codes in this situation? What is the entropy?",
+     "answer": "All probabilities equal: Huffman gives a full balanced tree with 2-bit codes, e.g. A = 00, B = 01, C = 10, D = 11. Entropy H = -4 x 0.25 log2 0.25 = 2 bits (per symbol), equal to the code length, so the code is optimal.",
+     "rubric": [
+      "1p: 2-bit codes 00, 01, 10, 11",
+      "1p: H = 2 bits"
+     ],
+     "refs": [
+      "c2 s16",
+      "c2 s24"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 2,
+     "q": "We have a register EAX on n bits. We need a circular shift (rotate) operation, but only the ordinary shift is available. Write an arithmetic/logic sequence that performs a circular shift to the right by r positions, using ordinary shifts and arithmetic/logic operations (>>, <<, +, -, x, AND, OR and NOT).",
+     "answer": "(EAX >> r) OR (EAX << (n - r)), with logical (not arithmetic) right shift and the result kept on n bits: the low r bits that fall out on the right come back in at the top.",
+     "rubric": [
+      "1p: EAX >> r",
+      "1p: OR with EAX << (n - r)"
+     ],
+     "refs": [
+      "c1 s55",
+      "c5 s27"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 2,
+     "q": "Simplify as much as possible the logic expression A + B + AB.",
+     "answer": "AB is absorbed by A (A + AB = A): A + B.",
+     "rubric": [
+      "2p: A + B"
+     ],
+     "refs": [
+      "c3 s36"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 3,
+     "q": "Simplify as much as possible the logic expression (A + !B + !C)(A + !B + C)(A + B + !C).  (!X = NOT X)",
+     "answer": "(A + !B + !C)(A + !B + C) = A + !B (the C terms cancel: (X + !C)(X + C) = X). Then (A + !B)(A + B + !C) = A + !B(B + !C) = A + !B!C = A + !(B + C).",
+     "rubric": [
+      "1p: first two factors give A + !B",
+      "1p: distributing with the third factor",
+      "1p: A + !B!C = A + !(B + C)"
+     ],
+     "refs": [
+      "c3 s36",
+      "c3 s37"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Absolute value without branches",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 4,
+     "q": "For integers a on n bits (two's complement) consider the absolute value function |a| = a if a >= 0, -a if a < 0. Is the function correctly defined for all numbers a on n bits?",
+     "answer": "No. The range is -2^(n-1) ... 2^(n-1) - 1, so the smallest integer -2^(n-1) has an absolute value 2^(n-1) larger than the largest representable integer. For that number there is no result (computing -a gives back -2^(n-1) because of overflow, e.g. on 8 bits -(-128) = -128).",
+     "rubric": [
+      "1p: no",
+      "2p: the smallest number -2^(n-1) has no positive counterpart (asymmetric range)",
+      "1p: -a overflows and gives a back"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s45"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 4,
+     "q": "For integers a and b you already have the values a + b and |a - b|. Can you write max(a, b) and min(a, b) without \"if\"? (branchless min and max)",
+     "answer": "Yes: max(a, b) = (a + b + |a - b|) / 2 = (a + b + |a - b|) >> 1 and min(a, b) = (a + b - |a - b|) >> 1 (arithmetic shift). Check: if a >= b, a + b + (a - b) = 2a.",
+     "rubric": [
+      "2p: max = (a + b + |a - b|) >> 1",
+      "2p: min = (a + b - |a - b|) >> 1"
+     ],
+     "refs": [
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 8,
+     "q": "Write a sequence of arithmetic/logic instructions that computes the absolute value without \"if\". Write two variants: in one you may use multiplication, in the other not. Hint: for the variant without multiplication think about what happens with a XOR 11...11 and a XOR 00...00.",
+     "answer": "With multiplication: m = a >> (n - 1) with a logical shift gives the sign bit, 0 or 1. Then |a| = (1 - (m << 1)) x a: the factor is 1 for a >= 0 and 1 - 2 = -1 for a < 0.\nWithout multiplication: m = a >>arith (n - 1) (arithmetic shift copies the sign bit) is 00...00 for a >= 0 and 11...11 = -1 for a < 0. Then |a| = (a XOR m) - m, or equivalently |a| = (a + m) XOR m. For a < 0: a XOR 11...11 = NOT a, and NOT a - (-1) = NOT a + 1 = -a (two's complement negation); for a >= 0 nothing changes.",
+     "rubric": [
+      "1.5p: sign mask with logical shift (0/1)",
+      "2p: |a| = (1 - 2m) x a",
+      "1.5p: mask with arithmetic shift (0 / all ones)",
+      "3p: |a| = (a XOR m) - m or (a + m) XOR m, with explanation via NOT a + 1"
+     ],
+     "refs": [
+      "c1 s41",
+      "c1 s55"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "A 16-bit floating-point format (half precision)",
+   "points": 14,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 2,
+     "q": "You now work at the famous company OpemAI. You must decide the precision of float computations for the new AI systems, but you fell asleep in the CSA lecture on IEEE FP 754. In an inspired moment you choose to represent real numbers on 16 bits: 1 sign bit, 5 exponent bits and 10 mantissa bits. Answer the following questions about this representation.\nWhat is the base-10 value x of a number represented this way? Use IEEE FP 754 as an analogy, adapted to your situation.",
+     "answer": "x = (-1)^s x 1.MMMMMMMMMM (binary, 10 mantissa bits) x 2^(E - 15), where E is the 5-bit exponent field and the bias is 2^(5-1) - 1 = 15 (E = 0 and E = 31 reserved for zero/denormals and Inf/NaN, as in IEEE).",
+     "rubric": [
+      "1p: (-1)^s 1.M x 2^(E - bias)",
+      "1p: bias 15"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 6,
+     "q": "Represent in this system the values +1, -1, +2, -2 and 64.5. Give all answers in hexadecimal. What is the first natural number that cannot be represented in this system?",
+     "answer": "+1: 0 01111 0000000000 = 0x3C00; -1: 0xBC00; +2: 0 10000 0... = 0x4000; -2: 0xC000; 64.5 = 1000000.1 = 1.0000001 x 2^6: E = 21 = 10101, M = 0000001000: 0 10101 0000001000 = 0x5408. First natural number not representable: 2049 = 2^11 + 1 (needs 12 significant bits; with 1 + 10 bits every integer up to 2048 = 2^11 is exact, after that only even numbers).",
+     "rubric": [
+      "0.5p: +1 = 0x3C00",
+      "0.5p: -1 = 0xBC00",
+      "0.5p: +2 = 0x4000",
+      "0.5p: -2 = 0xC000",
+      "2p: 64.5 = 0x5408",
+      "2p: 2049"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s41"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 3,
+     "q": "You are given two numbers a and b represented in this system. What conditions must hold so that a + b can be represented exactly (without loss) in this system?",
+     "answer": "Write a = (-1)^sa Ma 2^(Ea - 15 - 10) and b = (-1)^sb Mb 2^(Eb - 15 - 10), with Ma, Mb natural numbers (11 bits, the hidden 1 included). Assume Ea >= Eb and let E = Ea - Eb: a + b = ((-1)^sa Ma 2^E + (-1)^sb Mb) 2^(Eb - 15 - 10). The integer in parentheses must fit in 11 significant bits: the distance between its leftmost and rightmost 1 bit must be at most 11 bits (at most 10 positions apart). Then the exponent of the result must be within the allowed range (normal numbers: 2^-14 ... 2^15; the official sheet writes [-15, 16]).",
+     "rubric": [
+      "1p: write both with integer significands and align exponents",
+      "1p: significand of the sum fits in 11 bits (span between highest and lowest 1 bit at most 11 bits)",
+      "1p: resulting exponent in range"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s41"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 3,
+     "q": "Same as 5.3 but for a x b.",
+     "answer": "a x b = (-1)^(sa XOR sb) Ma Mb 2^(Ea + Eb - 30 - 20), with Ma, Mb in [2^10, 2^11), so P = Ma Mb is in [2^20, 2^22). The product is exact only if P fits in 11 significant bits: if P < 2^21, P must end with at least 10 zero bits; if P >= 2^21, at least 11 zero bits (the official sheet writes 2^22 here, a typo). The exponent field of the product is Ea + Eb - 15 + c, with c = 0 or 1 depending on whether P >= 2^21 (normalization), and it must be in range (no overflow/underflow).",
+     "rubric": [
+      "1p: product of significands in [2^20, 2^22), signs XOR, exponents add",
+      "1p: P must have 10 (or 11) trailing zeros to fit in 11 bits",
+      "1p: exponent Ea + Eb - 15 + c within range"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s19"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Data hazards in loops",
+   "points": 18,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 4,
+     "q": "The following code sequences are loops in which there may be data hazards, within step i or between steps. For each situation identify the problems and propose solutions. You may use anything you want: auxiliary variables, copying arrays before the loops, splitting a loop into several. The goal is to improve pipeline efficiency.",
+     "code": "for i = 1, ..., 100:\n  L1: A[i] = B[2*i + 2]\n  L2: B[4*i + 1] = A[i]",
+     "answer": "Within step i: L2 reads A[i] just written by L1 (RAW). Fix: use the value directly, no need to wait for A[i]: A[i] = B[2i + 2]; B[4i + 1] = B[2i + 2] (both statements now only read B[2i+2], independent). Between steps there is no conflict: 2i + 2 is always even and 4i + 1 always odd, so the B elements written are never the ones read.",
+     "rubric": [
+      "1.5p: RAW on A[i] between L1 and L2",
+      "1.5p: fix: B[4i + 1] = B[2i + 2] (forward the value)",
+      "1p: no cross-iteration conflict: even vs odd indices"
+     ],
+     "refs": [
+      "c8 s8",
+      "c8 s9"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 6,
+     "q": "Same requirements for the loop:",
+     "code": "for i = 1, ..., 100:\n  L1: A[i] = A[i] + B[i]\n  L2: B[i + 1] = C[i] + D[i]",
+     "answer": "L2 at step i - 1 writes B[i], which L1 reads at step i: a loop-carried RAW dependence. Fix: split the loop and use an auxiliary array:\nB2[1] = B[1]\nfor i = 1..100: B2[i + 1] = C[i] + D[i]\nfor i = 1..100: A[i] = A[i] + B2[i]\n(B2 holds the new values of B; copy back or use B2 as the final B). Each loop now has fully independent iterations.",
+     "rubric": [
+      "2p: identifies L2 (step i-1) -> L1 (step i) RAW",
+      "3p: split into two loops with auxiliary array (B2[1] = B[1])",
+      "1p: final values of A and B correct"
+     ],
+     "refs": [
+      "c8 s8",
+      "c8 s15"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 8,
+     "q": "Same requirements for the loop:",
+     "code": "for i = 1, ..., 100:\n  L1: A[i] = A[i] * B[i]\n  L2: B[i] = A[i] + c\n  L3: A[i] = C[i] * c\n  L4: C[i] = D[i] * A[i]",
+     "answer": "Dependences: RAW (L1, L2) on A[i] and (L3, L4) on A[i]; WAR (L1, L2) on B[i], (L1, L3) and (L2, L3) on A[i], (L2, L4) / (L3, L4) on C[i]; WAW (L1, L3) on A[i].\nFix with copies: A2 = copy of A, B2 = copy of B, C2 = copy of C, then\nfor i = 1..100: B[i] = A2[i] * B2[i] + c; A[i] = C2[i] * c; C[i] = D[i] * C2[i] * c\n(each statement reads only copies, so the order no longer matters). Fully parallel version:\nfor i = 1..100: A2[i] = A[i] * B[i]; A3[i] = C[i] * c\nfor i = 1..100: B2[i] = A2[i] + c; C2[i] = D[i] * A3[i]\nThe final results are in A3 (A), B2 (B) and C2 (C).",
+     "rubric": [
+      "1.5p: RAW pairs (L1,L2), (L3,L4)",
+      "1.5p: WAR pairs",
+      "1p: WAW (L1,L3)",
+      "4p: correct rewrite with renaming/copies that gives the same final A, B, C"
+     ],
+     "refs": [
+      "c8 s8",
+      "c8 s15",
+      "c8 s16"
+     ]
+    }
+   ]
+  }
+ ]
+}

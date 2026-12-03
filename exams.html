@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSA Practice Exams</title>
+<link rel="stylesheet" href="assets/app.css?v=10">
+<script>try { var t = localStorage.getItem('csa.theme'); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}</script>
+<style>
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.ex-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.ex-card h3 { font-size: 19px; }
+.ex-card .focus { color: var(--muted); font-size: 14px; }
+.xchips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.ex-card .foot { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ex-card .att { font-size: 13px; color: var(--muted); }
+.ex-card .att a { margin-right: 6px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.panel.warn { background: var(--warn-soft); border-color: transparent; }
+.panel.bad { background: var(--bad-soft); border-color: transparent; color: var(--bad); }
+.panel pre, .xq pre, .yours { font: 13.5px/1.5 var(--mono); background: var(--surface-2); padding: 10px 12px; border-radius: 8px; overflow-x: auto; margin: 8px 0 0; white-space: pre-wrap; }
+.pred { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pred th, .pred td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pred th { font-weight: 600; color: var(--muted); font-size: 12.5px; }
+.pred td.c { text-align: center; white-space: nowrap; }
+.pred .hot { color: var(--accent); font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+
+.bar { position: sticky; top: 56px; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 -20px 24px; padding: 10px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bar .clock { font: 600 18px var(--mono); }
+.bar .clock.late { color: var(--bad); }
+.bar .grow { flex: 1; }
+.rules { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+.rules li { margin: 3px 0; }
+.subj { margin: 30px 0 10px; font-size: 20px; }
+.subj small { font: 13px var(--sans); color: var(--muted); font-weight: 400; }
+.xq { margin: 0 0 18px; padding-left: 14px; border-left: 3px solid var(--line); }
+.xq .qt { margin-bottom: 8px; }
+.xq .pts { font: 600 12.5px var(--mono); color: var(--muted); margin-right: 6px; }
+.xq .nb { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+.xq textarea { width: 100%; min-height: 88px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: 15px/1.5 var(--sans); color: var(--ink); resize: vertical; }
+.xq textarea:focus { border-color: var(--accent); outline: none; }
+
+.score-big { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.score-big b { font: 600 52px/1 var(--serif); }
+.score-big span { color: var(--muted); }
+.sbars { display: grid; gap: 8px; margin-top: 16px; }
+.sbar { display: grid; grid-template-columns: minmax(0, 1fr) 70px; gap: 10px; align-items: center; font-size: 14px; }
+.sbar .meter { grid-column: 1 / -1; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.xres .xq { border-left-color: var(--line); }
+.xres .xq.full { border-left-color: var(--good); }
+.xres .xq.partial { border-left-color: var(--warn); }
+.xres .xq.wrong, .xres .xq.blank { border-left-color: var(--bad); }
+.badge { display: inline-block; font: 600 12.5px var(--mono); padding: 2px 8px; border-radius: 6px; margin-right: 6px; }
+.badge.full { background: var(--good-soft); color: var(--good); }
+.badge.partial { background: var(--warn-soft); color: var(--warn); }
+.badge.wrong, .badge.blank { background: var(--bad-soft); color: var(--bad); }
+.fb { margin-top: 8px; }
+.xmiss { margin: 6px 0 0 18px; font-size: 14px; color: var(--muted); }
+details.model { margin-top: 8px; font-size: 14.5px; }
+details.model summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+details.model .ma { background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; margin-top: 6px; white-space: pre-wrap; }
+details.model ul { margin: 6px 0 0 18px; color: var(--muted); font-size: 13.5px; }
+.refs { font-size: 13px; margin-top: 6px; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 10px; }
+.spin { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: sp 1s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+@media (max-width: 760px) {
+  .nav { display: none; }
+  .bar { top: 56px; }
+  .score-big b { font-size: 42px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html#/" aria-label="CSA Study Hub, home">
+    <span class="brand-mark">0x</span>
+    <span class="brand-name">CSA <span>study hub</span></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="index.html#/">Lectures</a>
+    <a href="index.html#/quiz">Quizzes</a>
+    <a href="index.html#/cards">Flashcards</a>
+    <a href="index.html#/cheats">Cheat sheet</a>
+    <a href="#/" aria-current="page">Exams</a>
+  </nav>
+  <span class="search"></span>
+  <button id="theme" class="icon-btn" type="button" title="Switch between light and dark" aria-label="Switch between light and dark">◐</button>
+</header>
+
+<main id="app"><p class="boot">Loading…</p></main>
+
+<script>
+'use strict';
+const app = document.getElementById('app');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('csa.exam.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('csa.exam.' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+  del(k) { try { localStorage.removeItem('csa.exam.' + k); } catch (e) { /* private mode */ } },
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const pts = n => (Math.round(n * 2) / 2).toString().replace('.5', '½').replace(/^0½$/, '½');
+const fmt = n => Number.isInteger(n) ? String(n) : n.toFixed(1);
+const refLink = r => { const m = /^(c\d+)\s*s(\d+)$/.exec(r.trim()); return m ? `<a href="index.html#/doc/${m[1]}/${m[2]}" target="_blank">Lecture 0x${(+m[1].slice(1)).toString(16).toUpperCase().padStart(2, '0')}${m[1] === 'c3' ? '–0x04' : ''}, slide ${m[2]}</a>` : esc(r); };
+let timer = null, poll = null;
+
+document.getElementById('theme').onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('csa.theme', JSON.stringify(next)); } catch (e) { /* private mode */ }
+};
+
+async function api(path, body) {
+  const r = await fetch('api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText);
+  return r.json();
+}
+
+function offline() {
+  app.innerHTML = `<div class="page narrow"><div class="page-head"><h1>Practice exams</h1>
+    <p>The exams and the grader run on your laptop, so this page needs the local exam server.</p></div>
+    <div class="panel warn"><p><b>Start it from a terminal in the study-hub folder:</b></p>
+    <pre>python3 exams/server.py --open</pre>
+    <p style="margin-top:10px">Then use <a href="http://localhost:8643/exams.html">http://localhost:8643/exams.html</a>.
+    It works the same on the Mac and on Linux. Grading uses the <code>claude</code> command (Claude Code), with your own login.</p></div></div>`;
+}
+
+/* ---------- router ---------- */
+function route() {
+  clearInterval(timer); clearInterval(poll);
+  window.scrollTo(0, 0);
+  const p = location.hash.replace(/^#\/?/, '').split('/');
+  if (p[0] === 'take' && p[1]) return take(p[1]);
+  if (p[0] === 'result' && p[1] && p[2]) return result(p[1], p[2]);
+  home();
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+const PRED = [
+  // topic, 2022, 2023, 2024, 2025, how likely it looks (2022-2025 papers share one layout; 2-3 variants per year)
+  ['Number bases table: binary / octal / decimal / hex, a+b and a×b, unsigned 12–16 bits', 1, 1, 1, 1, 'certain'],
+  ['Two\'s complement table: signed 8–12 bits, conversions and a product', 1, 1, 1, 1, 'certain'],
+  ['Short questions: history and people, entropy, bit tricks, git, hazards, cache bits, Amdahl', 1, 1, 1, 1, 'certain'],
+  ['IEEE 754 single (or a small custom float format): encode, decode, range, precision', 1, 1, 0, 1, 'very likely'],
+  ['Circuits: full adder, MUX, Boolean expressions', 1, 0, 1, 0, 'likely'],
+  ['Number puzzles: negabinary, balanced binary, division or abs without the usual instruction', 0, 1, 1, 1, 'very likely'],
+  ['Algorithm + machine: branch-free code, overflow, operation counts', 1, 1, 1, 1, 'very likely'],
+  ['Memory and caches: hit/miss patterns, line size, cache-friendly loops, SIMD', 0, 1, 1, 1, 'very likely'],
+  ['Pipelining: data hazards, out-of-order execution, Spectre', 0, 1, 0, 1, 'likely'],
+  ['Performance: Amdahl\'s law, CPI, execution time', 1, 0, 0, 0, 'possible'],
+];
+
+async function home() {
+  let data;
+  try { data = await api('exams'); } catch (e) { return offline(); }
+  const card = e => {
+    const done = e.attempts.filter(a => a.status === 'graded');
+    const best = done.length ? Math.max(...done.map(a => a.score)) : null;
+    const draft = store.get('draft.' + e.id, null);
+    const att = e.attempts.slice(-4).map(a => `<a href="#/result/${e.id}/${a.attempt}">${a.status === 'graded' ? fmt(a.score) + '/' + a.total : a.status === 'error' ? 'error' : 'grading…'}</a>`).join('');
+    return `<article class="ex-card">
+      <h3>${esc(e.title)}</h3>
+      ${e.focus ? `<p class="focus">${md(e.focus)}</p>` : ''}
+      <div class="xchips">${e.subjects.map(s => `<span class="chip">${esc(s.title)} · ${s.points}</span>`).join('')}</div>
+      <div class="foot">
+        <a class="btn" href="#/take/${e.id}">${draft ? 'Continue' : 'Start'}</a>
+        <span class="att">${e.total} pts · ${e.minutes} min${e.partial ? ' · first pages only' : ''}${best != null ? ` · best <b>${fmt(best)}</b>` : ''}<br>${att}</span>
+      </div></article>`;
+  };
+  const practice = data.exams.filter(e => e.kind !== 'past'), past = data.exams.filter(e => e.kind === 'past');
+  app.innerHTML = `<div class="page">
+    <div class="page-head"><h1>Practice exams</h1>
+      <p>Written finals in the style of Cristian Rusu's papers: 100 points, 120 minutes, no calculator (materials on the desk are allowed).
+      Write your answers, press <b>Submit for grading</b>, and Claude grades every part against a model answer and rubric, then shows you the corrections.</p></div>
+    ${data.grader ? '' : `<div class="panel bad" style="margin-bottom:20px">The <code>claude</code> command was not found on this machine, so answers will be saved but not graded. Install Claude Code, log in, restart the server and press Regrade.</div>`}
+    <h2 class="sec">Practice papers <small>${practice.length}</small></h2>
+    <div class="ex-grid">${practice.map(card).join('')}</div>
+    ${past.length ? `<h2 class="sec">Real past papers, translated <small>${past.length}</small></h2><div class="ex-grid">${past.map(card).join('')}</div>` : ''}
+    <h2 class="sec">What comes up <small>from the 2022–2025 finals</small></h2>
+    <div class="panel table-wrap"><table class="pred">
+      <tr><th>Topic</th><th class="c">2022</th><th class="c">2023</th><th class="c">2024</th><th class="c">2025</th><th>Prediction</th></tr>
+      ${PRED.map(r => `<tr><td>${esc(r[0])}</td>${[1, 2, 3, 4].map(i => `<td class="c">${r[i] ? '●' : '·'}</td>`).join('')}<td class="${/certain|very likely/.test(r[5]) ? 'hot' : ''}">${r[5]}</td></tr>`).join('')}
+    </table><p class="hint" style="margin-top:10px">Since 2022 every paper has had the same first three questions (bases table, two's complement table, short questions: 52 of 100 points), then three problems that mix theory with assembly and performance. 2020 and 2021 were pools of many small questions.</p></div>
+  </div>`;
+}
+
+/* ---------- taking an exam ---------- */
+async function take(id) {
+  let ex;
+  try { ex = await api('exam/' + id); } catch (e) { return offline(); }
+  const key = 'draft.' + id;
+  const draft = store.get(key, null) || { answers: {}, started: Date.now() };
+  store.set(key, draft);
+  const parts = ex.subjects.flatMap(s => s.parts);
+  app.innerHTML = `<div class="page narrow">
+    <a class="back" href="#/">← All exams</a>
+    <div class="page-head"><h1>${esc(ex.title)}</h1>${ex.focus ? `<p>${md(ex.focus)}</p>` : ''}</div>
+    <div class="bar"><span class="clock" id="clock"></span><span class="hint" id="saved">Answers are saved as you type.</span><span class="grow"></span>
+      <button class="btn ghost" id="reset" type="button">Clear answers</button>
+      <button class="btn" id="submit" type="button">Submit for grading</button></div>
+    <ul class="rules">
+      <li>No notes and no electronic devices: answer from memory.</li>
+      <li>You have ${ex.minutes} minutes. Answer concisely and do not waste time on details that are not asked for.</li>
+      <li>Maximum ${ex.total} points${ex.partial ? ' (only the pages we have of this paper)' : ''}.</li>
+    </ul>
+    ${ex.subjects.map(s => `<h2 class="subj">${s.n}. ${esc(s.title)} <small>(${s.points} pts)</small></h2>
+      ${s.parts.map(p => `<div class="xq">
+        <div class="qt"><span class="pts">(${p.id.replace(/^\d+/, '')}) ${pts(p.points)} pts</span>${md(p.q)}</div>
+        ${p.code ? `<pre>${esc(p.code)}</pre>` : ''}
+        ${p.note ? `<p class="nb"><b>N.B.</b> ${md(p.note)}</p>` : ''}
+        <textarea data-id="${esc(p.id)}" spellcheck="false" aria-label="Answer ${esc(p.id)}">${esc(draft.answers[p.id] || '')}</textarea>
+      </div>`).join('')}`).join('')}
+    <p style="margin-top:28px"><button class="btn big" id="submit2" type="button">Submit for grading</button></p>
+  </div>`;
+  const grow = t => { t.style.height = 'auto'; t.style.height = Math.max(88, t.scrollHeight + 2) + 'px'; };
+  app.querySelectorAll('textarea').forEach(t => {
+    grow(t);
+    t.addEventListener('input', () => { draft.answers[t.dataset.id] = t.value; store.set(key, draft); grow(t); });
+  });
+  const clock = document.getElementById('clock');
+  const tick = () => {
+    const left = Math.round(ex.minutes * 60 - (Date.now() - draft.started) / 1000), a = Math.abs(left);
+    clock.textContent = (left < 0 ? 'Over by ' : '') + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0') + (left < 0 ? '' : ' left');
+    clock.classList.toggle('late', left < 5 * 60);
+  };
+  tick(); timer = setInterval(tick, 1000);
+  document.getElementById('reset').onclick = () => {
+    if (!confirm('Clear all your answers and restart the clock?')) return;
+    store.del(key); route();
+  };
+  const submit = async () => {
+    const empty = parts.filter(p => !(draft.answers[p.id] || '').trim()).length;
+    if (!confirm(empty ? `${empty} of ${parts.length} parts are empty. Submit anyway?` : 'Submit your answers for grading?')) return;
+    try {
+      const r = await api('submit', { exam: id, answers: draft.answers, elapsed: Math.round((Date.now() - draft.started) / 1000) });
+      store.del(key);
+      location.hash = `#/result/${r.exam}/${r.attempt}`;
+    } catch (e) { alert('Could not submit: ' + e.message + '\nYour answers are still saved here.'); }
+  };
+  document.getElementById('submit').onclick = submit;
+  document.getElementById('submit2').onclick = submit;
+}
+
+/* ---------- results ---------- */
+async function result(id, attempt) {
+  let r;
+  try { r = await api(`result/${id}/${attempt}`); } catch (e) { return offline(); }
+  const head = `<a class="back" href="#/">← All exams</a><div class="page-head"><h1>${esc(r.title)}</h1>
+    <p>Submitted ${esc((r.submitted || '').replace('T', ' at '))}${r.elapsed ? `, after ${Math.round(r.elapsed / 60)} min` : ''}.</p></div>`;
+  if (r.status === 'grading') {
+    app.innerHTML = `<div class="page narrow">${head}<div class="panel" style="display:flex;gap:14px;align-items:center">
+      <div class="spin"></div><div><b>Claude is grading your answers…</b><br><span class="hint">Usually 1–3 minutes${r.queue ? `; ${r.queue} other paper(s) ahead in the queue` : ''}. You can leave this page; the result is saved.</span></div></div></div>`;
+    poll = setInterval(async () => {
+      try { const n = await api(`result/${id}/${attempt}`); if (n.status !== 'grading') route(); } catch (e) { /* server restarting */ }
+    }, 3000);
+    return;
+  }
+  if (r.status === 'error') {
+    app.innerHTML = `<div class="page narrow">${head}<div class="panel bad"><b>Grading failed.</b> Your answers are saved.<pre>${esc(r.error)}</pre>
+      <p style="margin-top:10px"><button class="btn" id="rg" type="button">Regrade</button></p></div></div>`;
+    document.getElementById('rg').onclick = async () => { await api('regrade', { exam: id, attempt }); route(); };
+    return;
+  }
+  const ex = await api('exam/' + id);
+  const bySub = {};
+  r.parts.forEach(p => { (bySub[p.subject] = bySub[p.subject] || { got: 0, max: 0 }); bySub[p.subject].got += p.score; bySub[p.subject].max += p.points; });
+  const qById = {};
+  ex.subjects.forEach(s => s.parts.forEach(p => { qById[p.id] = p; }));
+  const pct = r.score / r.total;
+  app.innerHTML = `<div class="page narrow xres">${head}
+    <div class="panel">
+      <div class="score-big"><b>${fmt(r.score)}</b><span>/ ${r.total} points · ${Math.round(pct * 100)}%</span></div>
+      <p class="hint" style="margin-top:6px">The written verification is worth 35 of the 100 course points, so this would be about <b>${fmt(Math.round(pct * 35 * 2) / 2)}</b> / 35. You pass the course with 50 points overall.</p>
+      <div class="sbars">${ex.subjects.map(s => { const b = bySub[s.n] || { got: 0, max: s.points }; return `<div class="sbar"><span>${s.n}. ${esc(s.title)}</span><span style="text-align:right">${fmt(b.got)} / ${b.max}</span><div class="meter"><i style="width:${b.max ? b.got / b.max * 100 : 0}%"></i></div></div>`; }).join('')}</div>
+      ${r.overall ? `<p style="margin-top:16px">${md(r.overall)}</p>` : ''}
+      ${r.study && r.study.length ? `<p class="label">Revise</p><ul style="margin:4px 0 0 18px">${r.study.map(s => `<li>${md(s)}</li>`).join('')}</ul>` : ''}
+      <p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#/take/${id}">Try this exam again</a><button class="btn ghost" id="rg" type="button">Regrade</button></p>
+    </div>
+    ${ex.subjects.map(s => `<h2 class="subj">${s.n}. ${esc(s.title)} <small>(${fmt((bySub[s.n] || {}).got || 0)} / ${s.points})</small></h2>
+      ${r.parts.filter(p => p.subject === s.n).map(p => { const q = qById[p.id] || {}; return `<div class="xq ${p.verdict}">
+        <div class="qt"><span class="badge ${p.verdict}">${fmt(p.score)} / ${pts(p.points)}</span>${md(q.q || '')}</div>
+        ${q.code ? `<pre>${esc(q.code)}</pre>` : ''}
+        <p class="label">Your answer</p><div class="yours">${esc((r.answers[p.id] || '').trim() || '(empty)')}</div>
+        <p class="fb">${md(p.feedback)}</p>
+        ${p.missing && p.missing.length && p.verdict !== 'full' ? `<ul class="xmiss">${p.missing.map(m => `<li>${md(m)}</li>`).join('')}</ul>` : ''}
+        <details class="model"${p.verdict === 'full' ? '' : ' open'}><summary>Model answer</summary><div class="ma">${md(p.answer)}</div>
+          <ul>${p.rubric.map(x => `<li>${md(x)}</li>`).join('')}</ul></details>
+        ${p.refs && p.refs.length ? `<p class="refs">Slides: ${p.refs.map(refLink).join(' · ')}</p>` : ''}
+      </div>`; }).join('')}`).join('')}
+  </div>`;
+  document.getElementById('rg').onclick = async () => { if (confirm('Grade this attempt again?')) { await api('regrade', { exam: id, attempt }); route(); } };
+}
+
+route();
+</script>
+</body>
+</html>

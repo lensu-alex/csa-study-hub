@@ -1,0 +1,548 @@
+{
+ "id": "exam08",
+ "title": "Practice exam 8",
+ "focus": "Full-course paper in the 2025 layout: bases and two's complement tables, short questions, Hamming distance/repetition codes/bit tricks, IEEE 754 bit manipulation, and an x86 procedure call with stack trace and ELF sections.",
+ "minutes": 120,
+ "total": 100,
+ "subjects": [
+  {
+   "n": 1,
+   "title": "Number bases: natural numbers on 16 bits",
+   "points": 22,
+   "parts": [
+    {
+     "id": "1a",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1a: the octal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal   | decimal | hexadecimal |\n|--------|---------|---------|-------------|\n| ?      | o056511 | ?       | ?           |",
+     "answer": "binary = b0101110101001001; decimal = 23881; hexadecimal = 0x5D49. Each octal digit is 3 bits: 056511 -> 000101110101001001 (drop the two leading zeros to get 16 bits); regroup by 4 for hex.",
+     "rubric": [
+      "1p: binary = b0101110101001001",
+      "1p: decimal = 23881",
+      "1p: hexadecimal = 0x5D49"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1b",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1b: the decimal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | 29674   | ?           |",
+     "answer": "binary = b0111001111101010; octal = o071752; hexadecimal = 0x73EA. Repeated division by 2 (or by 16: 29674 = 0x73EA), then expand each hex digit into 4 bits; regroup by 3 for octal.",
+     "rubric": [
+      "1p: binary = b0111001111101010",
+      "1p: octal = o071752",
+      "1p: hexadecimal = 0x73EA"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1c",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1c: the hexadecimal value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | ?       | 0xA664      |",
+     "answer": "binary = b1010011001100100; octal = o123144; decimal = 42596. Each hex digit is 4 bits: 0xA664 -> 1010011001100100; regroup by 3 from the right for octal; decimal = 10*16^3 + 6*16^2 + 6*16^1 + 4*16^0 = 42596.",
+     "rubric": [
+      "1p: binary = b1010011001100100",
+      "1p: octal = o123144",
+      "1p: decimal = 42596"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1d",
+     "points": 3,
+     "q": "Natural numbers on 16 bits. Table row 1d: the binary value is given. Fill in the three missing cells (binary as 16 bits, octal with prefix o, hexadecimal with prefix 0x).",
+     "code": "| binary            | octal | decimal | hexadecimal |\n|-------------------|-------|---------|-------------|\n| b0100100011000101 | ?     | ?       | ?           |",
+     "answer": "octal = o044305; decimal = 18629; hexadecimal = 0x48C5. Group the 16 bits in 4s for hex (0100 1000 1100 0101) and in 3s from the right for octal; decimal = sum of the powers of 2.",
+     "rubric": [
+      "1p: octal = o044305",
+      "1p: decimal = 18629",
+      "1p: hexadecimal = 0x48C5"
+     ],
+     "refs": [
+      "c1 s28",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1e",
+     "points": 5,
+     "q": "Natural numbers on 16 bits; stop the computation at 16 bits. a and b are given in binary. Fill in a and b in hexadecimal and the sum a+b in decimal, binary and hexadecimal.",
+     "code": "| a binary          | a hex | b binary          | b hex | a+b decimal | a+b binary | a+b hex |\n|-------------------|-------|-------------------|-------|-------------|------------|---------|\n| b1011100010000010 | ?     | b0010000100100111 | ?     | ?           | ?          | ?       |",
+     "answer": "a hex = 0xB882; b hex = 0x2127; a+b decimal = 55721; a+b binary = b1101100110101001; a+b hex = 0xD9A9. a = 47234, b = 8487, a + b = 55721 (fits in 16 bits, no carry out).",
+     "rubric": [
+      "1p: a hex = 0xB882",
+      "1p: b hex = 0x2127",
+      "1p: a+b decimal = 55721",
+      "1p: a+b binary = b1101100110101001",
+      "1p: a+b hex = 0xD9A9"
+     ],
+     "refs": [
+      "c1 s40",
+      "c1 s31"
+     ]
+    },
+    {
+     "id": "1f",
+     "points": 5,
+     "q": "Natural numbers on 16 bits; stop the computation at 16 bits (keep the low 16 bits of the product). a and b are given in hexadecimal. Fill in a and b in binary and the product a x b in decimal, binary and hexadecimal.",
+     "code": "| a binary | a hex  | b binary | b hex  | axb decimal | axb binary | axb hex |\n|----------|--------|----------|--------|-------------|------------|---------|\n| ?        | 0x71B1 | ?        | 0x0C2B | ?           | ?          | ?       |",
+     "answer": "a binary = b0111000110110001; b binary = b0000110000101011; axb decimal = 25787; axb binary = b0110010010111011; axb hex = 0x64BB. Working: a = 29105, b = 3115, a x b = 90662075 = 0x56764BB; this needs 27 bits, so keeping only the low 16 bits gives 90662075 mod 65536 = 25787 = 0x64BB. Answers giving the full product with a note on the overflow are also accepted.",
+     "rubric": [
+      "1p: a binary = b0111000110110001",
+      "1p: b binary = b0000110000101011",
+      "1p: axb decimal = 25787",
+      "1p: axb binary = b0110010010111011",
+      "1p: axb hex = 0x64BB"
+     ],
+     "refs": [
+      "c5 s19",
+      "c5 s22"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two's complement integers on 12 bits",
+   "points": 13,
+   "parts": [
+    {
+     "id": "2a",
+     "points": 3,
+     "q": "Integers on 12 bits in two's complement. Table row 2a: the hexadecimal value is given. Fill in the three missing cells (binary 12 bits, octal 4 digits, hexadecimal 3 digits, all as the 12-bit two's complement pattern).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | ?       | 0xF94       |",
+     "answer": "binary = b111110010100; octal = o7624; decimal = -108. MSB = 1, so the number is negative: unsigned value 3988 - 4096 = -108. (Or: invert the bits and add 1 to get |v| = 108 = 000001101100.) Octal = groups of 3 bits (4 digits), hex = groups of 4 bits (3 digits) of the 12-bit pattern.",
+     "rubric": [
+      "1p: binary = b111110010100",
+      "1p: octal = o7624",
+      "1p: decimal = -108"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2b",
+     "points": 3,
+     "q": "Integers on 12 bits in two's complement. Table row 2b: the decimal value is given. Fill in the three missing cells (binary 12 bits, octal 4 digits, hexadecimal 3 digits, all as the 12-bit two's complement pattern).",
+     "code": "| binary | octal | decimal | hexadecimal |\n|--------|-------|---------|-------------|\n| ?      | ?     | 826     | ?           |",
+     "answer": "binary = b001100111010; octal = o1472; hexadecimal = 0x33A. MSB = 0, so the number is non-negative and reads like a natural number: 826. Octal = groups of 3 bits (4 digits), hex = groups of 4 bits (3 digits) of the 12-bit pattern.",
+     "rubric": [
+      "1p: binary = b001100111010",
+      "1p: octal = o1472",
+      "1p: hexadecimal = 0x33A"
+     ],
+     "refs": [
+      "c1 s36",
+      "c1 s38",
+      "c1 s39"
+     ]
+    },
+    {
+     "id": "2c",
+     "points": 7,
+     "q": "Integers on 12 bits in two's complement. a is given in binary and b in decimal. Fill in the missing cells for a and b, then the product a x b in decimal and as a 24-bit two's complement pattern (binary and hexadecimal), since the product of two 12-bit numbers can need 24 bits.",
+     "code": "| a decimal | a binary      | a hex | b decimal | b binary | b hex |\n|-----------|---------------|-------|-----------|----------|-------|\n| ?         | b111000110100 | ?     | 27        | ?        | ?     |\n\n| axb decimal | axb binary (24 bits) | axb hex (24 bits) |\n|-------------|----------------------|-------------------|\n| ?           | ?                    | ?                 |",
+     "answer": "a decimal = -460; a hex = 0xE34; b binary = b000000011011; b hex = 0x01B; axb decimal = -12420; axb binary = b111111111100111101111100; axb hex = 0xFFCF7C. Working: a = b111000110100 has MSB 1, so a = 3636 - 4096 = -460; -460 x 27 = -12420. The product of two 12-bit numbers needs up to 24 bits; -12420 is negative, so its 24-bit pattern is 2^24 - 12420 = 16764796 = 0xFFCF7C. (Only the low 12 bits would be 0xF7C = b111101111100; answers that stop at 12 bits and say so are also accepted.)",
+     "rubric": [
+      "1p: a decimal = -460",
+      "1p: a hex = 0xE34",
+      "1p: b binary = b000000011011",
+      "1p: b hex = 0x01B",
+      "1p: axb decimal = -12420",
+      "1p: axb binary (24 bits) = b111111111100111101111100",
+      "1p: axb hex (24 bits) = 0xFFCF7C"
+     ],
+     "refs": [
+      "c1 s36",
+      "c5 s23",
+      "c5 s25"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Short questions",
+   "points": 17,
+   "parts": [
+    {
+     "id": "3a",
+     "points": 2,
+     "q": "Who built the Z3 (1941), the first working programmable, fully automatic computer, which already used binary floating-point numbers?",
+     "answer": "Konrad Zuse.",
+     "rubric": [
+      "2p: Konrad Zuse"
+     ],
+     "refs": [
+      "c1 s9"
+     ]
+    },
+    {
+     "id": "3b",
+     "points": 2,
+     "q": "Your processor has no multiplication instruction. Write x * 10 using only shifts and additions, and justify it.",
+     "answer": "x * 10 = x * 8 + x * 2 = (x << 3) + (x << 1), because a left shift by k multiplies by 2^k (as long as nothing overflows). This is exactly the shift-and-add idea of binary multiplication: 10 = 1010 (binary) has 1s at positions 3 and 1.",
+     "rubric": [
+      "1p: (x << 3) + (x << 1)",
+      "1p: justification: shift by k = multiply by 2^k, 10 = 8 + 2"
+     ],
+     "refs": [
+      "c5 s20",
+      "c5 s27"
+     ]
+    },
+    {
+     "id": "3c",
+     "points": 2,
+     "q": "A direct-mapped cache of 8 KB has 16-byte lines; addresses are 32 bits. How many bits are used for offset, index and tag?",
+     "answer": "offset = log2 16 = 4 bits; lines = 8192 / 16 = 512, index = 9 bits; tag = 32 - 9 - 4 = 19 bits.",
+     "rubric": [
+      "0.5p: offset 4",
+      "1p: index 9 (512 lines)",
+      "0.5p: tag 19"
+     ],
+     "refs": [
+      "c9 s39"
+     ]
+    },
+    {
+     "id": "3d",
+     "points": 2,
+     "q": "Why do conditional jumps (e.g. `jne`) cause problems in a pipeline, and what technique do modern processors use against it?",
+     "answer": "Control hazard: the next instruction to fetch depends on the result of the comparison, which is known only some stages later, so the pipeline would have to stall (or fetch the wrong instructions). Processors use branch prediction (static: always/never taken, or dynamic with history of what the branch did before) and speculative execution; on a misprediction the wrongly fetched instructions are flushed.",
+     "rubric": [
+      "1p: control hazard: next instruction unknown until the branch is resolved",
+      "1p: branch prediction (+ speculation, flush on misprediction)"
+     ],
+     "refs": [
+      "c8 s19",
+      "c8 s21",
+      "c8 s22"
+     ]
+    },
+    {
+     "id": "3e",
+     "points": 2,
+     "q": "How many bytes of a legacy boot sector are available for the bootloader's code and data, and which bytes are at offsets 510 and 511? In which CPU mode does the bootloader start?",
+     "answer": "The sector has 512 bytes; the last 2 hold the signature, so 510 bytes are left for code and data. Offset 510 = 0x55, offset 511 = 0xAA (read as the little-endian 16-bit word 0xAA55). The CPU starts in 16-bit real mode.",
+     "rubric": [
+      "0.5p: 510 bytes",
+      "1p: 0x55 at 510, 0xAA at 511 (0xAA55)",
+      "0.5p: 16-bit real mode"
+     ],
+     "refs": [
+      "c12 s5",
+      "c12 s6"
+     ]
+    },
+    {
+     "id": "3f",
+     "points": 2,
+     "q": "Give the Huffman code lengths and the average code length for four symbols with probabilities 0.4, 0.3, 0.2, 0.1.",
+     "answer": "Merges: 0.1 + 0.2 = 0.3; 0.3 + 0.3 = 0.6; 0.4 + 0.6 = 1. Lengths: 0.4 -> 1 bit, 0.3 -> 2 bits, 0.2 -> 3 bits, 0.1 -> 3 bits (e.g. 0, 10, 110, 111). Average = 0.4*1 + 0.3*2 + 0.2*3 + 0.1*3 = 1.9 bits/symbol (entropy is 1.846 bits).",
+     "rubric": [
+      "1p: lengths 1, 2, 3, 3",
+      "1p: average 1.9"
+     ],
+     "refs": [
+      "c2 s24",
+      "c2 s28"
+     ]
+    },
+    {
+     "id": "3g",
+     "points": 2,
+     "q": "After `movl $5, %eax` and `cmpl $7, %eax`, what are ZF, SF, CF, OF? Which of `jl` (signed) and `jb` (unsigned) jump?",
+     "answer": "cmpl $7, %eax computes %eax - 7 = 5 - 7 = -2 = 0xFFFFFFFE (not stored). ZF = 0, SF = 1, CF = 1 (borrow: 5 < 7 as unsigned), OF = 0. jl jumps (SF != OF: 5 < 7 signed) and jb jumps (CF = 1: 5 < 7 unsigned).",
+     "rubric": [
+      "1p: ZF 0, SF 1, CF 1, OF 0",
+      "1p: both jl and jb jump"
+     ],
+     "refs": [
+      "c7 s15",
+      "c7 s16"
+     ]
+    },
+    {
+     "id": "3h",
+     "points": 3,
+     "q": "Give three differences between CISC and RISC processors, with one example of each family.",
+     "answer": "CISC (Complex Instruction Set Computer, e.g. x86, Motorola 68k): many complex instructions, variable length, instructions can operate directly on memory, many addressing modes, several cycles per instruction. RISC (Reduced Instruction Set Computer, e.g. ARM, MIPS, RISC-V, PowerPC): few simple instructions of fixed length, only load/store access memory, many registers, about one cycle per instruction, easy to pipeline, better performance per watt; programs have more instructions.",
+     "rubric": [
+      "1p: examples (x86 vs ARM/MIPS/RISC-V)",
+      "2p: three correct differences (memory access, instruction complexity/length, CPI/pipelining, registers)"
+     ],
+     "refs": [
+      "c10 s30",
+      "c10 s31",
+      "c10 s33"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Error detection and bit manipulation",
+   "points": 16,
+   "parts": [
+    {
+     "id": "4a",
+     "points": 3,
+     "q": "Compute the Hamming distance between 0x5A and 0x3C. A code has minimum Hamming distance d between its valid words: how many bit errors can it detect and how many can it correct? Apply to the triple repetition code (0 -> 000, 1 -> 111).",
+     "answer": "0x5A XOR 0x3C = 0101 1010 XOR 0011 1100 = 0110 0110, which has 4 ones: distance 4. A code with minimum distance d detects up to d - 1 errors and corrects up to floor((d - 1)/2). Triple repetition: d = 3, detects 2 errors, corrects 1 (majority vote).",
+     "rubric": [
+      "1p: distance 4 (via XOR and counting 1s)",
+      "1p: detects d-1, corrects floor((d-1)/2)",
+      "1p: repetition code: d=3, detects 2, corrects 1"
+     ],
+     "refs": [
+      "c2 s36",
+      "c2 s39",
+      "c2 s40"
+     ]
+    },
+    {
+     "id": "4b",
+     "points": 4,
+     "q": "The function below counts the 1 bits of x (popcount). Explain why it works, give the value of x after each iteration for x = 0xB4, and the number of iterations. Then give the even parity bit of 0xB4.",
+     "code": "count = 0\nwhile x != 0:\n    x = x AND (x - 1)\n    count = count + 1",
+     "answer": "x AND (x - 1) clears the lowest 1 bit of x, so the loop runs exactly once per 1 bit (it does popcount(x) iterations instead of one per bit position). x = 0xB4 = 1011 0100: after iteration 1: 0xB0 (1011 0000); 2: 0xA0 (1010 0000); 3: 0x80 (1000 0000); 4: 0x00. count = 4. The number of ones is even, so the even parity bit is 0 (parity = popcount AND 1, or XOR of all bits).",
+     "rubric": [
+      "1p: explanation: clears the lowest set bit",
+      "1.5p: 0xB0, 0xA0, 0x80, 0x00",
+      "0.5p: 4 iterations",
+      "1p: parity bit 0"
+     ],
+     "refs": [
+      "c1 s55",
+      "c2 s38"
+     ]
+    },
+    {
+     "id": "4c",
+     "points": 3,
+     "q": "Give a branch-free test that a natural number x is a power of two. Apply it to x = 64 and x = 96. What does x AND (-x) compute, and what is it for x = 96?",
+     "answer": "x is a power of 2 iff x != 0 and (x AND (x - 1)) == 0 (a power of 2 has exactly one 1 bit). 64 = 100 0000, 63 = 011 1111, AND = 0: yes. 96 = 110 0000, 95 = 101 1111, AND = 100 0000 = 64 != 0: no. x AND (-x) keeps only the lowest 1 bit (since -x = NOT x + 1): 96 AND -96 = 32 (0010 0000).",
+     "rubric": [
+      "1p: x != 0 and x AND (x-1) == 0",
+      "1p: 64 yes, 96 no",
+      "1p: lowest set bit, 32"
+     ],
+     "refs": [
+      "c1 s55",
+      "c1 s38"
+     ]
+    },
+    {
+     "id": "4d",
+     "points": 3,
+     "q": "The byte 0xB4 is read as an 8-bit two's complement integer. What is its value? Extend it to 16 bits keeping the value (sign extension), and compare with zero extension. Which x86 instructions do each when loading a byte into a 32-bit register?",
+     "answer": "0xB4 = 180 unsigned; MSB = 1, so as a signed byte it is 180 - 256 = -76. Sign extension copies the sign bit into the new bits: 0xFFB4 (still -76). Zero extension adds zeros: 0x00B4 = 180 (keeps the unsigned value, changes the signed one). In x86 AT&T: movsbl (move with sign extension, byte to long) and movzbl (move with zero extension).",
+     "rubric": [
+      "1p: -76",
+      "1p: 0xFFB4 sign-extended vs 0x00B4 zero-extended",
+      "1p: movsbl / movzbl"
+     ],
+     "refs": [
+      "c1 s50",
+      "c1 s52"
+     ]
+    },
+    {
+     "id": "4e",
+     "points": 3,
+     "q": "The 3 data bits 1 0 1 are sent with the triple repetition code (each bit repeated 3 times). The receiver gets 101 001 111. Decode the message, say which bits were corrupted, and give an error pattern with 2 flipped bits in one group that would be decoded wrongly.",
+     "answer": "Sent: 111 000 111. Majority vote per group: 101 -> 1, 001 -> 0, 111 -> 1, so the message 1 0 1 is decoded correctly. Corrupted bits: the middle bit of group 1 (1 -> 0) and the last bit of group 2 (0 -> 1): one error per group, which the code corrects. If two bits of the same group flip, e.g. 000 received as 011, the majority gives 1: wrong decoding (the code corrects only 1 error per group). The price: 3 times more bits (rate 1/3).",
+     "rubric": [
+      "1p: decoded 1 0 1 by majority",
+      "1p: one error in group 1 and one in group 2 identified",
+      "1p: two errors in one group give a wrong bit (e.g. 011 -> 1)"
+     ],
+     "refs": [
+      "c2 s39",
+      "c2 s40"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "IEEE 754 single precision (32 bits)",
+   "points": 15,
+   "parts": [
+    {
+     "id": "5a",
+     "points": 3,
+     "q": "Write 2026.0 in IEEE 754 single precision (hexadecimal), showing the fields.",
+     "answer": "2026 = 11111101010 (binary) = 1.1111101010 x 2^10. s = 0, exponent field = 10 + 127 = 137 = 10001001, mantissa = 1111101010 followed by 13 zeros. Bits: 0 10001001 11111010100000000000000 = 0100 0100 1111 1101 0100 0000 0000 0000 = 0x44FD4000.",
+     "rubric": [
+      "1p: 1.1111101010 x 2^10",
+      "1p: exponent 137 = 10001001",
+      "1p: 0x44FD4000"
+     ],
+     "refs": [
+      "c5 s43"
+     ]
+    },
+    {
+     "id": "5b",
+     "points": 3,
+     "q": "Which real number is 0x3F200000? Which is 0x3F200000 + 0x00800000 (adding as integers)?",
+     "answer": "0x3F200000 = 0 01111110 0100...: s = 0, e = 126 (2^-1), value 1.01 x 2^-1 = 0.625. Adding 0x00800000 adds 1 to the exponent field (bit 23): 0x3FA00000 = 1.01 x 2^0 = 1.25, the number is multiplied by 2.",
+     "rubric": [
+      "1.5p: 0.625",
+      "1.5p: 0x3FA00000 = 1.25 (exponent + 1, times 2)"
+     ],
+     "refs": [
+      "c5 s43",
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5c",
+     "points": 3,
+     "q": "Using only shifts and AND on the 32-bit pattern a, write expressions that extract the sign, the exponent field and the mantissa field. Apply them to a = 0xC2C80000 and give the value of a.",
+     "answer": "sign = (a >> 31) AND 1; exponent = (a >> 23) AND 0xFF; mantissa = a AND 0x7FFFFF (logical shift). For 0xC2C80000 = 1100 0010 1100 1000 0...: sign = 1, exponent = 1000 0101 = 133, mantissa = 0x480000 = 1001000 0...0. Value = -1.1001 x 2^(133-127) = -1.1001 x 2^6 = -1100100 (binary) = -100.",
+     "rubric": [
+      "1p: the three expressions",
+      "1p: s = 1, e = 133, m = 0x480000",
+      "1p: value -100"
+     ],
+     "refs": [
+      "c5 s43",
+      "c1 s55"
+     ]
+    },
+    {
+     "id": "5d",
+     "points": 3,
+     "q": "The trick from 5b (add 0x00800000 to multiply by 2) does not always work. For which values of the exponent field does it fail, and what goes wrong in each case?",
+     "answer": "It works for normal numbers with exponent field 1..253. Exponent field 254 (largest binade): adding 1 gives 255, the result becomes infinity (if mantissa = 0) or a NaN pattern (if mantissa != 0) instead of a correct overflow to infinity with mantissa 0. Exponent field 255 (infinity or NaN): the addition carries into the sign bit and gives a wrong pattern (e.g. +inf 0x7F800000 becomes 0x80000000 = -0). Exponent field 0 (zero and denormals): no hidden 1, so adding 1 to the exponent does not double the value (e.g. 0 becomes 2^-126; a denormal 0.M x 2^-126 becomes 1.M x 2^-126).",
+     "rubric": [
+      "1p: exponent 254: overflow to infinity/NaN pattern",
+      "1p: exponent 255: inf/NaN broken (carry into the sign)",
+      "1p: exponent 0: zero/denormals not doubled"
+     ],
+     "refs": [
+      "c5 s44"
+     ]
+    },
+    {
+     "id": "5e",
+     "points": 3,
+     "q": "In single precision let a = 10^8, b = -10^8, c = 1.0. Compute (a + b) + c and a + (b + c). Explain why they differ.",
+     "answer": "(a + b) + c = 0 + 1 = 1.0. For a + (b + c): 10^8 lies between 2^26 and 2^27, so the gap between floats there is 2^(26-23) = 8; -10^8 + 1 = -99999999 is not representable and rounds to the nearest float, -10^8. Then a + (b + c) = 10^8 - 10^8 = 0.0. Floating-point addition is not associative because every operation rounds to 24 significant bits.",
+     "rubric": [
+      "1p: (a+b)+c = 1",
+      "1p: a+(b+c) = 0",
+      "1p: reason: spacing 8 near 1e8, rounding, not associative"
+     ],
+     "refs": [
+      "c5 s41",
+      "c5 s43"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "x86 assembly (AT&T, 32-bit): procedures, the stack, ELF",
+   "points": 17,
+   "parts": [
+    {
+     "id": "6a",
+     "points": 4,
+     "q": "What does the procedure f compute, as a function of its two arguments? What value ends up in res and what does `echo $?` print after running the program?",
+     "code": ".data\nx: .long 9\ny: .long 4\nres: .space 4\nmsg: .asciz \"done\\n\"\n.text\nf:\n    pushl %ebp\n    movl %esp, %ebp\n    movl 8(%ebp), %eax\n    movl 12(%ebp), %ecx\n    subl %ecx, %eax\n    mull %eax\n    addl %ecx, %eax\n    popl %ebp\n    ret\n.global main\nmain:\n    pushl y\n    pushl x\n    call f\n    addl $8, %esp\n    movl %eax, res\n    movl $1, %eax\n    movl res, %ebx\n    int $0x80",
+     "answer": "f(a, b) with a = 8(%ebp) (first argument, pushed last) and b = 12(%ebp): %eax = a - b, then `mull %eax` computes %edx:%eax = %eax * %eax, then %eax += b. So f(a, b) = (a - b)^2 + b, returned in %eax. main calls f(x, y) = f(9, 4) = 5^2 + 4 = 29. res = 29, and since %ebx = res when the exit system call runs, `echo $?` prints 29.",
+     "rubric": [
+      "1.5p: f(a,b) = (a-b)^2 + b",
+      "0.5p: argument order: 8(%ebp) = x, 12(%ebp) = y",
+      "1p: res = 29",
+      "1p: exit status 29"
+     ],
+     "refs": [
+      "c7 s23"
+     ]
+    },
+    {
+     "id": "6b",
+     "points": 5,
+     "q": "Just before `pushl y` in main, %esp = 0xFFFFD0C0. Fill in the stack right after `movl %esp, %ebp` in f, and give the values of %esp and %ebp at that moment. Why does f use %ebp and not %esp to reach its arguments?",
+     "code": "| address    | content |\n|------------|---------|\n| 0xFFFFD0BC | ?       |\n| 0xFFFFD0B8 | ?       |\n| 0xFFFFD0B4 | ?       |\n| 0xFFFFD0B0 | ?       |",
+     "answer": "0xFFFFD0BC: 4 (y, pushed first); 0xFFFFD0B8: 9 (x); 0xFFFFD0B4: the return address (address of the instruction `addl $8, %esp` in main, pushed by call); 0xFFFFD0B0: the old value of %ebp (pushed by pushl %ebp). %esp = %ebp = 0xFFFFD0B0. So 8(%ebp) = 0xFFFFD0B8 = x and 12(%ebp) = 0xFFFFD0BC = y. %ebp stays fixed for the whole procedure (base of the frame), while %esp changes at every push/pop, so offsets from %ebp stay constant.",
+     "rubric": [
+      "1p: 0xFFFFD0BC = y = 4",
+      "1p: 0xFFFFD0B8 = x = 9",
+      "1p: 0xFFFFD0B4 = return address (next instruction after call)",
+      "0.5p: 0xFFFFD0B0 = old %ebp",
+      "0.5p: %esp = %ebp = 0xFFFFD0B0",
+      "1p: %ebp fixed, %esp moves"
+     ],
+     "refs": [
+      "c7 s23"
+     ]
+    },
+    {
+     "id": "6c",
+     "points": 2,
+     "q": "What is the role of `addl $8, %esp` after the call, and what would happen without it if main called f in a loop many times?",
+     "answer": "It removes the two arguments pushed before the call (2 x 4 bytes), same effect as two popl into an unused register; %esp returns to 0xFFFFD0C0. Without it, every call would leave 8 bytes on the stack: the stack grows (leaks) until it overflows the stack area and the program crashes (segmentation fault); also code that relies on the stack layout would find the wrong values.",
+     "rubric": [
+      "1p: removes the 2 arguments (8 bytes), restores %esp",
+      "1p: without it the stack keeps growing / overflow"
+     ],
+     "refs": [
+      "c7 s23"
+     ]
+    },
+    {
+     "id": "6d",
+     "points": 3,
+     "q": "Which registers does f modify? Does f respect the calling convention used in the lab (callee-saved: %ebx, %esi, %edi, %ebp, %esp; caller-saved: %eax, %ecx, %edx)? What would f have to do if it also used %ebx?",
+     "answer": "f modifies %eax (return value), %ecx, %edx (mull writes the high half of the product into %edx, here 0) and temporarily %ebp/%esp, which it restores (pushl/popl %ebp, balanced stack before ret). %eax, %ecx, %edx are caller-saved, so f may change them: f respects the convention. If f used %ebx it would have to save it (pushl %ebx after setting up the frame) and restore it (popl %ebx before popl %ebp), because the caller expects %ebx unchanged.",
+     "rubric": [
+      "1p: modifies eax, ecx, edx (mull changes edx)",
+      "1p: these are caller-saved, %ebp restored: convention respected",
+      "1p: %ebx must be pushed/popped by f"
+     ],
+     "refs": [
+      "c7 s23"
+     ]
+    },
+    {
+     "id": "6e",
+     "points": 3,
+     "q": "The program is assembled into a 32-bit ELF executable. In which sections are f and main, and x, y, res, msg? What would change for res if it were declared in a .bss section? Name two fields shown by `readelf -h` and say what `readelf -S` lists.",
+     "answer": "f and main are machine code: .text. x, y, res and msg are all in .data (they follow the .data directive; res is .space 4 of zeros inside .data and msg is a writable string). In .bss, res would take no space in the file: only its size is recorded and the loader fills it with zeros at load time. `readelf -h` shows the ELF header: magic number 7f 45 4c 46 (\\x7fELF), class ELF32, type (EXEC, or DYN for PIE), machine Intel 80386, entry point address (_start, which calls main), start/size/number of section headers. `readelf -S` lists the section headers: name (.text, .data, .bss, .rodata, ...), type, address, offset in the file, size and flags.",
+     "rubric": [
+      "0.5p: f, main in .text",
+      "1p: x, y, res, msg in .data",
+      "0.5p: .bss takes no file space, zeroed at load",
+      "0.5p: two readelf -h fields (magic, class, machine, entry point...)",
+      "0.5p: readelf -S lists the sections"
+     ],
+     "refs": [
+      "c11 s7",
+      "c11 s12",
+      "c11 s10"
+     ]
+    }
+   ]
+  }
+ ]
+}
