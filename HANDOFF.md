@@ -15,3 +15,5 @@ RISC-V simulator (lab part 0x02), more drills. Official answers we think are wro
 
 **Machine-specific:** pdfs/, pdfs-ro/, txt/ and .venv exist only on the Mac (gitignored; re-download with the
 URLs in data/slides.js). exams/results/ is private and synced via `proj data`.
+
+**2026-12-04:** fixed the quiz "Next question" button showing before an answer (CSS `[hidden]` rule in assets/app.css); full browser sweep of every page found no errors.
