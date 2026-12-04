@@ -13,6 +13,9 @@ Pages
   rv.html     RISC-V lab (lab part 0x02): Ripes-like RV32IMC simulator (assets/rv32.js, byte-exact: real
               encodings), encoder/decoder, 5-stage pipeline tool, lessons, exercises, the RISC-V parts of the
               past lab tests + practice tests, drills. Page code assets/rv.js; content guide tools/RV-GUIDE.md.
+  colocviu.html  the January final lab assessment as whole timed papers (x86 + RISC-V + general parts in the
+              original order): 15 past papers composed from data/asm-tests.js + data/rv-tests.js (data/coloc.js), and
+              6 generated practice papers (data/coloc-practice.js). Check: node tools/coloc-check.js
   exams.html  final-exam practice, graded by Claude Code on your laptop (see below).
 
 Folders
@@ -45,5 +48,7 @@ Simulator checks
 Practice exams (exams.html)
   Start:   python3 exams/server.py --open        (http://localhost:8643/exams.html)
   Shortcut: sh exams/make-shortcut.sh once per laptop puts "CSA Exams" on the Desktop.
+  Without the server (GitHub Pages) the page reads exams/bank/ directly and you mark yourself against the model
+  answers; after adding a paper run python3 exams/make-index.py (writes exams/bank/index.json).
   Needs python3 and Claude Code (`claude`, logged in). Attempts + grades go to exams/results/ (gitignored,
   synced between laptops with proj data pull / push).

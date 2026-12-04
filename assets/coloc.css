@@ -1,0 +1,7 @@
+/* Colocviu page: whole papers built from the x86 and RISC-V lab questions (styles come from asm.css / rv.css). */
+.part-h { margin-top: 34px; padding-top: 14px; border-top: 2px solid var(--line); }
+.part-h small { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+.tq.lab-rv .tq-h b::after { content: 'RISC-V'; margin-left: 10px; font: 600 10.5px var(--mono); color: var(--muted); letter-spacing: .05em; }
+.tq.lab-asm .tq-h b::after { content: 'x86'; margin-left: 10px; font: 600 10.5px var(--mono); color: var(--muted); letter-spacing: .05em; }
+.part-lead { margin-bottom: 16px; }
+.part-lead .code-block pre { max-height: 70vh; overflow: auto; }

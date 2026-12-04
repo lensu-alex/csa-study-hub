@@ -355,8 +355,10 @@ function route() {
     default: return hub();
   }
 }
-window.addEventListener('hashchange', route);
-document.addEventListener('click', e => {
+// Embedded (colocviu.html): only the widgets and helpers are used, the page has its own router.
+const EMBED = !!window.LAB_EMBED;
+if (!EMBED) window.addEventListener('hashchange', route);
+if (!EMBED) document.addEventListener('click', e => {
   const b = e.target.closest('.run-snippet');
   if (!b) return;
   store.set('code.play', b.dataset.code);
@@ -504,7 +506,7 @@ function labTest(id) {
       <div class="timer" id="timer"></div></header>
     ${t.intro ? `<div class="rich">${rich(t.intro, { runnable: false })}</div>` : ''}
     <ol class="qs">${t.questions.map((q, k) => `<li class="tq" data-k="${k}"><div class="tq-h"><b>Exercise ${esc(q.id)}</b><span>${q.points} p</span></div><div class="rich">${rich(q.q, { runnable: false })}</div>
-      ${q.code ? `<div class="code-block"><pre>${highlight(q.code)}</pre><button class="btn ghost small run-snippet" type="button" data-code="${esc(q.code)}" title="Opens the simulator (try it after you answer)">Open in the simulator</button></div>` : ''}
+      ${q.code ? `<div class="code-block">${lines(q.q).some(l => /^( {4}|\t)/.test(l)) ? '' : `<pre>${highlight(q.code)}</pre>`}<button class="btn ghost small run-snippet" type="button" data-code="${esc(q.code)}" title="Opens the simulator (try it after you answer)">Open in the simulator</button></div>` : ''}
       <div class="tq-a"></div><div class="tq-r"></div></li>`).join('')}</ol>
     <div class="ex-actions"><button class="btn big" id="finish" type="button">Finish and check</button><button class="btn ghost" id="clear" type="button">Clear my answers</button></div>
     <div id="score"></div>
@@ -898,13 +900,13 @@ function drill() {
 }
 
 /* ---------- chrome ---------- */
-$('#theme').addEventListener('click', () => {
+if (!EMBED) $('#theme').addEventListener('click', () => {
   const r = document.documentElement;
   const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   r.dataset.theme = dark ? 'light' : 'dark';
   try { localStorage.setItem('csa.theme', JSON.stringify(r.dataset.theme)); } catch (e) { /* private mode */ }
 });
 
-window.RVLAB = { sameValue, schedule, Sim };
-route();
+window.RVLAB = { sameValue, schedule, Sim, rich, highlight, inline, esc, testsHtml, runTest: RV.runTest };
+if (!EMBED) route();
 })();

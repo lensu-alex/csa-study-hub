@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CSA Practice Exams</title>
+<title>CSA Final Exams</title>
 <link rel="stylesheet" href="assets/app.css?v=11">
 <script>try { var t = localStorage.getItem('csa.theme'); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}</script>
 <style>
@@ -18,6 +18,8 @@
 .ex-card .att a { margin-right: 6px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
 .panel.warn { background: var(--warn-soft); border-color: transparent; }
+.selfmark { margin-top: 12px; font-weight: 600; }
+.selfmark select { font: inherit; margin: 0 4px; }
 .panel.bad { background: var(--bad-soft); border-color: transparent; color: var(--bad); }
 .panel pre, .xq pre, .yours { font: 13.5px/1.5 var(--mono); background: var(--surface-2); padding: 10px 12px; border-radius: 8px; overflow-x: auto; margin: 8px 0 0; white-space: pre-wrap; }
 .pred { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -87,7 +89,8 @@ details.model ul { margin: 6px 0 0 18px; color: var(--muted); font-size: 13.5px;
     <a href="index.html#/cheats">Cheat sheet</a>
     <a href="asm.html">Assembly</a>
     <a href="rv.html">RISC-V</a>
-    <a href="#/" aria-current="page">Exams</a>
+    <a href="colocviu.html">Colocviu</a>
+    <a href="#/" aria-current="page">Final exams</a>
   </nav>
   <span class="search"></span>
   <button id="theme" class="icon-btn" type="button" title="Switch between light and dark" aria-label="Switch between light and dark">◐</button>
@@ -123,6 +126,18 @@ async function api(path, body) {
   return r.json();
 }
 
+// Without the local server (e.g. on GitHub Pages) the papers are read straight from exams/bank/ and you mark
+// your answers yourself against the model answers; with the server, Claude grades them.
+let OFFLINE = false, BANK = null;
+async function bank() {
+  if (!BANK) {
+    const ids = await (await fetch('exams/bank/index.json')).json();
+    BANK = await Promise.all(ids.map(id => fetch(`exams/bank/${id}.json`).then(r => r.json())));
+  }
+  return BANK;
+}
+const selfBest = id => { const r = store.get('self.' + id, null); return r && r.scores ? Object.values(r.scores).reduce((a, b) => a + b, 0) : null; };
+
 function offline() {
   app.innerHTML = `<div class="page narrow"><div class="page-head"><h1>Practice exams</h1>
     <p>The exams and the grader run on your laptop, so this page needs the local exam server.</p></div>
@@ -139,6 +154,7 @@ function route() {
   const p = location.hash.replace(/^#\/?/, '').split('/');
   if (p[0] === 'take' && p[1]) return take(p[1]);
   if (p[0] === 'result' && p[1] && p[2]) return result(p[1], p[2]);
+  if (p[0] === 'self' && p[1]) return selfCheck(p[1]);
   home();
 }
 window.addEventListener('hashchange', route);
@@ -160,10 +176,12 @@ const PRED = [
 
 async function home() {
   let data;
-  try { data = await api('exams'); } catch (e) { return offline(); }
+  try { data = await api('exams'); OFFLINE = false; } catch (e) {
+    try { data = { exams: (await bank()).map(e => ({ ...e, attempts: [] })), grader: true }; OFFLINE = true; } catch (e2) { return offline(); }
+  }
   const card = e => {
     const done = e.attempts.filter(a => a.status === 'graded');
-    const best = done.length ? Math.max(...done.map(a => a.score)) : null;
+    const best = done.length ? Math.max(...done.map(a => a.score)) : selfBest(e.id);
     const draft = store.get('draft.' + e.id, null);
     const att = e.attempts.slice(-4).map(a => `<a href="#/result/${e.id}/${a.attempt}">${a.status === 'graded' ? fmt(a.score) + '/' + a.total : a.status === 'error' ? 'error' : 'grading…'}</a>`).join('');
     return `<article class="ex-card">
@@ -172,14 +190,15 @@ async function home() {
       <div class="xchips">${e.subjects.map(s => `<span class="chip">${esc(s.title)} · ${s.points}</span>`).join('')}</div>
       <div class="foot">
         <a class="btn" href="#/take/${e.id}">${draft ? 'Continue' : 'Start'}</a>
-        <span class="att">${e.total} pts · ${e.minutes} min${e.partial ? ' · first pages only' : ''}${best != null ? ` · best <b>${fmt(best)}</b>` : ''}<br>${att}</span>
+        <span class="att">${e.total} pts · ${e.minutes} min${e.partial ? ' · first pages only' : ''}${best != null ? ` · ${done.length ? 'best' : 'self-marked'} <b>${fmt(best)}</b>` : ''}<br>${att}${!done.length && store.get('self.' + e.id, null) ? `<a href="#/self/${e.id}">last attempt</a>` : ''}</span>
       </div></article>`;
   };
   const practice = data.exams.filter(e => e.kind !== 'past'), past = data.exams.filter(e => e.kind === 'past');
   app.innerHTML = `<div class="page">
-    <div class="page-head"><h1>Practice exams</h1>
+    <div class="page-head"><h1>Final exams</h1>
       <p>Written finals in the style of Cristian Rusu's papers: 100 points, 120 minutes, no calculator (materials on the desk are allowed).
       Write your answers, press <b>Submit for grading</b>, and Claude grades every part against a model answer and rubric, then shows you the corrections.</p></div>
+    ${OFFLINE ? `<div class="panel warn" style="margin-bottom:20px"><b>Marking yourself.</b> Without the local exam server you take a paper here and then compare each answer with the model answer and rubric and give yourself the points. To have Claude grade it, run <code>python3 exams/server.py --open</code> in the study-hub folder on your laptop (Mac or Linux, needs Claude Code).</div>` : ''}
     ${data.grader ? '' : `<div class="panel bad" style="margin-bottom:20px">The <code>claude</code> command was not found on this machine, so answers will be saved but not graded. Install Claude Code, log in, restart the server and press Regrade.</div>`}
     <h2 class="sec">Practice papers <small>${practice.length}</small></h2>
     <div class="ex-grid">${practice.map(card).join('')}</div>
@@ -195,7 +214,10 @@ async function home() {
 /* ---------- taking an exam ---------- */
 async function take(id) {
   let ex;
-  try { ex = await api('exam/' + id); } catch (e) { return offline(); }
+  try { ex = await api('exam/' + id); OFFLINE = false; } catch (e) {
+    try { ex = (await bank()).find(x => x.id === id); OFFLINE = true; } catch (e2) { return offline(); }
+    if (!ex) return home();
+  }
   const key = 'draft.' + id;
   const draft = store.get(key, null) || { answers: {}, started: Date.now() };
   store.set(key, draft);
@@ -205,7 +227,7 @@ async function take(id) {
     <div class="page-head"><h1>${esc(ex.title)}</h1>${ex.focus ? `<p>${md(ex.focus)}</p>` : ''}</div>
     <div class="bar"><span class="clock" id="clock"></span><span class="hint" id="saved">Answers are saved as you type.</span><span class="grow"></span>
       <button class="btn ghost" id="reset" type="button">Clear answers</button>
-      <button class="btn" id="submit" type="button">Submit for grading</button></div>
+      <button class="btn" id="submit" type="button">${OFFLINE ? 'Finish and mark' : 'Submit for grading'}</button></div>
     <ul class="rules">
       <li>No notes and no electronic devices: answer from memory.</li>
       <li>You have ${ex.minutes} minutes. Answer concisely and do not waste time on details that are not asked for.</li>
@@ -218,7 +240,7 @@ async function take(id) {
         ${p.note ? `<p class="nb"><b>N.B.</b> ${md(p.note)}</p>` : ''}
         <textarea data-id="${esc(p.id)}" spellcheck="false" aria-label="Answer ${esc(p.id)}">${esc(draft.answers[p.id] || '')}</textarea>
       </div>`).join('')}`).join('')}
-    <p style="margin-top:28px"><button class="btn big" id="submit2" type="button">Submit for grading</button></p>
+    <p style="margin-top:28px"><button class="btn big" id="submit2" type="button">${OFFLINE ? 'Finish and mark' : 'Submit for grading'}</button></p>
   </div>`;
   const grow = t => { t.style.height = 'auto'; t.style.height = Math.max(88, t.scrollHeight + 2) + 'px'; };
   app.querySelectorAll('textarea').forEach(t => {
@@ -238,7 +260,13 @@ async function take(id) {
   };
   const submit = async () => {
     const empty = parts.filter(p => !(draft.answers[p.id] || '').trim()).length;
-    if (!confirm(empty ? `${empty} of ${parts.length} parts are empty. Submit anyway?` : 'Submit your answers for grading?')) return;
+    if (!confirm(empty ? `${empty} of ${parts.length} parts are empty. Finish anyway?` : OFFLINE ? 'Finish and compare with the model answers?' : 'Submit your answers for grading?')) return;
+    if (OFFLINE) {
+      store.set('self.' + id, { answers: draft.answers, scores: {}, elapsed: Math.round((Date.now() - draft.started) / 1000), at: Date.now() });
+      store.del(key);
+      location.hash = '#/self/' + id;
+      return;
+    }
     try {
       const r = await api('submit', { exam: id, answers: draft.answers, elapsed: Math.round((Date.now() - draft.started) / 1000) });
       store.del(key);
@@ -297,6 +325,36 @@ async function result(id, attempt) {
       </div>`; }).join('')}`).join('')}
   </div>`;
   document.getElementById('rg').onclick = async () => { if (confirm('Grade this attempt again?')) { await api('regrade', { exam: id, attempt }); route(); } };
+}
+
+/* ---------- marking yourself (no server) ---------- */
+async function selfCheck(id) {
+  let ex;
+  try { ex = (await bank()).find(x => x.id === id); } catch (e) { return offline(); }
+  const rec = store.get('self.' + id, null);
+  if (!ex || !rec) return home();
+  const total = () => Object.values(rec.scores).reduce((a, b) => a + b, 0);
+  const steps = n => { const o = []; for (let v = 0; v <= n + 1e-9; v += 0.5) o.push(v); if (o[o.length - 1] !== n) o.push(n); return o; };
+  app.innerHTML = `<div class="page narrow xres"><a class="back" href="#/">← All exams</a>
+    <div class="page-head"><h1>${esc(ex.title)}</h1><p>Compare each answer with the model answer and rubric, then give yourself the points. Be strict: the rubric lists what earns each point.${rec.elapsed ? ` You took ${Math.round(rec.elapsed / 60)} min.` : ''}</p></div>
+    <div class="panel"><div class="score-big"><b id="selfTotal">${fmt(total())}</b><span>/ ${ex.total} points so far</span></div>
+      <p class="hint" style="margin-top:6px">With the local server (<code>python3 exams/server.py --open</code>), Claude marks it for you.</p>
+      <p style="margin-top:12px"><a class="btn" href="#/take/${id}">Try this exam again</a></p></div>
+    ${ex.subjects.map(s => `<h2 class="subj">${s.n}. ${esc(s.title)} <small>(${s.points} pts)</small></h2>
+      ${s.parts.map(p => `<div class="xq">
+        <div class="qt"><span class="pts">(${p.id.replace(/^\d+/, '')}) ${pts(p.points)} pts</span>${md(p.q)}</div>
+        ${p.code ? `<pre>${esc(p.code)}</pre>` : ''}
+        <p class="label">Your answer</p><div class="yours">${esc((rec.answers[p.id] || '').trim() || '(empty)')}</div>
+        <details class="model" open><summary>Model answer</summary><div class="ma">${md(p.answer)}</div>
+          <ul>${p.rubric.map(x => `<li>${md(x)}</li>`).join('')}</ul></details>
+        ${p.refs && p.refs.length ? `<p class="refs">Slides: ${p.refs.map(refLink).join(' · ')}</p>` : ''}
+        <p class="selfmark">Your points: <select data-id="${esc(p.id)}">${steps(p.points).map(v => `<option value="${v}"${rec.scores[p.id] === v ? ' selected' : ''}>${fmt(v)}</option>`).join('')}</select> / ${pts(p.points)}</p>
+      </div>`).join('')}`).join('')}
+  </div>`;
+  app.querySelectorAll('select[data-id]').forEach(sel => sel.addEventListener('change', () => {
+    rec.scores[sel.dataset.id] = +sel.value; store.set('self.' + id, rec);
+    document.getElementById('selfTotal').textContent = fmt(total());
+  }));
 }
 
 route();

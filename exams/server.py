@@ -91,7 +91,7 @@ def claude_bin():
 
 def load_exam(exam_id):
     path = BANK / f"{exam_id}.json"
-    if not path.is_file() or "/" in exam_id or ".." in exam_id:
+    if not path.is_file() or "/" in exam_id or ".." in exam_id or exam_id == "index":
         return None
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -272,6 +272,8 @@ class Handler(SimpleHTTPRequestHandler):
         if bits == ["exams"]:
             out = []
             for f in sorted(BANK.glob("*.json")):
+                if f.name == "index.json":  # the list used by exams.html without this server
+                    continue
                 e = json.loads(f.read_text(encoding="utf-8"))
                 out.append({"id": e["id"], "title": e["title"], "focus": e.get("focus", ""),
                             "kind": e.get("kind", "practice"), "date": e.get("date"), "partial": e.get("partial", False),

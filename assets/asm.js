@@ -423,8 +423,10 @@ function route() {
     default: return hub();
   }
 }
-window.addEventListener('hashchange', route);
-document.addEventListener('click', e => {
+// Embedded (colocviu.html): only the widgets and helpers are used, the page has its own router.
+const EMBED = !!window.LAB_EMBED;
+if (!EMBED) window.addEventListener('hashchange', route);
+if (!EMBED) document.addEventListener('click', e => {
   const b = e.target.closest('.run-snippet');
   if (!b) return;
   store.set('code.play', b.dataset.code);
@@ -723,13 +725,13 @@ function drill() {
 }
 
 /* ---------- chrome ---------- */
-$('#theme').addEventListener('click', () => {
+if (!EMBED) $('#theme').addEventListener('click', () => {
   const r = document.documentElement;
   const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   r.dataset.theme = dark ? 'light' : 'dark';
   try { localStorage.setItem('csa.theme', JSON.stringify(r.dataset.theme)); } catch (e) { /* private mode */ }
 });
 
-window.ASM = { runTest, sameValue, Sim };
-route();
+window.ASM = { runTest, sameValue, Sim, rich, highlight, inline, esc, testsHtml };
+if (!EMBED) route();
 })();

@@ -16,8 +16,15 @@
   of the 7 January colocviu papers (2024: Part 0x01+0x02, 2025: Part 0x01 + RISC-V questions of 0x02) + 4 practice.
   Official-key corrections are noted in each test's intro/explanations. Check: `node tools/rv-check.js`.
 
+- Colocviu page (colocviu.html, 2026-12-04, user asked for "a page with colocviu tests and what you generate"):
+  whole January papers with one timer; past ones reference questions in asm-tests/rv-tests (data/coloc.js, `lead` shows
+  the shared objdump listing), 6 new practice papers inline (data/coloc-practice.js). asm.js / rv.js have an embed mode
+  (window.LAB_EMBED) so their widgets work on this page. Check: `node tools/coloc-check.js`.
+- Final exams page (exams.html, nav "Final exams"): now also works without the server (Pages): papers from
+  exams/bank/index.json (`python3 exams/make-index.py` after adding one), self-marking against model answers.
+
 **Next:** when new lectures/labs appear on cs.unibuc.ro/~crusu/asc_en, add them (README.txt). Possible extras:
-a "full colocviu" mode joining the x86 part (asm.html) and the RISC-V part (rv.html) of a January paper into one timed sitting (offered to the user, not asked for yet); per-slide notes for seminar/lab/tutoring PDFs. Official answers we think are wrong are noted in each exam's answer text.
+per-slide notes for seminar/lab/tutoring PDFs. Official answers we think are wrong are noted in each exam's answer text.
 
 **Machine-specific:** pdfs/, pdfs-ro/, txt/ and .venv exist only on the Mac (gitignored; re-download with the
 URLs in data/slides.js). exams/results/ is private and synced via `proj data`.
