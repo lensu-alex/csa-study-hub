@@ -176,10 +176,11 @@ function home() {
     <header class="hero">
       <p class="eyebrow">University of Bucharest · Fall 2026 · Cristian Rusu</p>
       <h1>Computer Systems Architecture</h1>
-      <p class="lede">All ${LECTURES.length} lecture decks in one place, each slide with a plain-language English explanation (lectures 0x06–0x0C exist only in Romanian). Learn x86 assembly in a simulator that runs right here, then practise for the lab test and the final.</p>
+      <p class="lede">All ${LECTURES.length} lecture decks in one place, each slide with a plain-language English explanation (lectures 0x06–0x0C exist only in Romanian). Learn x86 and RISC-V assembly in simulators that run right here, then practise for the lab test and the final.</p>
       <div class="hero-row">
         ${lastDoc ? `<a class="btn big" href="#/doc/${lastDoc.id}/${last.n}">Continue: ${esc(docLabel(lastDoc))}, slide ${last.n}</a>` : `<a class="btn big" href="#/doc/c1/1">Start with lecture 0x01</a>`}
         <a class="btn ghost big" href="asm.html">Assembly lab</a>
+        <a class="btn ghost big" href="rv.html">RISC-V lab</a>
         <a class="btn ghost big" href="#/quiz/mix">Mixed quiz · ${MIX_SIZE} questions</a>
       </div>
     </header>
@@ -199,6 +200,7 @@ function home() {
 
     <div class="duo">
       <a class="feature" href="asm.html"><h3>Assembly lab</h3><p>x86 AT&amp;T assembly, step by step: a simulator with registers, flags, memory and a gdb console, short lessons, exercises that check themselves, and the past lab tests.</p><span>Open the lab →</span></a>
+      <a class="feature" href="rv.html"><h3>RISC-V lab</h3><p>Lab part 0x02 in the browser: a Ripes-like RV32IM simulator, an encoder, a pipeline tool, lessons, exercises and the RISC-V parts of the past lab tests.</p><span>Open the RISC-V lab →</span></a>
       <a class="feature" href="exams.html"><h3>Final exam practice</h3><p>The real past finals translated to English plus new practice papers in the same style. Write your answers and Claude grades them on your laptop.</p><span>Practice exams →</span></a>
     </div>
 

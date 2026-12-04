@@ -10,6 +10,9 @@ Pages
               cheat sheet, glossary, search. Lectures 0x06-0x0C exist only in Romanian.
   asm.html    assembly lab: x86 AT&T simulator + gdb console (assets/x86.js, assets/gdb.js),
               lessons, exercises that check themselves, past + practice lab tests, tracing drills.
+  rv.html     RISC-V lab (lab part 0x02): Ripes-like RV32IMC simulator (assets/rv32.js, byte-exact: real
+              encodings), encoder/decoder, 5-stage pipeline tool, lessons, exercises, the RISC-V parts of the
+              past lab tests + practice tests, drills. Page code assets/rv.js; content guide tools/RV-GUIDE.md.
   exams.html  final-exam practice, graded by Claude Code on your laptop (see below).
 
 Folders
@@ -18,7 +21,8 @@ Folders
   slides/ thumbs/  every page as an image (tools/build.py)
   data/            slides.js (generated), notes-1..4.js (explanations per slide), quiz-1..4.js,
                    theory-1..4.js (flashcards), gloss-*.js (glossary), cheats.js (cheat sheet),
-                   asm-lessons.js, asm-exercises.js, asm-tests.js (lab), formats in tools/*GUIDE.md
+                   asm-lessons.js, asm-exercises.js, asm-tests.js (x86 lab), rv-lessons.js, rv-exercises.js,
+                   rv-tests.js (RISC-V lab), formats in tools/*GUIDE.md
   exams/bank/      final exams as JSON (past-* = real papers translated, exam01-08 = practice)
   tools/           build.py (render slides), asm-run.js (run a program in the simulator from the CLI),
                    test/ (differential test of the simulator against Unicorn)
@@ -33,6 +37,10 @@ Simulator checks
   node tools/asm-run.js prog.s --bp et_exit        run a program, show registers
   .venv/bin/pip install unicorn; .venv/bin/python tools/test/fuzz.py 600 1 > /tmp/c.json; node tools/test/fuzzcheck.js /tmp/c.json
     (needs clang; compares random instruction sequences with Unicorn; only undefined-flag cases may differ)
+  node tools/rv-run.js prog.s [--bp label | --call proc --args '["&v",5]']   run a RISC-V program
+  node tools/rv-check.js                            check every RISC-V lesson snippet, exercise and test
+  .venv/bin/pip install unicorn capstone; .venv/bin/python tools/test/rvfuzz.py 300
+    (RISC-V: random programs vs Unicorn, random words vs the Capstone decoder)
 
 Practice exams (exams.html)
   Start:   python3 exams/server.py --open        (http://localhost:8643/exams.html)

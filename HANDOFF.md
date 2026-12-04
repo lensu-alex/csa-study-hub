@@ -10,10 +10,16 @@
 - Final exam (exams.html): 10 real past finals translated (2020-2025) + 8 practice papers; local Claude grader on
   port 8643 (TTCS uses 8642).
 
+- RISC-V lab (rv.html, added 2026-12-04): Ripes-like RV32IMC simulator (assets/rv32.js, byte-exact encodings;
+  differential-tested vs Unicorn + Capstone: tools/test/rvfuzz.py), encoder/decoder, 5-stage pipeline tool, drills,
+  15 lessons, 53 exercises (procedure tests enforce callee-saved regs), 11 tests: the RISC-V + performance/cache parts
+  of the 7 January colocviu papers (2024: Part 0x01+0x02, 2025: Part 0x01 + RISC-V questions of 0x02) + 4 practice.
+  Official-key corrections are noted in each test's intro/explanations. Check: `node tools/rv-check.js`.
+
 **Next:** when new lectures/labs appear on cs.unibuc.ro/~crusu/asc_en, add them (README.txt). Possible extras:
-RISC-V simulator (lab part 0x02), more drills. Official answers we think are wrong are noted in each exam's answer text.
+a "full colocviu" mode joining the x86 part (asm.html) and the RISC-V part (rv.html) of a January paper into one timed sitting (offered to the user, not asked for yet); per-slide notes for seminar/lab/tutoring PDFs. Official answers we think are wrong are noted in each exam's answer text.
 
 **Machine-specific:** pdfs/, pdfs-ro/, txt/ and .venv exist only on the Mac (gitignored; re-download with the
 URLs in data/slides.js). exams/results/ is private and synced via `proj data`.
 
-**2026-12-04:** fixed the quiz "Next question" button showing before an answer (CSS `[hidden]` rule in assets/app.css); full browser sweep of every page found no errors.
+**2026-12-04:** added the RISC-V lab; fixed the quiz "Next question" button showing before an answer (CSS `[hidden]` rule in assets/app.css); full browser sweep of every page found no errors.
