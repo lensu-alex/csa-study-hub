@@ -58,7 +58,7 @@ function hub() {
   const past = PAST.map(p => Object.assign({ kind: 'past' }, p)), prac = PRACTICE.map(p => Object.assign({ kind: 'practice' }, p));
   app.innerHTML = `<section class="page">
     <header class="page-head"><h1>Colocviu</h1>
-      <p>The final lab assessment in January (20% of the grade): one paper with an x86 part, a RISC-V part (since 2024) and general questions on performance, caches and floating point. Here every paper is whole, in its original order, with one timer. Code questions run against tests and value answers are checked automatically. For text answers you see the model answer and mark yourself.</p>
+      <p>The final lab assessment in January (20% of the grade): one paper with an x86 part, a RISC-V part (since 2024) and general questions on performance, caches and floating point. Here every paper is whole, in its original order, with one timer. Code questions run against tests and value answers are checked automatically. For text answers you see the model answer and mark yourself. To practise one kind of question at a time, use the <a href="index.html#/practice/coloc">colocviu exercises</a>, chapter by chapter.</p>
       <p class="muted">Practising one topic at a time? The same questions are also in the <a href="asm.html">Assembly lab</a> and the <a href="rv.html">RISC-V lab</a>. The written final exam is on the <a href="exams.html">Final exams</a> page.</p></header>
     <h2 class="sec">Practice papers <small>new, in the style of the 2024 and 2025 papers</small></h2>
     ${prac.length ? `<div class="tlist">${prac.map(row).join('')}</div>` : '<p class="muted">Being written.</p>'}

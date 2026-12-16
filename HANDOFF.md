@@ -33,3 +33,13 @@ URLs in data/slides.js). exams/results/ is private and synced via `proj data`.
 
 - 2026-12-16: Desktop shortcut created on the Mac (sh exams/make-shortcut.sh; run it once on the Linux laptop too).
   exams/start.sh now restarts a server left running from an older server.py (it had been serving stale code since Dec 4).
+
+- 2026-12-16: **Practice page** (index.html#/practice, nav "Practice"), asked for by the user: 353 written exercises.
+  Final set (204): every Seminar 0x00-0x05 exercise (orig, 80) + new ones per chapter (num, info, logic, arith, isa,
+  mem, bin). Colocviu set (149): 11 chapters, one per kind of past colocviu question, each with a `like` label.
+  Mistakes found in Rusu's seminar notes are corrected and flagged inside the solutions (e.g. s5 ex. 1 a/c impossible,
+  s5 ex. 7b CPI 2.125, s3 ex. 11 0.2+0.3 = 0.5 exactly, s2 ex. 13 needs a >= b). Check: node tools/practice-check.js.
+  Seminar 0x05 in the viewer is now the 52-page solution deck (pdfs-ro/...Seminar 0x05 - rezolvari.pdf, from /~crusu/asc/).
+  Fixed the asm-tests explanation claiming the simulator rejects `inc var` without a suffix (it assumes l).
+  Next: if new seminars/lab tests appear, add exercises to the matching data/practice-*.js (ids never renumbered).
+

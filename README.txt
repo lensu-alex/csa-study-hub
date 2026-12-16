@@ -16,6 +16,10 @@ Pages
   colocviu.html  the January final lab assessment as whole timed papers (x86 + RISC-V + general parts in the
               original order): 15 past papers composed from data/asm-tests.js + data/rv-tests.js (data/coloc.js), and
               6 generated practice papers (data/coloc-practice.js). Check: node tools/coloc-check.js
+  index.html#/practice  practice exercises in two sets, by chapter, with levels, hints and worked solutions:
+              "final" = every exercise of seminars 0x00-0x05 (marked From Seminar) + new ones of the past-final kinds,
+              "coloc" = one chapter per kind of question in the past colocviu papers. Data: data/practice-*.js,
+              chapters data/practice-chapters.js, format tools/PRACTICE-GUIDE.md. Check: node tools/practice-check.js
   exams.html  final-exam practice, graded by Claude Code on your laptop (see below).
 
 Folders

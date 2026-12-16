@@ -3220,7 +3220,7 @@ window.ASM_TESTS = [
      "Error from as: \"no instruction mnemonic suffix given and no register operands; can't size instruction\"."
     ],
     "explain": [
-     "The simulator rejects it in the same way: \"no register tells the operand size, add a suffix\"."
+     "Careful: the site's simulator is more lenient than GNU as here. It assumes a long (`l`) when no size is given, so in the simulator the instruction runs; on the exam, answer with the real assembler's behaviour."
     ]
    },
    {
@@ -3773,7 +3773,7 @@ window.ASM_TESTS = [
      "Error from as: \"no instruction mnemonic suffix given and no register operands; can't size instruction\"."
     ],
     "explain": [
-     "The simulator rejects it in the same way: \"no register tells the operand size, add a suffix\"."
+     "Careful: the site's simulator is more lenient than GNU as here. It assumes a long (`l`) when no size is given, so in the simulator the instruction runs; on the exam, answer with the real assembler's behaviour."
     ]
    },
    {

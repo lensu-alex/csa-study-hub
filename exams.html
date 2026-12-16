@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSA Final Exams</title>
-<link rel="stylesheet" href="assets/app.css?v=11">
+<link rel="stylesheet" href="assets/app.css?v=12">
 <script>try { var t = localStorage.getItem('csa.theme'); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}</script>
 <style>
 .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
@@ -87,6 +87,7 @@ details.model ul { margin: 6px 0 0 18px; color: var(--muted); font-size: 13.5px;
     <a href="index.html#/quiz">Quizzes</a>
     <a href="index.html#/cards">Flashcards</a>
     <a href="index.html#/cheats">Cheat sheet</a>
+    <a href="index.html#/practice">Practice</a>
     <a href="asm.html">Assembly</a>
     <a href="rv.html">RISC-V</a>
     <a href="colocviu.html">Colocviu</a>
@@ -197,7 +198,7 @@ async function home() {
   app.innerHTML = `<div class="page">
     <div class="page-head"><h1>Final exams</h1>
       <p>Written finals in the style of Cristian Rusu's papers: 100 points, 120 minutes, no calculator (materials on the desk are allowed).
-      Write your answers, press <b>Submit for grading</b>, and Claude grades every part against a model answer and rubric, then shows you the corrections.</p></div>
+      Write your answers, press <b>Submit for grading</b>, and Claude grades every part against a model answer and rubric, then shows you the corrections. To practise one topic at a time first, use the <a href="index.html#/practice/final">exercises for the final</a> (every seminar exercise, with solutions).</p></div>
     ${OFFLINE ? `<div class="panel warn" style="margin-bottom:20px"><b>Marking yourself.</b> Without the local exam server you take a paper here and then compare each answer with the model answer and rubric and give yourself the points. To have Claude grade it, run <code>python3 exams/server.py --open</code> in the study-hub folder on your laptop (Mac or Linux, needs Claude Code).</div>` : ''}
     ${data.grader ? '' : `<div class="panel bad" style="margin-bottom:20px">The <code>claude</code> command was not found on this machine, so answers will be saved but not graded. Install Claude Code, log in, restart the server and press Regrade.</div>`}
     <h2 class="sec">Practice papers <small>${practice.length}</small></h2>

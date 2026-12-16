@@ -52,8 +52,8 @@ DOCS = [
          blurb="Binary multiplication and division, IEEE 754 conversions and operations.", topics=[]),
     dict(id="s4", pdf=RO + "Seminar 0x04 - rezolvari.pdf", kind="seminar", n=4, lang="ro", title="Seminar 0x04: x86 code, instruction sets, pipelining",
          blurb="Short questions on 32-bit systems, instruction encoding, assembly vs C, pipeline timing (Romanian).", topics=[]),
-    dict(id="s5", pdf=RO + "Seminar 0x05.pdf", kind="seminar", n=5, lang="ro", title="Seminar 0x05: memory hierarchy and performance",
-         blurb="Cache access times, performance averages, Amdahl and Gustafson (problem sheet, Romanian).", topics=[]),
+    dict(id="s5", pdf=RO + "Seminar 0x05 - rezolvari.pdf", kind="seminar", n=5, lang="ro", title="Seminar 0x05: memory hierarchy and performance",
+         blurb="Cache access times, performance averages, Amdahl and Gustafson, with the solutions (Romanian).", topics=[]),
 
     dict(id="labc", pdf=EN + "Laboratory Introduction to C.pdf", kind="lab", title="Before the labs: introduction to C",
          blurb="The C you need: types, pointers, arrays, functions, compiling with gcc.", topics=[]),

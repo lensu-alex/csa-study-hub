@@ -134,6 +134,7 @@ function route() {
   if (name === 'cards') return cards();
   if (name === 'cheats') return cheats();
   if (name === 'glossary') return glossary();
+  if (name === 'practice') return practice(parts[1], parts[2]);
   if (name === 'search') { let q = ''; try { q = decodeURIComponent(parts.slice(1).join('/')); } catch (e) { /* malformed escape */ } return search(q); }
   home();
 }
@@ -183,6 +184,7 @@ function home() {
         <a class="btn ghost big" href="rv.html">RISC-V lab</a>
         <a class="btn ghost big" href="colocviu.html">Colocviu</a>
         <a class="btn ghost big" href="exams.html">Final exams</a>
+        <a class="btn ghost big" href="#/practice">Practice exercises</a>
         <a class="btn ghost big" href="#/quiz/mix">Mixed quiz · ${MIX_SIZE} questions</a>
       </div>
     </header>
@@ -205,6 +207,8 @@ function home() {
       <a class="feature" href="rv.html"><h3>RISC-V lab</h3><p>Lab part 0x02 in the browser: a Ripes-like RV32IM simulator, an encoder, a pipeline tool, lessons, exercises and the RISC-V parts of the past lab tests.</p><span>Open the RISC-V lab →</span></a>
       <a class="feature" href="colocviu.html"><h3>Colocviu</h3><p>The January final lab assessment as whole timed papers: x86, RISC-V and general parts together. Every past paper since 2020, translated, plus new practice papers.</p><span>Colocviu papers →</span></a>
       <a class="feature" href="exams.html"><h3>Final exam practice</h3><p>The real past finals translated to English plus new practice papers in the same style. Write your answers and Claude grades them on your laptop.</p><span>Practice exams →</span></a>
+      <a class="feature" href="#/practice/final"><h3>Exercises for the final</h3><p>Every exercise from Rusu’s seminars, with the solution typed out, plus new ones of the same kinds, chapter by chapter, from easy to hard.</p><span>Seminar exercises →</span></a>
+      <a class="feature" href="#/practice/coloc"><h3>Exercises for the colocviu</h3><p>One chapter for every kind of question in the past lab papers: x86 data, procedures, objdump, floats, RISC-V encoding, pipeline and cache.</p><span>Colocviu exercises →</span></a>
     </div>
 
     <h2 class="sec">Lectures</h2>
@@ -600,6 +604,124 @@ function cards() {
   teardown = () => document.removeEventListener('keydown', onKey);
   backup($('#backup'));
   load();
+}
+
+/* ---------- practice exercises (data/practice-*.js, chapters in data/practice-chapters.js) ---------- */
+const PSETS = window.CSA_PRACTICE_SETS || {};
+const PRACTICE = (window.CSA_PRACTICE || []).filter(x => PSETS[x.set] && PSETS[x.set].chapters.some(c => c.id === x.ch));
+const LEVEL = { 1: 'Easy', 2: 'Medium', 3: 'Hard' };
+// Exercise text: paragraphs, "- " bullets, and ``` blocks shown as preformatted code.
+function ptext(s) {
+  const out = []; let code = null, list = [];
+  const flush = () => { if (list.length) { out.push(`<ul>${list.map(l => `<li>${inline(l)}</li>`).join('')}</ul>`); list = []; } };
+  for (const line of String(s).split('\n')) {
+    if (line.trim() === '```') { if (code) { out.push(`<pre class="ex-code">${esc(code.join('\n'))}</pre>`); code = null; } else { flush(); code = []; } continue; }
+    if (code) { code.push(line); continue; }
+    if (/^\s*- /.test(line)) { list.push(line.replace(/^\s*- /, '')); continue; }
+    flush();
+    if (line.trim()) out.push(`<p>${inline(line)}</p>`);
+  }
+  if (code) out.push(`<pre class="ex-code">${esc(code.join('\n'))}</pre>`);
+  flush();
+  return out.join('');
+}
+
+function practice(setId, only) {
+  setNav('practice');
+  if (!PSETS[setId]) setId = store.get('practice.set', 'final');
+  if (!PSETS[setId]) setId = Object.keys(PSETS)[0];
+  store.set('practice.set', setId);
+  const S = PSETS[setId], ALL = PRACTICE.filter(x => x.set === setId);
+  const chapters = S.chapters.filter(c => ALL.some(x => x.ch === c.id));
+  const chNum = id => S.chapters.findIndex(c => c.id === id) + 1;
+  const k = name => `practice.${setId}.${name}`;
+  let pick = chapters.some(c => c.id === only) ? only : store.get(k('ch'), '');
+  if (!chapters.some(c => c.id === pick)) pick = '';
+  let lvl = store.get(k('lvl'), 0), orig = store.get(k('orig'), false), todo = store.get(k('todo'), false);
+  const marks = store.get('practice', {});
+  const nOrig = ALL.filter(x => x.orig).length;
+  const otherSets = Object.keys(PSETS).map(id => `<a class="seg${id === setId ? ' on' : ''}" href="#/practice/${id}"${id === setId ? ' aria-current="page"' : ''}>${esc(PSETS[id].title)}<small>${PRACTICE.filter(x => x.set === id).length}</small></a>`).join('');
+  app.innerHTML = `
+  <section class="page narrow">
+    <header class="page-head"><h1>Practice exercises</h1><div class="segs" role="tablist">${otherSets}</div><p>${esc(S.blurb)} Try each one on paper first. Hints open one at a time; the full solution is underneath. Mark what you solved on your own, and the rest stays on your list.</p></header>
+    ${ALL.length ? `
+    <div class="lec-pick" id="pCh" role="group" aria-label="Chapters"><span class="lec-pick-label">Chapter</span><button type="button" class="lec-chip" data-c="">All</button>${chapters.map(c => `<button type="button" class="lec-chip" data-c="${c.id}" title="${esc(c.t)}">${chNum(c.id)}</button>`).join('')}</div>
+    <div class="lec-pick" id="pLvl" role="group" aria-label="Difficulty"><span class="lec-pick-label">Level</span><button type="button" class="lec-chip" data-l="0">All</button>${[1, 2, 3].map(l => `<button type="button" class="lec-chip" data-l="${l}"><i class="lvl-dot l${l}"></i>${LEVEL[l]}</button>`).join('')}</div>
+    <div class="filters">${nOrig ? '<label class="check"><input id="pOrig" type="checkbox"> Only exercises from the seminars</label>' : ''}<label class="check"><input id="pTodo" type="checkbox"> Only exercises I have not solved yet</label><span class="hint" id="pCount"></span></div>
+    <div id="pList"></div>` : '<div class="empty"><h2>Coming soon</h2><p>The exercises for this part are still being written.</p></div>'}
+  </section>`;
+  if (!ALL.length) return;
+  $('#pTodo').checked = todo;
+  if (nOrig) $('#pOrig').checked = orig;
+  const inPick = x => (!pick || x.ch === pick) && (!lvl || x.lvl === lvl) && (!orig || x.orig);
+  const solvedOf = list => list.filter(y => marks[y.id] === 2).length;
+  const count = () => { const all = ALL.filter(inPick); $('#pCount').textContent = `${solvedOf(all)} of ${all.length} solved`; };
+  // within a chapter: the seminar's own exercises first (seminar page order), then the rest from easy to hard
+  const order = (a, b) => (b.orig ? 1 : 0) - (a.orig ? 1 : 0) || (a.orig ? a.p - b.p : a.lvl - b.lvl);
+  const hintsOf = x => [`Method: ${x.topic.charAt(0).toUpperCase() + x.topic.slice(1)}.`].concat(x.hints || []);
+  const where = x => { const d = byId[x.doc]; if (!d) return ''; const what = d.kind === 'lecture' ? 'slide' : 'page'; return `<a class="ex-where" href="#/doc/${d.id}/${x.p}">${x.orig ? 'Solved in' : 'Theory:'} ${esc(docLabel(d))}, ${what} ${x.p} →</a>`; };
+  const card = (x, i) => {
+    const d = byId[x.doc];
+    const tag = x.orig ? `<span class="drill-orig">From ${esc(docLabel(d))}</span>` : x.like ? `<span class="drill-sem" title="The past question this exercise is modelled on">Like ${esc(x.like)}</span>` : '';
+    return `<article class="drill${x.orig ? ' orig' : ''}${marks[x.id] === 2 ? ' solved' : ''}" data-id="${esc(x.id)}">
+        <div class="drill-head"><span class="q-num">${i + 1}</span><span class="lvl"><i class="lvl-dot l${x.lvl}"></i>${LEVEL[x.lvl]}</span>${tag}${where(x)}</div>
+        <div class="drill-q">${ptext(x.q)}</div>
+        <div class="drill-more"></div>
+        <div class="drill-actions">
+          <button class="btn ghost" type="button" data-act="hint">Hint 1 of ${hintsOf(x).length}</button>
+          <button class="btn ghost" type="button" data-act="sol">Show the solution</button>
+          <span class="grow"></span>
+          <button class="btn ghost${marks[x.id] === 1 ? ' on' : ''}" type="button" data-act="no">Not yet</button>
+          <button class="btn${marks[x.id] === 2 ? ' on' : ''}" type="button" data-act="yes">${marks[x.id] === 2 ? 'Solved ✓' : 'I solved it'}</button>
+        </div>
+      </article>`;
+  };
+  const docLinks = c => (c.docs || []).filter(id => byId[id]).map(id => `<a href="#/doc/${id}/1">${esc(docLabel(byId[id]))}</a>`).join(' · ');
+  const draw = () => {
+    $$('#pCh .lec-chip').forEach(b => { const on = b.dataset.c === pick; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    $$('#pLvl .lec-chip').forEach(b => { const on = +b.dataset.l === lvl; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    count();
+    const groups = chapters.map(c => {
+      const all = ALL.filter(x => x.ch === c.id && inPick(x));
+      const list = all.filter(x => !todo || marks[x.id] !== 2).sort(order);
+      if (!list.length) return '';
+      return `<section class="drill-group" data-ch="${c.id}"><h2><span class="ch-n">${chNum(c.id)}</span>${esc(c.t)}<small>${solvedOf(all)} / ${all.length} solved</small></h2><p class="ch-sub">${esc(c.sub)}${docLinks(c) ? ` · ${docLinks(c)}` : ''}</p>${list.map(card).join('')}</section>`;
+    }).join('');
+    $('#pList').innerHTML = groups || `<div class="empty"><h2>Nothing left here</h2><p>${todo ? 'You marked every exercise in this selection as solved.' : 'No exercises match these filters.'}</p></div>`;
+  };
+  $('#pCh').onclick = e => { const b = e.target.closest('.lec-chip'); if (!b) return; pick = b.dataset.c; store.set(k('ch'), pick); setUrl(`#/practice/${setId}` + (pick ? '/' + pick : '')); draw(); };
+  $('#pLvl').onclick = e => { const b = e.target.closest('.lec-chip'); if (!b) return; lvl = +b.dataset.l; store.set(k('lvl'), lvl); draw(); };
+  if (nOrig) $('#pOrig').onchange = e => { orig = e.target.checked; store.set(k('orig'), orig); draw(); };
+  $('#pTodo').onchange = e => { todo = e.target.checked; store.set(k('todo'), todo); draw(); };
+  $('#pList').onclick = e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const el = b.closest('.drill'), x = ALL.find(y => y.id === el.dataset.id), more = $('.drill-more', el);
+    const act = b.dataset.act;
+    if (act === 'hint') {
+      const shown = $$('.drill-hint', more).length, hs = hintsOf(x);
+      if (shown < hs.length) more.insertAdjacentHTML('beforeend', `<div class="drill-hint"><b>Hint ${shown + 1}</b>${ptext(hs[shown])}</div>`);
+      if (shown + 1 >= hs.length) b.remove(); else b.textContent = `Hint ${shown + 2} of ${hs.length}`;
+    } else if (act === 'sol') {
+      const sim = x.run ? (x.run.sim === 'rv' ? 'RISC-V' : 'x86') : '';
+      more.insertAdjacentHTML('beforeend', `<div class="drill-sol"><b>Solution${x.orig ? ' (as in the seminar)' : ''}</b>${ptext(x.a)}<p class="drill-ans">Answer: ${inline(x.ans)}</p>${x.run ? `<button class="btn ghost" type="button" data-act="run">Open in the ${sim} simulator ↗</button>` : ''}</div>`);
+      b.remove(); const h = $('button[data-act="hint"]', el); if (h) h.remove();
+    } else if (act === 'run') {
+      // the labs read their playground code from localStorage (csa.asm.code.play / csa.rv.code.play)
+      const lab = x.run.sim === 'rv' ? 'rv' : 'asm';
+      try { localStorage.setItem(`csa.${lab}.code.play`, JSON.stringify(x.run.code)); } catch (err) { /* private mode */ }
+      window.open(`${lab}.html#/play`, '_blank', 'noopener');
+    } else {
+      marks[x.id] = act === 'yes' ? 2 : 1; store.set('practice', marks);
+      el.classList.toggle('solved', act === 'yes');
+      const yes = $('button[data-act="yes"]', el);
+      yes.classList.toggle('on', act === 'yes'); yes.textContent = act === 'yes' ? 'Solved ✓' : 'I solved it';
+      $('button[data-act="no"]', el).classList.toggle('on', act === 'no');
+      count();
+      const g = el.closest('.drill-group'), all = ALL.filter(y => y.ch === x.ch && inPick(y));
+      $('h2 small', g).textContent = `${solvedOf(all)} / ${all.length} solved`;
+    }
+  };
+  draw();
 }
 
 /* ---------- progress backup (moves progress between devices: phone, laptop) ---------- */
