@@ -30,3 +30,6 @@ per-slide notes for seminar/lab/tutoring PDFs. Official answers we think are wro
 URLs in data/slides.js). exams/results/ is private and synced via `proj data`.
 
 **2026-12-04:** added the RISC-V lab; fixed the quiz "Next question" button showing before an answer (CSS `[hidden]` rule in assets/app.css); full browser sweep of every page found no errors.
+
+- 2026-12-16: Desktop shortcut created on the Mac (sh exams/make-shortcut.sh; run it once on the Linux laptop too).
+  exams/start.sh now restarts a server left running from an older server.py (it had been serving stale code since Dec 4).
