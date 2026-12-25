@@ -7,7 +7,7 @@ Progress is kept in the browser; the Flashcards page saves/loads a progress file
 
 Pages
   index.html  lectures (slide viewer with an English explanation per slide), quizzes, flashcards,
-              cheat sheet, glossary, search. Lectures 0x06-0x0C exist only in Romanian.
+              cheat sheet, glossary, search. Lectures 0x09-0x0C exist only in Romanian.
   asm.html    assembly lab: x86 AT&T simulator + gdb console (assets/x86.js, assets/gdb.js),
               lessons, exercises that check themselves, past + practice lab tests, tracing drills.
   rv.html     RISC-V lab (lab part 0x02): Ripes-like RV32IMC simulator (assets/rv32.js, byte-exact: real
@@ -34,9 +34,9 @@ Folders
   tools/           build.py (render slides), asm-run.js (run a program in the simulator from the CLI),
                    test/ (differential test of the simulator against Unicorn)
 
-Adding a lecture (e.g. when 0x06+ appear in English)
+Adding a lecture (e.g. when 0x09+ appear in English)
   1. Put the PDF in pdfs/ (or pdfs-ro/), add/adjust its entry in DOCS in tools/build.py.
-  2. python3 -m venv .venv && .venv/bin/pip install pymupdf && .venv/bin/python tools/build.py .
+  2. python3 -m venv .venv && .venv/bin/pip install pymupdf && .venv/bin/python tools/build.py . [ids]   (ids, e.g. c9 c10: only render those, keep the rest)
   3. Rewrite that lecture's block in data/notes-N.js (slide numbers change!) and its quiz/theory refs.
   Bump ?v=N on the script tags in index.html / asm.html after changes (GitHub Pages caches ~10 min).
 

@@ -177,7 +177,7 @@ function home() {
     <header class="hero">
       <p class="eyebrow">University of Bucharest · Fall 2026 · Cristian Rusu</p>
       <h1>Computer Systems Architecture</h1>
-      <p class="lede">All ${LECTURES.length} lecture decks in one place, each slide with a plain-language English explanation (lectures 0x06–0x0C exist only in Romanian). Learn x86 and RISC-V assembly in simulators that run right here, then practise for the lab test and the final.</p>
+      <p class="lede">All ${LECTURES.length} lecture decks in one place, each slide with a plain-language English explanation (lectures 0x09–0x0C exist only in Romanian). Learn x86 and RISC-V assembly in simulators that run right here, then practise for the lab test and the final.</p>
       <div class="hero-row">
         ${lastDoc ? `<a class="btn big" href="#/doc/${lastDoc.id}/${last.n}">Continue: ${esc(docLabel(lastDoc))}, slide ${last.n}</a>` : `<a class="btn big" href="#/doc/c1/1">Start with lecture 0x01</a>`}
         <a class="btn ghost big" href="asm.html">Assembly lab</a>

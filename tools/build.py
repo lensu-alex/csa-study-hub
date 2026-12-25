@@ -2,6 +2,7 @@
 import sys, os, re, json, fitz, urllib.parse
 
 site = sys.argv[1]
+only = set(sys.argv[2:])  # optional doc ids: render only these, keep the other entries of data/slides.js
 EN = "pdfs/Computer Systems Architecture (CSA) - "
 RO = "pdfs-ro/Arhitectura Sistemelor de Calcul (ASC) - "
 DOCS = [
@@ -20,13 +21,13 @@ DOCS = [
     dict(id="c5", pdf=EN + "Lecture 0x05.pdf", kind="lecture", n=5, label="Lecture 0x05", title="Multiplication, division and floating point",
          blurb="How hardware multiplies and divides binary integers, and the IEEE 754 floating-point format with its rounding and special values.",
          topics=["binary multiplication", "binary division", "IEEE 754", "float / double", "special values", "FP operations"]),
-    dict(id="c6", pdf=RO + "Curs 0x06.pdf", kind="lecture", n=6, label="Lecture 0x06", lang="ro", title="Modern computer architecture",
+    dict(id="c6", pdf=EN + "Lecture 0x06.pdf", kind="lecture", n=6, label="Lecture 0x06", title="Modern computer architecture",
          blurb="The von Neumann model and its parts: CPU, memory, buses, I/O, and why moving data matters as much as computing it.",
          topics=["von Neumann", "CPU", "registers", "memory", "buses", "I/O", "interrupts"]),
-    dict(id="c7", pdf=RO + "Curs 0x07.pdf", kind="lecture", n=7, label="Lecture 0x07", lang="ro", title="From source code to execution",
+    dict(id="c7", pdf=EN + "Lecture 0x07.pdf", kind="lecture", n=7, label="Lecture 0x07", title="From source code to execution",
          blurb="Instruction set architectures, how C becomes assembly and machine code, a small software-cracking demo and executing data as code.",
          topics=["ISA", "instruction formats", "compiling", "assembling & linking", "machine code", "software cracking", "shellcode"]),
-    dict(id="c8", pdf=RO + "Curs 0x08.pdf", kind="lecture", n=8, label="Lecture 0x08", lang="ro", title="Pipelining, branch prediction, out-of-order execution",
+    dict(id="c8", pdf=EN + "Lecture 0x08.pdf", kind="lecture", n=8, label="Lecture 0x08", title="Pipelining, branch prediction, out-of-order execution",
          blurb="Three tricks that make CPUs fast: overlapping instructions in a pipeline, guessing branches, and reordering independent instructions.",
          topics=["pipelining", "hazards", "stalls & forwarding", "branch prediction", "out-of-order execution"]),
     dict(id="c9", pdf=RO + "Curs 0x09.pdf", kind="lecture", n=9, label="Lecture 0x09", lang="ro", title="Multiprocessor systems and the memory hierarchy",
@@ -115,8 +116,18 @@ def page_title(page, fallback):
     t = norm(" ".join(s[3] for s in big))
     return t[:90] if 2 <= len(t) else fallback
 
+old = {}
+if only:
+    with open(os.path.join(site, "data", "slides.js"), encoding="utf-8") as f:
+        old = {d["id"]: d for d in json.loads(f.read().split("window.CSA_DOCS = ", 1)[1].rstrip().rstrip(";"))}
+
 total = 0
 for doc in DOCS:
+    if only and doc["id"] not in only:
+        doc.update({k: old[doc["id"]][k] for k in ("ar", "pages", "url")})
+        doc["pdf"] = old[doc["id"]]["pdf"]
+        total += len(doc["pages"])
+        continue
     d = fitz.open(os.path.join(site, doc["pdf"]))
     sd = os.path.join(site, "slides", doc["id"]); td = os.path.join(site, "thumbs", doc["id"])
     os.makedirs(sd, exist_ok=True); os.makedirs(td, exist_ok=True)

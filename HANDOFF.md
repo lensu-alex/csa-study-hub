@@ -1,5 +1,10 @@
 # Handoff
 
+**2026-12-25 (night):** lectures 0x06, 0x07 and 0x08 appeared in English on the course page and replaced the Romanian decks (same slides, same numbers, so notes,
+quiz refs and saved progress are unchanged); their notes no longer translate slide titles. `tools/build.py . c9 c10` now renders only the named decks.
+**Next:** do the same for 0x09-0x0C when they appear in English: PDF into pdfs/, `pdf=EN + ...` and no `lang="ro"` in build.py, run it for those ids,
+clean the translation lead-ins in data/notes-4.js, the "0x09-0x0C exist only in Romanian" line in assets/app.js and README.txt, bump `?v=`.
+
 **2026-12-25 (evening):** one Desktop shortcut, "Exam Prep", opens the front page with all hubs at http://localhost:8640 and Claude corrects exams in each of them (server: `../lensu-alex.github.io/local/`, shortcut: `sh ../lensu-alex.github.io/local/make-shortcut.sh`, once per laptop). `exams/start.sh` now opens that server; the per-hub shortcut and script are gone. This hub's `exams/server.py` still does its own grading logic. Every page links back to "All subjects".
 
 **2026-12-25:** the public exam page is self-check only (model answers and rubrics, no mention of Claude). Claude grading works when the page is opened through the local server / Desktop shortcut.
@@ -7,7 +12,7 @@
 **State (2026-12-03):** CSA study hub built from the TTCS hub, published on GitHub Pages
 (https://lensu-alex.github.io/csa-study-hub/). All content written and checked.
 
-- Theory: 12 lecture decks (0x00-0x05 English, 0x06-0x0C Romanian), English note on every slide (542),
+- Theory: 12 lecture decks (0x00-0x08 English, 0x09-0x0C Romanian), English note on every slide (542),
   ~290 quiz questions, ~290 theory flashcards, glossary, 160-row cheat sheet; seminars and lab handouts in the viewer.
 - Assembly lab (asm.html): own x86 simulator (assets/x86.js, differential-tested against Unicorn), gdb console,
   14 lessons, 59 exercises (214 tests), 33 lab tests (real past tests translated + 6 practice), tracing drills.

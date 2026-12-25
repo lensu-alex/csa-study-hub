@@ -9,7 +9,7 @@ Many decks use incremental builds: consecutive slides repeat the previous one pl
 For those, the note may be short ("Adds: …") and point back; do not repeat the whole explanation.
 
 Lecture ids: c0 (0x00 admin), c1, c2, c3 (= lectures 0x03 AND 0x04, one deck), c5, c6..c12 (0x06..0x0C).
-c6..c12 slides are in ROMANIAN. Notes are always in ENGLISH; for Romanian slides first say in one short line what the
+c9..c12 slides are in ROMANIAN (c6..c8 are English since 2026-12-25). Notes are always in ENGLISH; for Romanian slides first say in one short line what the
 slide says (translate the title/key terms, e.g. "**Memoria cache** = cache memory"), then explain.
 
 The reader: a first-year CS student (English-language program) who finds slides terse. Plain language, short,

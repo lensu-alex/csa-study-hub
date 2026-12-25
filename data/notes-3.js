@@ -1,4 +1,4 @@
-// Plain-language explanations shown next to each slide: lectures 0x06, 0x07, 0x08 (slides in Romanian).
+// Plain-language explanations shown next to each slide: lectures 0x06, 0x07, 0x08 (English slides since 2026-12-25).
 // One entry per slide number. Each entry is a list of strings:
 //   "text"        a paragraph            "- text"   a bullet
 //   "    text"    a line of code         "! text"   a "remember this" box
@@ -7,16 +7,16 @@ window.CSA_NOTES = Object.assign(window.CSA_NOTES || {}, {
 
 c6: {
   1: [
-    "**Arhitectura calculatoarelor moderne** = modern computer architecture. Lecture 0x06: how a real computer is put together (CPU, memory, storage, bus) and what happens when you press the power button."
+    "Lecture 0x06, **modern computer architecture**: how a real computer is put together (CPU, memory, storage, bus) and what happens when you press the power button."
   ],
   2: [
-    "**Data trecută** = last time: sequential logic, binary integer multiplication and division, floating-point representation and floating-point operations."
+    "**Last time**: sequential logic, binary integer multiplication and division, floating-point representation and floating-point operations."
   ],
   3: [
-    "**Cuprins** = contents: the basic architecture of computers, and some details about each hardware component."
+    "**Outline**: the basic architecture of computers, and some details about each hardware component."
   ],
   4: [
-    "**Structura cursului** = course structure, \"where are we\". We are leaving digital circuits and logic behind and moving to *computer architectures*, *instruction sets* (seturi de instrucțiuni), assembly, compilers and pipelining."
+    "**Course structure**, where we are. We are leaving digital circuits and logic behind and moving to *computer architectures*, *instruction sets*, assembly, compilers and pipelining."
   ],
   5: [
     "The layers of abstraction, top to bottom: **problem → algorithm → program → OS/VM (operating system / virtual machine) → ISA (Instruction Set Architecture) → microarchitecture → logic → circuits → electrons/physics**.",
@@ -24,7 +24,7 @@ c6: {
     "! The ISA is the contract between software and hardware. x86 is an ISA; an Intel Core i7 and an AMD Ryzen are two different microarchitectures for it."
   ],
   6: [
-    "**Operații de bază** = basic operations of a computer: what happens at power-on (pornirea sistemului).",
+    "**Basic operations** of a computer: what happens at power-on (system startup).",
     "- Power reaches the components, the CPU starts and runs the **BIOS** (Basic Input Output System).",
     "- The BIOS tests the hardware (RAM, I/O, disk). This check is called POST (Power-On Self-Test).",
     "- The BIOS is stored in **ROM** (Read Only Memory) on the motherboard, a non-volatile memory, and copied to RAM to run.",
@@ -44,13 +44,13 @@ c6: {
     "! ROM = combinational circuit (address in → content out, no state). Example: a 2^10 × 8 ROM has 10 address lines and 8 data lines, 1024 bytes."
   ],
   9: [
-    "**Mai multe sisteme de operare** = several operating systems on the same computer. The screenshot is **GRUB** (GRand Unified Bootloader), the boot menu on Linux machines that lets you choose Ubuntu, a recovery mode, a memory test or Windows."
+    "**Multiple operating systems** on the same computer. The screenshot is **GRUB** (GRand Unified Bootloader), the boot menu on Linux machines that lets you choose Ubuntu, a recovery mode, a memory test or Windows."
   ],
   10: [
-    "**OS-ul preia controlul** = the OS takes over from the BIOS. From then on only the OS touches peripherals directly, through **drivers** (code that knows how to talk to one device).",
-    "- **Virtualizare** (hardware virtualization): a **hypervisor** runs several OSs at once. *Type 1* (native, bare metal) runs directly on hardware (e.g. VMware ESXi, Xen); *Type 2* (hosted) runs as a program inside a normal OS (e.g. VirtualBox).",
-    "- **Emulare** = emulation: software imitates a different CPU/hardware (slower, e.g. QEMU running ARM code on x86).",
-    "- **Containere** (Docker): share the host's kernel, only isolate processes and files. Much lighter than a virtual machine.",
+    "**The OS takes control** from the BIOS. From then on only the OS touches peripherals directly, through **drivers** (code that knows how to talk to one device).",
+    "- **Virtualization** (in hardware): a **hypervisor** runs several OSs at once. *Type 1* (native, bare metal) runs directly on hardware (e.g. VMware ESXi, Xen); *Type 2* (hosted) runs as a program inside a normal OS (e.g. VirtualBox).",
+    "- **Emulation**: software imitates a different CPU/hardware (slower, e.g. QEMU running ARM code on x86).",
+    "- **Containers** (Docker): share the host's kernel, only isolate processes and files. Much lighter than a virtual machine.",
     "! Past exam: \"the technology that lets you run virtual machines is …\" → virtualization (a hypervisor)."
   ],
   11: [
@@ -58,13 +58,13 @@ c6: {
     "Once the OS is running, the boot sequence is over and the computer enters its normal processing cycle (fetch, decode, execute, again and again)."
   ],
   12: [
-    "**Arhitectura de bază** = basic architecture. A computer must be able to:",
-    "- **compute** (să calculeze): execute instructions;",
-    "- **communicate** (să comunice): move bits between electronic components;",
-    "- **store** (să stocheze): keep the data the instructions use, and the instructions themselves."
+    "**Basic architecture**. A computer must be able to:",
+    "- **compute**: execute instructions;",
+    "- **communicate**: move bits between electronic components;",
+    "- **store**: keep the data the instructions use, and the instructions themselves."
   ],
   13: [
-    "The basic block diagram. Translations: **Unitatea de Control** = control unit (CU), **Unitatea Aritmetică/Logică** = arithmetic logic unit (ALU, Romanian UAL), **Regiștri** = registers, **Memoria Principală** = main memory (RAM), **Memoria de Stocare** = storage (disk), **Periferice Intrare/Ieșire** = input/output peripherals.",
+    "The basic block diagram: the **CPU** contains the **control unit** (CU, directs the work), the **arithmetic/logic unit** (ALU, computes) and the **registers** (tiny fast storage). Around it are **main memory** (RAM), **storage memory** (disk) and the **input/output peripherals** (keyboard, screen, network…).",
     "Everything talks over a shared **BUS** (a set of wires carrying addresses, data and control signals)."
   ],
   14: [
@@ -78,22 +78,22 @@ c6: {
     "Modern CPUs have absorbed the northbridge (the memory controller is now on the CPU chip)."
   ],
   17: [
-    "**Tipul arhitecturii** = architecture type.",
-    "- **Harvard**: separate memories (and buses) for code (memorie cod) and data (memorie date). The CPU can fetch an instruction and read data at the same time.",
-    "- **von Neumann**: one memory holds both code and data (memorie cod/date), one bus. Simpler, but instruction fetch and data access compete for the bus (the \"von Neumann bottleneck\").",
+    "**Type of computer architecture**:",
+    "- **Harvard**: separate memories (and buses) for code and data. The CPU can fetch an instruction and read data at the same time.",
+    "- **von Neumann**: one memory holds both code and data, one bus. Simpler, but instruction fetch and data access compete for the bus (the \"von Neumann bottleneck\").",
     "Red note: recent computers are starting to not be von Neumann. In practice CPUs use separate L1 caches for instructions and data (Harvard-like inside) but one shared RAM (von Neumann outside).",
     "! Harvard = code and data in separate memories; von Neumann = one memory for both (stored-program computer)."
   ],
   18: [
-    "**Unitatea Centrală de Procesare** = Central Processing Unit (CPU), the \"brain\" (creierul) that executes instructions. It has 5 main components; the first is the **clock** (ceasul).",
+    "**Central Processing Unit** (CPU), the \"brain\" that executes instructions. It has 5 main components; the first is the **clock**.",
     "The clock is a circuit that produces a regular square wave; every sequential part (registers, flip-flops) updates on its ticks. Its frequency is measured in MHz or GHz.",
     "Example: 3 GHz = 3·10^9 ticks per second, so one cycle lasts 1/(3·10^9) s ≈ 0.33 ns. Higher is better *in general*, but not the only thing that matters (see CPI later)."
   ],
   19: [
-    "Component 2: **registers** (regiștri), the CPU's own tiny, very fast \"memory\". On 32-bit x86: `%eax`, `%ebx`, `%ecx`, `%edx`, `%esi`, `%edi`, `%esp`, `%ebp`, plus `%eip` (instruction pointer) and `EFLAGS`."
+    "Component 2: **registers**, the CPU's own tiny, very fast \"memory\". On 32-bit x86: `%eax`, `%ebx`, `%ecx`, `%edx`, `%esi`, `%edi`, `%esp`, `%ebp`, plus `%eip` (instruction pointer) and `EFLAGS`."
   ],
   20: [
-    "Component 3: the **ALU** (UAL, \"operations\"): integer arithmetic, logic operations (AND, OR, XOR, NOT, shifts), floating-point arithmetic, and special operations (sqrt, exp, trigonometric functions).",
+    "Component 3: the **ALU** (\"operations\"): integer arithmetic, logic operations (AND, OR, XOR, NOT, shifts), floating-point arithmetic, and special operations (sqrt, exp, trigonometric functions).",
     "Red question: after any operation we know \"for free\" whether the result was zero. Is that useful? Yes: the ALU sets the **zero flag** (ZF) in EFLAGS, and conditional jumps use it.",
     "    subl $1, %ecx      # sets ZF when %ecx becomes 0",
     "    jnz loop           # jump back while not zero, no separate compare needed"
@@ -102,7 +102,7 @@ c6: {
     "Component 4: the **BUS**. The CPU needs bit strings from main memory or storage, needs to write results back, and coordinates the peripherals: all of it travels over the bus."
   ],
   22: [
-    "Component 5: the **control unit** (UC, \"the instructions\"). It repeats three steps:",
+    "Component 5: the **control unit** (CU, \"the instructions\"). It repeats three steps:",
     "- **fetch**: read the next instruction from memory, at the address held in the **Instruction Pointer** (IP; `%eip` on x86);",
     "- **decode**: the *instruction decoder* circuit looks at the bits to understand what to do;",
     "- **execute**: do it. This may change IP (a jump) or send something over the bus to memory. Then compute the next IP.",
@@ -135,7 +135,7 @@ c6: {
     "Summary of the 5 CPU components: **clock**, **registers** (memory), **ALU** (operations), **bus**, **control unit** (instructions)."
   ],
   27: [
-    "**Memoria principală** = main memory: holds code and data, and is **volatile** (loses its content without power).",
+    "**Main memory** holds code and data, and is **volatile** (loses its content without power).",
     "- **SRAM** (Static RAM): built from flip-flops (about 6 transistors per bit). Fast, expensive. CPU registers and caches are this kind.",
     "- **DRAM** (Dynamic RAM): each bit is one transistor + one capacitor. Capacitors leak charge, so DRAM must be **refreshed** every few tens of milliseconds.",
     "Red questions: why is DRAM cheaper? Fewer components per bit, so more bits per chip area. Disadvantages? Slower, needs refresh, reads are destructive and must be rewritten.",
@@ -143,35 +143,35 @@ c6: {
   ],
   28: [
     "**DDR RAM** = Double Data Rate RAM (DDR4, DDR5, DDR6): transfers data on **both** the rising and the falling edge of the clock, so twice per cycle (see the picture: SDRAM one blue block per cycle, DDR SDRAM two red blocks).",
-    "Performance depends on: capacity (capacitate), whether it has **ECC** (Error-Correcting Code, built-in error correction, think Hamming codes), access time (how long from the read command until the data is ready, plus the refresh time) and power consumption.",
+    "Performance depends on: capacity, whether it has **ECC** (Error-Correcting Code, built-in error correction, think Hamming codes), access time (how long from the read command until the data is ready, plus the refresh time) and power consumption.",
     "Example: DDR4 with a 1333 MHz clock does 2666 million transfers/s, which is why it is sold as \"DDR4-2666\"."
   ],
   29: [
-    "**Ce avem azi?** = what do we have today? A chart of transfer rate per pin (Mb/s, log scale) by year: DDR2→DDR5, low-power LPDDR, and graphics GDDR (fastest). The rate roughly doubles every few years."
+    "**What do we have today?** A chart of transfer rate per pin (Mb/s, log scale) by year: DDR2→DDR5, low-power LPDDR, and graphics GDDR (fastest). The rate roughly doubles every few years."
   ],
   30: [
-    "**Ce ne interesează la memorie?** = what do we care about in memory? A laptop spec table: capacity 32 GB, type DDR4, 4 slots (2 used), frequency 2666 MHz, maximum supported 128 GB. These are the numbers you read when buying RAM."
+    "**What do we care about in memory?** A laptop spec table (the screenshot is in Romanian: *capacitate* = capacity, *sloturi* = slots, *frecvență* = frequency): capacity 32 GB, type DDR4, 4 slots (2 used), frequency 2666 MHz, maximum supported 128 GB. These are the numbers you read when buying RAM."
   ],
   31: [
-    "**Memoria de stocare** = storage: holds code and data and is **non-volatile** (keeps it without power).",
+    "**Storage memory** holds code and data and is **non-volatile** (keeps it without power).",
     "- **SSD** (Solid State Disk): flash memory, fast, (still) more expensive per GB, and writing is much slower than reading.",
     "- **HDD** (Hard Disk Drive): mechanical, spinning platters and a moving read/write head, so slow random access and fragile (the picture shows the SSD tolerates much stronger shocks)."
   ],
   32: [
-    "The **bus** connects CPU and memory. Its properties: **bandwidth** (capacitate: how many bits per transfer, e.g. 64 bits wide) and **speed** (MHz). Bandwidth per second = width × transfers per second.",
+    "The **bus** connects CPU and memory. Its properties: **bandwidth** (capacity: how many bits per transfer, e.g. 64 bits wide) and **speed** (MHz). Bandwidth per second = width × transfers per second.",
     "Example: a 64-bit (8-byte) bus at 2666 MT/s moves 8 × 2666·10^6 ≈ 21.3 GB/s."
   ],
   33: [
     "The full basic diagram again. Red note: such a system can only execute **machine code for a single stream** (one instruction stream at a time). Running several streams in parallel needs more cores or the tricks of later lectures (pipelining, out-of-order execution)."
   ],
   34: [
-    "**Ce am făcut astăzi** = what we did today: the basic architecture of computers, and the Instruction Set Architecture (ISA)."
+    "**What we did today**: the basic architecture of computers, and the Instruction Set Architecture (ISA)."
   ],
   35: [
-    "**Data viitoare** = next time: more on basic architecture, and from source code to machine code (lecture 0x07)."
+    "**Next time**: more on basic architecture, and from source code to machine code (lecture 0x07)."
   ],
   36: [
-    "**Lectură suplimentară** = further reading: Patterson & Hennessy (\"PH book\") sections 2.5 and 4.1–4.4, Ben Eater's videos on a 7-segment decoder and on replacing combinational logic with an EEPROM (the \"ROM is a truth table\" idea from slide 8), and the Crash Course Computer Science episodes on the ALU, registers/RAM, the CPU and instructions."
+    "**Further reading**: Patterson & Hennessy (\"PH book\") sections 2.5 and 4.1–4.4, Ben Eater's videos on a 7-segment decoder and on replacing combinational logic with an EEPROM (the \"ROM is a truth table\" idea from slide 8), and the Crash Course Computer Science episodes on the ALU, registers/RAM, the CPU and instructions."
   ],
   37: [
     "Empty closing slide."
@@ -180,25 +180,25 @@ c6: {
 
 c7: {
   1: [
-    "**De la cod sursă la execuție** = from source code to execution. Lecture 0x07: what the ISA contains, how C or assembly becomes machine code, how to inspect a binary, and why the OS stops data from being run as code."
+    "Lecture 0x07, **from source code to execution**: what the ISA contains, how C or assembly becomes machine code, how to inspect a binary, and why the OS stops data from being run as code."
   ],
   2: [
-    "**Data trecută** = last time: the basic architecture of computers. One conclusion: **communication** between components is as important as the processing itself."
+    "**Last time**: the basic architecture of computers. One conclusion: **communication** between components is as important as the processing itself."
   ],
   3: [
-    "**Cuprins** = contents: short review of the basic architecture, the ISA (Instruction Set Architecture), from source code to machine code, software cracking (modifying a binary), and executing data (executarea datelor)."
+    "**Outline**: short review of the basic architecture, the ISA (Instruction Set Architecture), from source code to machine code, software cracking (modifying a binary), and executing data."
   ],
   4: [
     "Review of the basic diagram from lecture 0x06: CPU (control unit, ALU, registers), main memory, storage, input and output peripherals, all joined by the bus."
   ],
   5: [
-    "Red note: communication with peripherals usually goes through **buffers in memory** (buffer-e). The device writes into a RAM area (often with DMA) and the CPU reads it from there, rather than talking to the device byte by byte."
+    "Red note: communication with peripherals usually goes through **buffers in memory**. The device writes into a RAM area (often with DMA) and the CPU reads it from there, rather than talking to the device byte by byte."
   ],
   6: [
     "Red note: such a system can **only execute machine code**. Everything you write (C, assembly, Python) must end up as machine code to run."
   ],
   7: [
-    "**Cod mașină** = machine code: binary instructions executed directly by the CPU. The CPU can only run machine code (CM); anything else is translated into it.",
+    "**Machine code**: binary instructions executed directly by the CPU. The CPU can only run machine code; anything else is translated into it.",
     "Machine code comes from source code. Source code is generic; machine code is specific to the assembler, the CPU and the OS.",
     "The diagram: each source file goes through the **assembler** (or compiler) into an **object file** (.o, machine code that is not yet runnable); the **linker** joins all object files with the **program library** (e.g. the C standard library) into one **executable file**."
   ],
@@ -218,7 +218,7 @@ c7: {
     "! `ld` alone: entry point `_start`, no libc. `gcc -m32`: entry point `main`, libc linked in, so `printf`/`scanf` work."
   ],
   10: [
-    "**În general** = in general (not just for assembly): **source code → (compile) → assembly → (assemble) → object file → (link, with libraries) → binary (executable) file → (load) → process** running in memory.",
+    "**In general** (not just for assembly): **source code → (compile) → assembly → (assemble) → object file → (link, with libraries) → binary (executable) file → (load) → process** running in memory.",
     "! Compile, assemble, link, load: four steps, in this order. The loader is part of the OS."
   ],
   11: [
@@ -242,7 +242,7 @@ c7: {
     "! x86 is little-endian. To store 0x12345678 at address a: a: 78, a+1: 56, a+2: 34, a+3: 12."
   ],
   14: [
-    "**Arhitectura setului de instrucțiuni** = Instruction Set Architecture (ISA): the syntax and meaning of the assembly language, i.e. everything a programmer can see: **registers** (regiștri), **instructions** (instrucțiuni), **data types** (tipuri de date) and **memory addressing modes** (metode de adresare a memoriei)."
+    "**Instruction Set Architecture** (ISA): the syntax and meaning of the assembly language, i.e. everything a programmer can see: **registers**, **instructions**, **data types** and **memory addressing modes**."
   ],
   15: [
     "Registers of 32-bit x86. The general-purpose ones: `%eax` (accumulator), `%ebx` (base), `%ecx` (counter), `%edx` (data), `%esi` (source index), `%edi` (destination index), `%esp` (stack pointer), `%ebp` (base pointer).",
@@ -258,7 +258,7 @@ c7: {
     "Same slide with the reference: the full list of registers and instructions is in the *Intel 64 and IA-32 Architectures Software Developer Manuals*."
   ],
   17: [
-    "**Regiștrii sunt grupați și indexați** = registers are grouped and indexed in a **register file**: a small memory addressed by register number.",
+    "**Registers are grouped and indexed** in a **register file**: a small memory addressed by register number.",
     "- **read register 1 / 2**: the numbers (indexes) of the two registers to read;",
     "- **read data 1 / 2**: the values that come out;",
     "- **write register**: the number of the register to write;",
@@ -272,7 +272,7 @@ c7: {
     "Inside the write side: an **n-to-2^n decoder** turns the register number into one active line; it is ANDed with the **Write** signal, so only that one register's clock/enable (C) input fires and it loads the **register data** (D)."
   ],
   20: [
-    "**Instrucțiuni**: the format is `<opcode> <operand list>`. In AT&T syntax, `add op1, op2` means **op2 ← op2 + op1** (destination last).",
+    "**Instructions**: the format is `<opcode> <operand list>`. In AT&T syntax, `add op1, op2` means **op2 ← op2 + op1** (destination last).",
     "Categories:",
     "- **data transfer**: `mov`, `cmov` (conditional move), `movq`, `movs`, `movz` (move with sign/zero extension), `push`, `pop`;",
     "- **arithmetic and logic**: `add`, `sub`, `mul`, `imul`, `div`, `idiv`, `sal`, `sar`, `shl`, `shr`, `and`, `or`, `not`, `xor`, `test`, `cmp`;",
@@ -282,14 +282,14 @@ c7: {
     "! AT&T: source first, destination last. `subl %ebx, %eax` computes eax = eax − ebx."
   ],
   21: [
-    "**Tipuri de date** = data types. The table maps C types to Intel names, the GAS (GNU assembler) instruction suffix, and the size on x86-64:",
+    "**Data types**. The table maps C types to Intel names, the GAS (GNU assembler) instruction suffix, and the size on x86-64:",
     "- `char` byte `b` 1; `short` word `w` 2; `int`/`unsigned` double word `l` 4;",
     "- `long`, `unsigned long`, `char *` quad word `q` 8; `float` `s` 4; `double` `d` 8; `long double` `t` 16.",
     "Red note: small variations depending on platform (Windows vs Linux etc.). In the lab you compile with `gcc -m32`, where `long` and pointers are **4 bytes** (suffix `l`), not 8.",
     "! The suffix gives the operand size: `movb` 1 byte, `movw` 2, `movl` 4, `movq` 8."
   ],
   22: [
-    "**Metode de adresare** = addressing modes (examples use 64-bit registers; in the lab use the `%e..` versions):",
+    "**Memory addressing modes** (examples use 64-bit registers; in the lab use the `%e..` versions):",
     "- immediate: `mov $172, %edi` (the constant 172);",
     "- register: `mov %ecx, %edi`;",
     "- direct memory: `mov 0x172, %edi` (the value *at address* 0x172; no `$`!);",
@@ -307,7 +307,7 @@ c7: {
     "- `xorl %eax, %eax` is the usual way to set eax to 0."
   ],
   24: [
-    "**Excepție de la regulă** = exception to the rule: **bytecode** (interpreted code). The instructions are run by an **interpreter** (a program) which then drives the CPU.",
+    "**Exception to the rule**: **bytecode** (interpreted code). The instructions are run by an **interpreter** (a program) which then drives the CPU.",
     "- Java: `.java` → `javac` → bytecode `.class` → run by the JVM (Java Virtual Machine) on Windows, Linux or Mac.",
     "- C#: CIL (Common Intermediate Language) → CLR (Common Language Runtime, .NET).",
     "- Python: `.py` → bytecode `.pyc` → Python virtual machine. JavaScript: `.js` → V8 or SpiderMonkey.",
@@ -317,7 +317,7 @@ c7: {
     "Adds: all this is **slow** because there is one more processing step. **JIT compilation** (Just-In-Time) helps: the interpreter compiles frequently-run bytecode into real machine code while the program runs (Java's HotSpot, JavaScript's V8)."
   ],
   26: [
-    "**Un exemplu** = an example: a small C program that checks a licence key given on the command line, using `if (argc == 2)` and `strcmp`, and prints one of several messages.",
+    "**An example**: a small C program that checks a licence key given on the command line, using `if (argc == 2)` and `strcmp`, and prints one of several messages.",
     "The point of the example: whatever you write in C ends up as machine code that anyone holding the binary can read."
   ],
   27: [
@@ -331,7 +331,7 @@ c7: {
     "The disassembly with arrows to the C lines each part came from: each `if` became a `cmp`/`test` plus a conditional jump, and each `printf` became a `lea` (load the string's address) plus a `call`."
   ],
   29: [
-    "**Informațiile executabilului** = tools for inspecting an executable:",
+    "**Executable information**: tools for inspecting an executable:",
     "- `file`: what kind of file it is (e.g. ELF 64-bit executable);",
     "- `hexdump -C`: raw bytes in hex plus their ASCII text;",
     "- `hexeditor`: view and edit the bytes;",
@@ -350,18 +350,18 @@ c7: {
     "Adds: other things in the file can be edited too, such as the stored text strings, since they sit in the binary as plain bytes."
   ],
   33: [
-    "**Ce am făcut?** = what did we do? We **permanently modified the binary file**. How can you tell whether a file was modified? Compare its **hash** (checksum) with the official one: download pages (here Kali Linux) publish a **SHA-256** sum next to each file. Any changed byte gives a completely different hash. Code signing works on the same idea.",
+    "**What did we do?** We **permanently modified the binary file**. How can you tell whether a file was modified? Compare its **hash** (checksum) with the official one: download pages (here Kali Linux) publish a **SHA-256** sum next to each file. Any changed byte gives a completely different hash. Code signing works on the same idea.",
     "! Integrity check: compute `sha256sum file` and compare with the published value."
   ],
   34: [
-    "**Execuția datelor** = executing data. A simple C program (`shellcode.c`) that uses the `execve` system call to replace itself with another program (`/bin/ls -l`) and prints an error if that fails."
+    "**Executing data**. A simple C program (`shellcode.c`) that uses the `execve` system call to replace itself with another program (`/bin/ls -l`) and prints an error if that fails."
   ],
   35: [
-    "**Același program în Assembly** = the same idea written in 32-bit assembly and its `objdump`. It makes a system call through `int $0x80` with the call number in `%eax`, then exits (`movl $1, %eax`, `int $0x80`).",
+    "**The same program in Assembly**: the same idea written in 32-bit assembly and its `objdump`. It makes a system call through `int $0x80` with the call number in `%eax`, then exits (`movl $1, %eax`, `int $0x80`).",
     "The machine-code bytes of these instructions can be copied out as a short string of bytes: that string is called **shellcode**."
   ],
   36: [
-    "**Un program echivalent** = an equivalent program: the machine-code bytes are stored in a C string (data), then the program casts the string's address to a function pointer and calls it, so the CPU jumps into the data and runs it as instructions.",
+    "**An equivalent program**: the machine-code bytes are stored in a C string (data), then the program casts the string's address to a function pointer and calls it, so the CPU jumps into the data and runs it as instructions.",
     "Red question: what happens here? The CPU cannot tell code from data: bytes are instructions if `%eip` points at them (von Neumann: one memory for both)."
   ],
   37: [
@@ -369,13 +369,13 @@ c7: {
     "! DEP/NX: a page can be writable or executable, normally not both. It blocks running injected data as code."
   ],
   38: [
-    "**Ce am făcut astăzi** = what we did today: the ISA, from source code to machine code, and a simple example of modifying a binary and of executing data as code."
+    "**What we did today**: the ISA, from source code to machine code, and a simple example of modifying a binary and of executing data as code."
   ],
   39: [
-    "**Data viitoare** = next time: concepts that bring more performance: pipelining, branch prediction, out-of-order execution, multiprocessor systems, computer performance."
+    "**Next time**: concepts that bring more performance: pipelining, branch prediction, out-of-order execution, multiprocessor systems, computer performance."
   ],
   40: [
-    "**Lectură suplimentară** = further reading: Patterson & Hennessy 1.3 (Below Your Program), 1.4 (Under the Covers), 2.15 (Compiling C and Interpreting Java)."
+    "**Further reading**: Patterson & Hennessy 1.3 (Below Your Program), 1.4 (Under the Covers), 2.15 (Compiling C and Interpreting Java)."
   ],
   41: [
     "Empty closing slide."
@@ -387,14 +387,14 @@ c8: {
     "Lecture 0x08: **pipelining, branch prediction, out-of-order execution**: three tricks that make a CPU run more instructions per second without raising the clock frequency."
   ],
   2: [
-    "**Data trecută** = last time: the ISA, from source code to machine code (remember the lecture 0x00 demo running Doom in the browser), and a simple example of modifying a binary and executing data.",
+    "**Last time**: the ISA, from source code to machine code (remember the lecture 0x00 demo running Doom in the browser), and a simple example of modifying a binary and executing data.",
     "If you like security (binary exploitation): learn C and assembly well (the stack, procedure calls), take the Operating Systems course (year II, semester I), read J. Erickson, *Hacking: The Art of Exploitation*, and practise on legal exercises such as Protostar and **CTF** (Capture The Flag) competitions."
   ],
   3: [
-    "**Cuprins** = contents: three mechanisms for faster execution:",
-    "- **pipelining** (conductă de date, \"data pipe\");",
-    "- **branch prediction** (predicția salturilor);",
-    "- **out-of-order execution** (execuția în ordine arbitrară)."
+    "**Outline**: three mechanisms for faster execution:",
+    "- **pipelining** (overlap the steps of consecutive instructions);",
+    "- **branch prediction** (guess which way a jump goes);",
+    "- **out-of-order execution** (run an instruction as soon as its inputs are ready)."
   ],
   4: [
     "The CPU executes each instruction in steps: **IF** (Instruction Fetch), **ID** (Instruction Decode, which may include COA = Calculate Operand Address, FO/FOs = Fetch Operand(s)), **EX** (Execution), **MEM** (Memory Access), **WB** (Write Back).",
@@ -403,14 +403,14 @@ c8: {
   ],
   5: [
     "**Pipelining** is a kind of **ILP** (Instruction Level Parallelism): parallelism *inside one instruction stream*, different from task/process-level parallelism (threads and processes).",
-    "Idea: an **assembly line** (o linie de asamblare). Each stage is a separate piece of hardware, so while instruction 1 is in EX, instruction 2 can be in ID and instruction 3 in IF. In the red box (one clock cycle) all 5 stages are busy with 5 different instructions: **maximum efficiency** (eficiență maximă).",
+    "Idea: an **assembly line**. Each stage is a separate piece of hardware, so while instruction 1 is in EX, instruction 2 can be in ID and instruction 3 in IF. In the red box (one clock cycle) all 5 stages are busy with 5 different instructions: **maximum efficiency**.",
     "Worked example, k = 5 stages, n instructions, no hazards:",
     "- without pipelining: 5n cycles. For n = 5: 25 cycles.",
     "- with pipelining: the first instruction needs k = 5 cycles, then one finishes every cycle: **k + n − 1** cycles. For n = 5: 5 + 4 = 9 cycles. For n = 100: 104 cycles instead of 500.",
     "! Pipeline time = k + (n − 1) cycles. Speed-up = k·n / (k + n − 1) → approaches k (here 5) for large n. Each instruction still takes 5 cycles (latency); what improves is throughput (1 instruction per cycle, CPI → 1)."
   ],
   6: [
-    "The picture looks good, but we cannot always do it. **Pipeline stalls** (întârzieri) are delays caused by **hazards**:",
+    "The picture looks good, but we cannot always do it. **Pipeline stalls** are delays caused by **hazards**:",
     "- **structural hazards**: a hardware unit is already in use, two instructions want the same unit in the same cycle;",
     "- **data hazards**: the data is not ready yet, an instruction depends on the result of a previous one;",
     "- **control hazards**: we do not know the next instruction, because of a jump whose outcome is not known yet.",
@@ -456,7 +456,7 @@ c8: {
     "(`aps` = aligned packed single: 4 floats packed in one register.)"
   ],
   13: [
-    "**Redenumirea regiștrilor** = **register renaming**. Code that uses only R1:",
+    "**Register renaming**. Code that uses only R1:",
     "    R1 = data[1024]",
     "    R1 = R1 + 2",
     "    data[1032] = R1",
@@ -507,21 +507,21 @@ c8: {
     "Waiting costs a few empty cycles at every branch, and roughly 1 instruction in 5 to 7 is a branch."
   ],
   20: [
-    "A potential solution: **branch prediction** (predicția saltului). The prediction is binary: jump or not (then or else). Guess, keep fetching along the guess, and if the guess was wrong throw away (*flush*) the wrongly fetched instructions. What would you propose?"
+    "A potential solution: **branch prediction**. The prediction is binary: jump or not (then or else). Guess, keep fetching along the guess, and if the guess was wrong throw away (*flush*) the wrongly fetched instructions. What would you propose?"
   ],
   21: [
     "Proposals:",
-    "- **fixed prediction** (predicție fixă): always jump / never jump. Always-jump suits loops: the `jne` above is taken 9 times out of 10, so 90% correct.",
+    "- **fixed prediction**: always jump / never jump. Always-jump suits loops: the `jne` above is taken 9 times out of 10, so 90% correct.",
     "- **last outcome** (1-bit): predict what this branch did last time. On a loop run repeatedly it misses twice per run: at the exit, and again at the first iteration of the next run.",
-    "- **with history** (cu istoric): predict what the branch *usually* does (next slides).",
+    "- **history-based**: predict what the branch *usually* does (next slides).",
     "- **speculative / eager execution**: compute both paths and keep the right one (costs double hardware).",
     "! Misprediction penalty = the cycles of wrongly fetched work that must be flushed."
   ],
   22: [
-    "\"Prediction with history\": the diagram is a state machine with 4 states: **strongly not taken**, **weakly not taken**, **weakly taken**, **strongly taken**. Each actual *taken* moves one step right, each *not taken* one step left. Red question: what is this?"
+    "**History-based prediction**: the diagram is a state machine with 4 states: **strongly not taken**, **weakly not taken**, **weakly taken**, **strongly taken**. Each actual *taken* moves one step right, each *not taken* one step left. Red question: what is this?"
   ],
   23: [
-    "Answer: a **2-bit saturating counter** (counter 2 biți): values 0–3, +1 when taken, −1 when not taken, stuck at 0 and 3. Predict *taken* in states 2 and 3, *not taken* in 0 and 1.",
+    "Answer: a **2-bit saturating counter**: values 0–3, +1 when taken, −1 when not taken, stuck at 0 and 3. Predict *taken* in states 2 and 3, *not taken* in 0 and 1.",
     "Why it beats 1-bit: one surprise moves it only from *strongly* to *weakly*, so the prediction does not flip. For the 10-iteration loop, after warm-up it misses only once per run (the exit).",
     "Worked trace, start at strongly taken (3), outcomes T T N T: predict T (ok, stays 3), T (ok, 3), T (wrong, → 2), T (ok, → 3). 1 miss. A 1-bit predictor would miss twice (the N, then the T after it).",
     "! 2-bit counter: two wrong guesses in a row are needed to change the prediction."
@@ -532,13 +532,13 @@ c8: {
     "! Spectre/Meltdown = speculative execution + cache timing side channel."
   ],
   25: [
-    "**Ce am făcut astăzi** = what we did today: pipelining, branch prediction, out-of-order execution."
+    "**What we did today**: pipelining, branch prediction, out-of-order execution."
   ],
   26: [
-    "**Data viitoare** = next time: multiprocessor systems, the memory hierarchy and caching, computer performance."
+    "**Next time**: multiprocessor systems, the memory hierarchy and caching, computer performance."
   ],
   27: [
-    "**Lectură suplimentară** = further reading: Patterson & Hennessy 4.5–4.10 (pipelining overview, pipelined datapath, data hazards: forwarding vs stalling, control hazards, exceptions, instruction-level parallelism), and Crash Course Computer Science, *Advanced CPU Designs*."
+    "**Further reading**: Patterson & Hennessy 4.5–4.10 (pipelining overview, pipelined datapath, data hazards: forwarding vs stalling, control hazards, exceptions, instruction-level parallelism), and Crash Course Computer Science, *Advanced CPU Designs*."
   ],
   28: [
     "Empty closing slide."
