@@ -51,7 +51,7 @@ Simulator checks
 
 Practice exams (exams.html)
   Start:   python3 exams/server.py --open        (http://localhost:8643/exams.html)
-  Shortcut: sh ../lensu-alex.github.io/local/make-shortcut.sh   once per laptop: one "Study Hubs" shortcut for all hubs
+  Shortcut: sh ../lensu-alex.github.io/local/make-shortcut.sh   once per laptop: one "Exam Prep" shortcut for all hubs
   Without the server (GitHub Pages) the page reads exams/bank/ directly and you mark yourself against the model
   answers; after adding a paper run python3 exams/make-index.py (writes exams/bank/index.json).
   Needs python3 and Claude Code (`claude`, logged in). Attempts + grades go to exams/results/ (gitignored,
