@@ -198,8 +198,8 @@ async function home() {
   app.innerHTML = `<div class="page">
     <div class="page-head"><h1>Final exams</h1>
       <p>Written finals in the style of Cristian Rusu's papers: 100 points, 120 minutes, no calculator (materials on the desk are allowed).
-      Write your answers, press <b>Submit for grading</b>, and Claude grades every part against a model answer and rubric, then shows you the corrections. To practise one topic at a time first, use the <a href="index.html#/practice/final">exercises for the final</a> (every seminar exercise, with solutions).</p></div>
-    ${OFFLINE ? `<div class="panel warn" style="margin-bottom:20px"><b>Marking yourself.</b> Without the local exam server you take a paper here and then compare each answer with the model answer and rubric and give yourself the points. To have Claude grade it, run <code>python3 exams/server.py --open</code> in the study-hub folder on your laptop (Mac or Linux, needs Claude Code).</div>` : ''}
+      ${OFFLINE ? 'Every part has a model answer and a rubric to check yours against.' : 'Write your answers, press <b>Submit for grading</b>, and Claude grades every part against a model answer and rubric, then shows you the corrections.'} To practise one topic at a time first, use the <a href="index.html#/practice/final">exercises for the final</a> (every seminar exercise, with solutions).</p></div>
+    ${OFFLINE ? `<div class="panel warn" style="margin-bottom:20px"><b>Checking yourself.</b> Write your answers and press <b>Finish and mark</b>. Then compare each one with the model answer and rubric and give yourself the points. Everything stays in this browser.</div>` : ''}
     ${data.grader ? '' : `<div class="panel bad" style="margin-bottom:20px">The <code>claude</code> command was not found on this machine, so answers will be saved but not graded. Install Claude Code, log in, restart the server and press Regrade.</div>`}
     <h2 class="sec">Practice papers <small>${practice.length}</small></h2>
     <div class="ex-grid">${practice.map(card).join('')}</div>
@@ -339,7 +339,7 @@ async function selfCheck(id) {
   app.innerHTML = `<div class="page narrow xres"><a class="back" href="#/">← All exams</a>
     <div class="page-head"><h1>${esc(ex.title)}</h1><p>Compare each answer with the model answer and rubric, then give yourself the points. Be strict: the rubric lists what earns each point.${rec.elapsed ? ` You took ${Math.round(rec.elapsed / 60)} min.` : ''}</p></div>
     <div class="panel"><div class="score-big"><b id="selfTotal">${fmt(total())}</b><span>/ ${ex.total} points so far</span></div>
-      <p class="hint" style="margin-top:6px">With the local server (<code>python3 exams/server.py --open</code>), Claude marks it for you.</p>
+      
       <p style="margin-top:12px"><a class="btn" href="#/take/${id}">Try this exam again</a></p></div>
     ${ex.subjects.map(s => `<h2 class="subj">${s.n}. ${esc(s.title)} <small>(${s.points} pts)</small></h2>
       ${s.parts.map(p => `<div class="xq">

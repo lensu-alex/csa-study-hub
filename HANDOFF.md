@@ -1,5 +1,7 @@
 # Handoff
 
+**2026-12-25:** the public exam page is self-check only (model answers and rubrics, no mention of Claude). Claude grading works when the page is opened through the local server / Desktop shortcut.
+
 **State (2026-12-03):** CSA study hub built from the TTCS hub, published on GitHub Pages
 (https://lensu-alex.github.io/csa-study-hub/). All content written and checked.
 
