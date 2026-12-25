@@ -1,5 +1,7 @@
 # Handoff
 
+**2026-12-25 (evening):** one Desktop shortcut, "Study Hubs", opens the front page with all hubs at http://localhost:8640 and Claude corrects exams in each of them (server: `../lensu-alex.github.io/local/`, shortcut: `sh ../lensu-alex.github.io/local/make-shortcut.sh`, once per laptop). `exams/start.sh` now opens that server; the per-hub shortcut and script are gone. This hub's `exams/server.py` still does its own grading logic. Every page links back to "All subjects".
+
 **2026-12-25:** the public exam page is self-check only (model answers and rubrics, no mention of Claude). Claude grading works when the page is opened through the local server / Desktop shortcut.
 
 **State (2026-12-03):** CSA study hub built from the TTCS hub, published on GitHub Pages
@@ -33,8 +35,6 @@ URLs in data/slides.js). exams/results/ is private and synced via `proj data`.
 
 **2026-12-04:** added the RISC-V lab; fixed the quiz "Next question" button showing before an answer (CSS `[hidden]` rule in assets/app.css); full browser sweep of every page found no errors.
 
-- 2026-12-16: Desktop shortcut created on the Mac (sh exams/make-shortcut.sh; run it once on the Linux laptop too).
-  exams/start.sh now restarts a server left running from an older server.py (it had been serving stale code since Dec 4).
 
 - 2026-12-16: **Practice page** (index.html#/practice, nav "Practice"), asked for by the user: 353 written exercises.
   Final set (204): every Seminar 0x00-0x05 exercise (orig, 80) + new ones per chapter (num, info, logic, arith, isa,
